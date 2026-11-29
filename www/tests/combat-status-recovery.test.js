@@ -240,3 +240,33 @@ test("combat timer manager replaces same-key timers and clears only encounter sc
   assert.equal(oldFired, 0);
   assert.equal(persistentFired, 1);
 });
+
+
+test("shrine buff pause diagnostics trace timer ownership and remaining time", () => {
+  const utility = fs.readFileSync(path.join(__dirname, "../live/js/combat-utility.js"), "utf8");
+  const skills = fs.readFileSync(path.join(__dirname, "../live/js/skills-combat.js"), "utf8");
+  const shared = fs.readFileSync(path.join(__dirname, "../js/shared.js"), "utf8");
+  const app = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
+
+  assert.match(utility, /combat\.timers\.pause\.request/);
+  assert.match(utility, /combat\.timers\.resume\.request/);
+  assert.match(utility, /source = "unspecified"/);
+  assert.match(shared, /pauseCombatTimers\("flee-confirm"\)/);
+  assert.match(shared, /resumeCombatTimers\("flee-confirm"\)/);
+  assert.match(shared, /combat\.confirm\.pause\.result/);
+  assert.match(app, /pauseCombatTimers\("visibility"\)/);
+  assert.match(app, /resumeCombatTimers\("visibility"\)/);
+  assert.match(app, /combat\.visibility\.pause\.skipped/);
+  assert.match(skills, /combat\.buff\.created/);
+  assert.match(skills, /combat\.buff\.expiry\.callback/);
+  assert.match(skills, /combat\.buff\.remove/);
+});
+
+test("visibility diagnostics explicitly expose the flee-confirm overlap case", () => {
+  const app = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
+  const shared = fs.readFileSync(path.join(__dirname, "../js/shared.js"), "utf8");
+  assert.match(app, /appPaused: appState\.isPaused === true/);
+  assert.match(app, /visibilityPaused: appState\.visibilityPaused === true/);
+  assert.match(shared, /appPausedBeforeConfirm: appState\?\.isPaused === true/);
+  assert.match(shared, /visibilityPausedBeforeConfirm: appState\?\.visibilityPaused === true/);
+});
