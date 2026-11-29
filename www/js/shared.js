@@ -532,9 +532,25 @@ function showCustomConfirm(message, onYes, onNo) {
   let combatTimersPausedByConfirm = false;
   if (gameState.world.inCombat) {
     const isCritical = gameState.combat?.flags?.isCritical === true;
+    window.RuntimeDiagnostics?.record("combat.confirm.open", {
+      isCritical,
+      inCombat: true,
+      appPausedBeforeConfirm: appState?.isPaused === true,
+      visibilityPausedBeforeConfirm: appState?.visibilityPaused === true,
+      buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+        ? getCombatTimerRemaining("player-buff:dmg")
+        : null
+    });
     if (!isCritical && typeof pauseCombatTimers === "function") {
-      combatTimersPausedByConfirm = pauseCombatTimers() === true;
+      combatTimersPausedByConfirm = pauseCombatTimers("flee-confirm") === true;
     }
+    window.RuntimeDiagnostics?.record("combat.confirm.pause.result", {
+      isCritical,
+      ownsTimerPause: combatTimersPausedByConfirm,
+      buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+        ? getCombatTimerRemaining("player-buff:dmg")
+        : null
+    });
 
     const enemy = gameState.world.exploreOptions[gameState.world.selectedSlotIndex].enemyData;
     pauseEnemyAttack(enemy, gameState.world.selectedSlotIndex);
@@ -574,8 +590,14 @@ function showCustomConfirm(message, onYes, onNo) {
     try {
       if (onYes) onYes();
     } finally {
+      window.RuntimeDiagnostics?.record("combat.confirm.yes.finally", {
+        ownsTimerPause: combatTimersPausedByConfirm,
+        buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+          ? getCombatTimerRemaining("player-buff:dmg")
+          : null
+      });
       if (combatTimersPausedByConfirm && typeof resumeCombatTimers === "function") {
-        resumeCombatTimers();
+        resumeCombatTimers("flee-confirm");
       }
     }
   }
@@ -585,8 +607,14 @@ function showCustomConfirm(message, onYes, onNo) {
     try {
       if (onNo) onNo();
     } finally {
+      window.RuntimeDiagnostics?.record("combat.confirm.no.finally", {
+        ownsTimerPause: combatTimersPausedByConfirm,
+        buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+          ? getCombatTimerRemaining("player-buff:dmg")
+          : null
+      });
       if (combatTimersPausedByConfirm && typeof resumeCombatTimers === "function") {
-        resumeCombatTimers();
+        resumeCombatTimers("flee-confirm");
       }
     }
   }
