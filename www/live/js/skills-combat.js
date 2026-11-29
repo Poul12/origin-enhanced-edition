@@ -1103,7 +1103,18 @@ function addTemporaryBuff({ stat, value, durationSec, source = "unknown" }) {
   const timerKey = `player-buff:${stat}`;
   const buff = { value, expiresAt, source, timerKey };
   gameState.combat.activeBuffs[stat] = buff;
-  scheduleCombatTimer(timerKey, () => removeBuff(stat), durationMs, {
+  window.RuntimeDiagnostics?.record("combat.buff.created", {
+    stat, source, durationMs, timerKey,
+    timerRemainingMs: typeof getCombatTimerRemaining === "function"
+      ? getCombatTimerRemaining(timerKey)
+      : null
+  });
+  scheduleCombatTimer(timerKey, () => {
+    window.RuntimeDiagnostics?.record("combat.buff.expiry.callback", {
+      stat, source, now: Date.now(), expiresAt: buff.expiresAt, timerKey
+    });
+    removeBuff(stat);
+  }, durationMs, {
     scope: "persistent",
     onPause: remaining => { buff.expiresAt = Date.now() + remaining; },
     onResume: remaining => { buff.expiresAt = Date.now() + remaining; }
@@ -1139,6 +1150,16 @@ function applyBuff(stat, value) {
 function removeBuff(stat) {
   const buff = gameState.combat.activeBuffs[stat];
   if (!buff) return;
+
+  window.RuntimeDiagnostics?.record("combat.buff.remove", {
+    stat, source: buff.source || null, now: Date.now(),
+    expiresAt: Number.isFinite(buff.expiresAt) ? buff.expiresAt : null,
+    wallClockRemainingMs: Number.isFinite(buff.expiresAt) ? buff.expiresAt - Date.now() : null,
+    timerKey: buff.timerKey || null,
+    timerRemainingMs: buff.timerKey && typeof getCombatTimerRemaining === "function"
+      ? getCombatTimerRemaining(buff.timerKey)
+      : null
+  });
 
   if (buff.timerKey) cancelCombatTimer(buff.timerKey);
   else if (buff.timeoutId) clearTimeout(buff.timeoutId);
