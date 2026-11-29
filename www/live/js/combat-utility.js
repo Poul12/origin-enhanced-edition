@@ -1077,7 +1077,20 @@ function getCombatTimerRemaining(key) {
   return Math.max(0, record.remainingMs - (Date.now() - record.startedAt));
 }
 
-function pauseCombatTimers() {
+function pauseCombatTimers(source = "unspecified") {
+  const alreadyPaused = combatTimersPaused;
+  const buffTimers = [...combatTimers.entries()]
+    .filter(([key]) => key.startsWith("player-buff:"))
+    .map(([key, record]) => ({
+      key,
+      remainingMs: getCombatTimerRemaining(key),
+      armed: record.timerId !== null
+    }));
+  window.RuntimeDiagnostics?.record("combat.timers.pause.request", {
+    source,
+    alreadyPaused,
+    buffTimers
+  });
   if (combatTimersPaused) return false;
   combatTimersPaused = true;
   for (const record of combatTimers.values()) {
@@ -1088,10 +1101,24 @@ function pauseCombatTimers() {
     }
     record.onPause?.(record.remainingMs);
   }
+  window.RuntimeDiagnostics?.record("combat.timers.paused", {
+    source,
+    buffTimers: [...combatTimers.entries()]
+      .filter(([key]) => key.startsWith("player-buff:"))
+      .map(([key, record]) => ({ key, remainingMs: record.remainingMs, armed: record.timerId !== null }))
+  });
   return true;
 }
 
-function resumeCombatTimers() {
+function resumeCombatTimers(source = "unspecified") {
+  const wasPaused = combatTimersPaused;
+  window.RuntimeDiagnostics?.record("combat.timers.resume.request", {
+    source,
+    wasPaused,
+    buffTimers: [...combatTimers.entries()]
+      .filter(([key]) => key.startsWith("player-buff:"))
+      .map(([key, record]) => ({ key, remainingMs: getCombatTimerRemaining(key), armed: record.timerId !== null }))
+  });
   if (!combatTimersPaused) return;
   combatTimersPaused = false;
   for (const record of combatTimers.values()) {
@@ -1102,6 +1129,12 @@ function resumeCombatTimers() {
   if (remaining !== null && gameState?.combat?.actionLock?.locked) {
     gameState.combat.actionLock.until = Date.now() + remaining;
   }
+  window.RuntimeDiagnostics?.record("combat.timers.resumed", {
+    source,
+    buffTimers: [...combatTimers.entries()]
+      .filter(([key]) => key.startsWith("player-buff:"))
+      .map(([key, record]) => ({ key, remainingMs: getCombatTimerRemaining(key), armed: record.timerId !== null }))
+  });
 }
 
 function clearCombatTimers() {
