@@ -43,7 +43,20 @@ function installCombatVisibilityPause() {
       gameState?.combat?.flags?.isCritical === true ||
       appState.isPaused ||
       appState.visibilityPaused
-    ) return;
+    ) {
+      if (gameState?.world?.inCombat === true) {
+        window.RuntimeDiagnostics?.record("combat.visibility.pause.skipped", {
+          source,
+          isCritical: gameState?.combat?.flags?.isCritical === true,
+          appPaused: appState.isPaused === true,
+          visibilityPaused: appState.visibilityPaused === true,
+          buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+            ? getCombatTimerRemaining("player-buff:dmg")
+            : null
+        });
+      }
+      return;
+    }
 
     const slotIndex = gameState.world.selectedSlotIndex;
     const enemy = gameState.world.exploreOptions?.[slotIndex]?.enemyData;
@@ -68,7 +81,7 @@ function installCombatVisibilityPause() {
       pauseAllSkillsCooldown();
     }
     if (typeof dotIsPaused !== "undefined") dotIsPaused = true;
-    if (typeof pauseCombatTimers === "function") pauseCombatTimers();
+    if (typeof pauseCombatTimers === "function") pauseCombatTimers("visibility");
     if (gameState.resources?.staminaState) {
       gameState.resources.staminaState.disabled = true;
     }
@@ -88,7 +101,20 @@ function installCombatVisibilityPause() {
   };
 
   const resumeAfterInterruption = source => {
-    if (!appState.visibilityPaused) return;
+    if (!appState.visibilityPaused) {
+      if (gameState?.world?.inCombat === true) {
+        window.RuntimeDiagnostics?.record("combat.visibility.resume.skipped", {
+          source,
+          appPaused: appState?.isPaused === true,
+          visibilityPaused: appState?.visibilityPaused === true,
+          isCritical: gameState?.combat?.flags?.isCritical === true,
+          buffTimerRemainingMs: typeof getCombatTimerRemaining === "function"
+            ? getCombatTimerRemaining("player-buff:dmg")
+            : null
+        });
+      }
+      return;
+    }
 
     const slotIndex = gameState?.world?.selectedSlotIndex;
     const enemy = gameState?.world?.exploreOptions?.[slotIndex]?.enemyData;
@@ -100,7 +126,7 @@ function installCombatVisibilityPause() {
       resumeAllSkillsCooldown();
     }
     resumeCombat();
-    if (typeof resumeCombatTimers === "function") resumeCombatTimers();
+    if (typeof resumeCombatTimers === "function") resumeCombatTimers("visibility");
     if (typeof resumeTimedBlockUI === "function") resumeTimedBlockUI();
     if (typeof resumeBleedUI === "function") resumeBleedUI();
     if (typeof resumeSpearUI === "function") resumeSpearUI();
