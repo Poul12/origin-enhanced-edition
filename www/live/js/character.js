@@ -46,8 +46,6 @@ function generateAndEquipRandomSet() {
   }
 
   const previousForceItemType = window.forceItemType;
-  const previousForceItemClass = window.forceItemClass;
-
   try {
     gameState.char.equipment = {};
     CHARACTER_TEST_EQUIPMENT_SLOTS.forEach(type => {
