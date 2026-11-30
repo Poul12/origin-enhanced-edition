@@ -18,15 +18,11 @@ function generateAndEquipSet(rarity) {
   }
 
   const previousForceItemType = window.forceItemType;
-  const previousForceItemClass = window.forceItemClass;
-
   try {
     gameState.char.equipment = {};
 
     CHARACTER_TEST_EQUIPMENT_SLOTS.forEach(type => {
       window.forceItemType = type;
-      window.forceItemClass = null;
-
       const item = generateItem({ forceRarity: rarity });
       if (!item) return;
 
@@ -36,7 +32,6 @@ function generateAndEquipSet(rarity) {
     });
   } finally {
     window.forceItemType = previousForceItemType ?? null;
-    window.forceItemClass = previousForceItemClass ?? null;
   }
 
   refreshCharacterStats();
@@ -55,8 +50,6 @@ function generateAndEquipRandomSet() {
 
   try {
     gameState.char.equipment = {};
-    window.forceItemClass = "random";
-
     CHARACTER_TEST_EQUIPMENT_SLOTS.forEach(type => {
       window.forceItemType = type;
 
@@ -68,7 +61,6 @@ function generateAndEquipRandomSet() {
       discoverItem(item);
     });
   } finally {
-    window.forceItemClass = previousForceItemClass ?? null;
     window.forceItemType = previousForceItemType ?? null;
   }
 
