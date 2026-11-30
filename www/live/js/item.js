@@ -1245,9 +1245,6 @@ function generateItem(opts = {}) {
  // console.log("magicBoost", magicBoost);
   
   let klasa;
-  /*if (window.forceItemClass) {
-    klasa = window.forceItemClass;
-  }*/
   
   let ignoreLevelRequirement = false;
   if(gameState.mode === `expedition` || gameState.mode === `sandbox`) {
@@ -1257,6 +1254,8 @@ function generateItem(opts = {}) {
   if (forceRarity) {
     klasa = forceRarity; // twarde wymuszenie
  //   console.log("[generateItem] forceRarity =", klasa);
+  } else if (rarityOrder.includes(window.forceItemClass)) {
+    klasa = window.forceItemClass;
   } else if (isChest && chestType && chestWeights[chestType]) {
     klasa = getRandomRarityFromChest(chestWeights[chestType]);
   } else {
