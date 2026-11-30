@@ -1254,8 +1254,6 @@ function generateItem(opts = {}) {
   if (forceRarity) {
     klasa = forceRarity; // twarde wymuszenie
  //   console.log("[generateItem] forceRarity =", klasa);
-  } else if (rarityOrder.includes(window.forceItemClass)) {
-    klasa = window.forceItemClass;
   } else if (isChest && chestType && chestWeights[chestType]) {
     klasa = getRandomRarityFromChest(chestWeights[chestType]);
   } else {
