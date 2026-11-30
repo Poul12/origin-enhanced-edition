@@ -7,6 +7,77 @@ let effectiveCrit = 0;
       "boots", "shield", "weapon"
     ];
 
+const CHARACTER_TEST_EQUIPMENT_SLOTS = [
+  "helmet", "shoulder", "armor", "bracers", "gloves",
+  "belt", "pants", "boots", "weapon", "shield"
+];
+
+function generateAndEquipSet(rarity) {
+  if (!gameState?.char || gameState.mode === "sandbox" || gameState.world?.mode === "sandbox") {
+    return;
+  }
+
+  const previousForceItemType = window.forceItemType;
+  const previousForceItemClass = window.forceItemClass;
+
+  try {
+    gameState.char.equipment = {};
+
+    CHARACTER_TEST_EQUIPMENT_SLOTS.forEach(type => {
+      window.forceItemType = type;
+      window.forceItemClass = null;
+
+      const item = generateItem({ forceRarity: rarity });
+      if (!item) return;
+
+      gameState.char.equipment[type] = item;
+      clearAllDiffs();
+      discoverItem(item);
+    });
+  } finally {
+    window.forceItemType = previousForceItemType ?? null;
+    window.forceItemClass = previousForceItemClass ?? null;
+  }
+
+  refreshCharacterStats();
+  renderStats?.();
+  renderEquipment?.();
+  saveGame();
+}
+
+function generateAndEquipRandomSet() {
+  if (!gameState?.char || gameState.mode === "sandbox" || gameState.world?.mode === "sandbox") {
+    return;
+  }
+
+  const previousForceItemType = window.forceItemType;
+  const previousForceItemClass = window.forceItemClass;
+
+  try {
+    gameState.char.equipment = {};
+    window.forceItemClass = "random";
+
+    CHARACTER_TEST_EQUIPMENT_SLOTS.forEach(type => {
+      window.forceItemType = type;
+
+      const item = generateItem();
+      if (!item) return;
+
+      clearAllDiffs();
+      gameState.char.equipment[type] = item;
+      discoverItem(item);
+    });
+  } finally {
+    window.forceItemClass = previousForceItemClass ?? null;
+    window.forceItemType = previousForceItemType ?? null;
+  }
+
+  refreshCharacterStats();
+  renderStats?.();
+  renderEquipment?.();
+  saveGame();
+}
+
 const ATTRIBUTE_CONFIG = {
   vitality: {
     label: "Witalność",
