@@ -1286,7 +1286,13 @@ function enterCriticalState() {
     finisherResolved: combat.flags.finisherResolved
   });
   gameState.combat.flags.isBlocked = false;
-  
+
+  // Defensive Stance must end before the finisher starts. Its ordinary
+  // teardown is reused, but it must not clear the Critical State action lock.
+  if (playerBlock.active && playerBlock.mode === "defensive") {
+    deactivateDefensiveStance({ criticalTransition: true });
+  }
+
   playerBlock.cooldownUntil = 0;
   
   combat.stats.currentHp = 0;

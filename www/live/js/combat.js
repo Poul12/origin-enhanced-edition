@@ -947,6 +947,22 @@ function handleShieldAction() {
   
  // console.error(`enter shield`);
   
+  // Critical State always uses a manual rescue block, regardless of discipline.
+  // Never let a previously active defensive stance resolve the finisher by itself.
+  if (combat.flags.isCritical) {
+    if (playerBlock.active && playerBlock.mode === "defensive") {
+      deactivateDefensiveStance({ criticalTransition: true });
+    } else if (playerBlock.active) {
+      return;
+    }
+
+    if (playerBlock.mode === "timed" || playerBlock.mode === "defensive") {
+      if (playerBlock.mode === "timed" && !spendStamina(STAMINA_COST.TIMED_BLOCK)) return;
+      executeTimedBlock();
+    }
+    return;
+  }
+
   if (combat.playerBlock.active) {
     //console.error(`player.block.mode`, combat.playerBlock.mode);
     // jeśli aktywna postawa obronna → wyłącz
@@ -1868,10 +1884,12 @@ function restoreDefensiveStanceRuntime() {
   return true;
 }
 
-function stopBlock() {
+function stopBlock({ preserveCriticalLock = false } = {}) {
   isBlocking = false;
 
-  unlockCriticalActions();
+  if (!preserveCriticalLock) {
+    unlockCriticalActions();
+  }
   
   playSound(`turtle-down`, 1.4, 1, 0.4);
   
@@ -2010,12 +2028,12 @@ function activateDefensiveStance() {
  // console.error("Postawa Obronna AKTYWNA");
 }
 
-function deactivateDefensiveStance() {
+function deactivateDefensiveStance({ criticalTransition = false } = {}) {
   const blockButton = document.getElementById("attack-left");
   //const blockButton = document.getElementById("attack-left").querySelector(".attack-button");
   let playerBlock = gameState.combat.playerBlock;
-  
-  stopBlock();
+
+  stopBlock({ preserveCriticalLock: criticalTransition });
   
   showPercentDebuff(`dmg`, 0); 
 
@@ -2027,7 +2045,7 @@ function deactivateDefensiveStance() {
   //playerBlock.mode = null;
   
   const COOLDOWN = 3000;
-  playerBlock.cooldownUntil = getGameTime() + COOLDOWN;
+  playerBlock.cooldownUntil = criticalTransition ? 0 : getGameTime() + COOLDOWN;
   //playerBlock.cooldownRemaining = COOLDOWN;
   //playerBlock.cooldownPaused = false;
   
@@ -2043,7 +2061,7 @@ function deactivateDefensiveStance() {
     gameState.combat.blockingBonus.bleedBonus.isActive = false;
   }
 
-  saveGame();
+  if (!criticalTransition) saveGame();
 
   //console.error("Postawa Obronna WYŁĄCZONA");
 }
@@ -2076,7 +2094,11 @@ function executeTimedBlock() {
 
   //const blockButton = document.getElementById("attack-left");
 
-  playerBlock.mode = "timed";
+  // During Critical State keep the selected discipline; defensive mode is
+  // interpreted as timed only for this one finisher resolution.
+  if (!gameState.combat.flags.isCritical) {
+    playerBlock.mode = "timed";
+  }
   playerBlock.active = true;
   playerBlock.activePaused = false;
 

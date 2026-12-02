@@ -270,3 +270,34 @@ test("visibility diagnostics explicitly expose the flee-confirm overlap case", (
   assert.match(shared, /appPausedBeforeConfirm: appState\?\.isPaused === true/);
   assert.match(shared, /visibilityPausedBeforeConfirm: appState\?\.visibilityPaused === true/);
 });
+
+
+test("Critical State converts an active defensive stance into a manual timed rescue", () => {
+  const utility = fs.readFileSync(path.join(__dirname, "../live/js/combat-utility.js"), "utf8");
+  const combat = fs.readFileSync(path.join(__dirname, "../live/js/combat.js"), "utf8");
+  const enterCritical = functionSource(utility, "enterCriticalState");
+  const stopBlock = functionSource(combat, "stopBlock");
+  const deactivate = functionSource(combat, "deactivateDefensiveStance");
+  const shieldAction = functionSource(combat, "handleShieldAction");
+  const execute = functionSource(combat, "executeTimedBlock");
+
+  assert.ok(enterCritical.indexOf('deactivateDefensiveStance({ criticalTransition: true })') <
+    enterCritical.indexOf('lockActions({ duration: Infinity, reason: "critical"'),
+    "defensive stance must be torn down before Critical State lock setup");
+  assert.match(stopBlock, /if \(!preserveCriticalLock\)\s*\{\s*unlockCriticalActions\(\);/);
+  assert.match(deactivate, /stopBlock\(\{ preserveCriticalLock: criticalTransition \}\)/);
+  assert.match(deactivate, /playerBlock\.cooldownUntil = criticalTransition \? 0 : getGameTime\(\) \+ COOLDOWN/);
+  assert.match(shieldAction, /if \(combat\.flags\.isCritical\)[\s\S]*?executeTimedBlock\(\);[\s\S]*?return;/);
+  assert.ok(shieldAction.indexOf("if (combat.flags.isCritical)") < shieldAction.indexOf("if (combat.playerBlock.active)"),
+    "Critical State shield handling must take precedence over ordinary stance toggle");
+  assert.match(execute, /if \(!gameState\.combat\.flags\.isCritical\)\s*\{\s*playerBlock\.mode = "timed";\s*\}/);
+});
+
+test("Critical State defensive rescue cannot auto-resolve while the stance is inactive", () => {
+  const combat = fs.readFileSync(path.join(__dirname, "../live/js/combat.js"), "utf8");
+  const applyBlock = functionSource(combat, "applyBlock");
+  const execute = functionSource(combat, "executeTimedBlock");
+  assert.match(execute, /if \(gameState\.combat\.flags\.isCritical\) \{\s*performEnemyFinisherAttack/);
+  assert.match(applyBlock, /if \(!playerBlock\.active\) return incomingDamage/);
+  assert.match(applyBlock, /playerBlock\.mode === "defensive" && gameState\.combat\.flags\.isCritical/);
+});
