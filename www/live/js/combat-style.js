@@ -545,6 +545,13 @@ function resetArmorBreak(enemy) {
 
 
 function spearOnHit(enemy, player) {
+  // Critical State spear input is a rescue action, not a normal spear hit.
+  if (gameState.combat.flags.isCritical) {
+    gameState.combat.activeRingMode = "spear";
+    resolveSpearControl(enemy);
+    return;
+  }
+
   const slow = 0.05 + player.str * 0.00015;
   const windupBonus = 120 + player.str * 0.5;
   const pushback = 250 + player.str * 1;
