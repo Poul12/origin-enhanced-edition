@@ -384,6 +384,18 @@ function getTimingResult() {
 
 function handleBleedAttack(enemy, player) {
   const result = getTimingResult();
+
+  // Critical State is a life-saving finisher, not a normal Berserker bleed
+  // attack: record only the timing result and resolve the rescue.
+  if (gameState.combat.flags.isCritical) {
+    enemy.bleedLastResult = result;
+    stopBleedTimingUI();
+    gameState.combat.bleedTimingActive = false;
+    enemy.hitAfterResolve = true;
+    performEnemyFinisherAttack(enemy, gameState.world.selectedSlotIndex);
+    return;
+  }
+
   const now = performance.now();
 
   if (result === "perfect") {
