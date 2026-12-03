@@ -389,7 +389,7 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
       showStaminaPopup: () => calls.push(["showStaminaPopup"]),
       recalculateDefenseBonus: () => calls.push(["recalculateDefenseBonus"])
     };
-    vm.runInNewContext(resolve + "\\nthis.resolve = resolveTimedBlock;", context);
+    vm.runInNewContext(resolve + "\nthis.resolve = resolveTimedBlock;", context);
     return { context, calls, playerBlock };
   }
 
