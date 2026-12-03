@@ -434,7 +434,8 @@ function createBuffHarness({ now = 1800000000000, gameTime = 5000, activeBuffs =
     gameState,
     appState,
     scheduleCombatTimer(key, callback, delay) {
-      cancelCombatTimer(key);
+      const previousId = scheduledTimers.get(key);
+      if (previousId !== undefined) clearTimeoutFake(previousId);
       const timerId = setTimeoutFake(callback, delay);
       scheduledTimers.set(key, timerId);
       return key;
