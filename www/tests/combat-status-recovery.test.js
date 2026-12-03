@@ -473,6 +473,55 @@ test("Berserker Critical State finisher records only the rescue result and grant
 });
 
 
+test("Warden Critical State timing records only the rescue result and grants no control rewards", () => {
+  const resolver = functionSource(combatStyleSource, "resolveSpearControl");
+
+  for (const result of ["perfect", "normal", "miss"]) {
+    const calls = [];
+    const enemy = {
+      spear: { stacks: 3, slow: 0.1, windupBonus: 100, pushback: 200, expiresAt: 5000, stackControl: 2 },
+      spearLastResult: null
+    };
+    const context = {
+      gameState: {
+        combat: { flags: { isCritical: true }, spearDiscipline: { isActive: true } },
+        char: { combatAffixes: {}, bonus: {} },
+        world: { selectedSlotIndex: 2 }
+      },
+      getTimingResult: () => result,
+      getGameTime: () => 1000,
+      performEnemyFinisherAttack: (...args) => calls.push(["performEnemyFinisherAttack", ...args]),
+      resetSpear: (...args) => calls.push(["resetSpear", ...args]),
+      resetSpearUI: () => calls.push(["resetSpearUI"]),
+      stopSpearControlUI: () => calls.push(["stopSpearControlUI"]),
+      extendSpearControl: () => calls.push(["extendSpearControl"]),
+      reduceSpearControl: () => calls.push(["reduceSpearControl"]),
+      tryInterruptEnemy: () => calls.push(["tryInterruptEnemy"]),
+      playSound: () => calls.push(["playSound"]),
+      updateStatusEnemyUI: () => calls.push(["updateStatusEnemyUI"]),
+      addWeaponMasteryExp: () => calls.push(["addWeaponMasteryExp"]),
+      gainEnergy: () => calls.push(["gainEnergy"]),
+      gainStamina: () => calls.push(["gainStamina"]),
+      applyArmorBreak: () => calls.push(["applyArmorBreak"]),
+      showOutcome: () => calls.push(["showOutcome"]),
+      setSkillDisabled: () => calls.push(["setSkillDisabled"]),
+      document: { getElementById: () => ({ classList: { add() {}, remove() {} } }), querySelectorAll: () => [] },
+      requestAnimationFrame: callback => callback()
+    };
+    vm.runInNewContext(resolver + "\\nthis.resolve = resolveSpearControl;", context);
+
+    context.resolve(enemy);
+
+    assert.equal(enemy.spearLastResult, result);
+    assert.deepEqual(calls, [
+      ["performEnemyFinisherAttack", enemy, 2],
+      ["resetSpear", enemy],
+      ["resetSpearUI"],
+      ["stopSpearControlUI"]
+    ], result);
+  }
+});
+
 test("Critical State perfect rescue for Duelist, Berserker, and Warden skips all finisher damage resolution", () => {
   const finisher = functionSource(combatUtilitySource, "performEnemyFinisherAttack");
   for (const resultType of ["block", "bleed", "spear"]) {
