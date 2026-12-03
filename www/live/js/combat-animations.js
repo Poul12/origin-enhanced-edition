@@ -1650,7 +1650,14 @@ function showBleedTimingUI(player) {
   bleedTimingActive = true;
 
   function animate() {
-    if (!bleedTimingActive || gameState.globalTime.isPaused) return;
+    if (!bleedTimingActive) return;
+
+    // Keep the animation loop alive through pauses; otherwise a pause on
+    // the first frame permanently stops the indicator until it is restarted.
+    if (gameState.globalTime.isPaused) {
+      bleedAnimationFrame = requestAnimationFrame(animate);
+      return;
+    }
     
     const elapsed = getGameTime() - startTime;
     
