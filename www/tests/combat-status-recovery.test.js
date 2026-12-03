@@ -357,6 +357,7 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
       },
       getGameTime: () => elapsed,
       PERFECT_CENTER: 260,
+      STAMINA_COST: { TIMED_BLOCK: 15 },
       getBlockWindows: () => ({ perfect: 10, normal: 30, miss: 30 }),
       getTimedBlockCooldown: () => 600,
       getTimedBlockReduction: () => 0.5,
