@@ -676,8 +676,19 @@ function resolveSpearControl(enemy) {
     if (!Number.isFinite(enemy.spear.stackControl)) enemy.spear.stackControl = 0;
   }
 
-  const result = getTimingResult(); // reuse system
+  const result = getTimingResult();
   const now = getGameTime();
+
+  // Critical State Warden timing is only a life-saving finisher.
+  // Do not run normal Perfect Control, mastery, affix, chain, or damage bonuses.
+  if (gameState.combat.flags.isCritical) {
+    enemy.spearLastResult = result;
+    performEnemyFinisherAttack(enemy, gameState.world.selectedSlotIndex);
+    resetSpear(enemy);
+    resetSpearUI();
+    stopSpearControlUI();
+    return;
+  }
 
   if (result === "perfect") {
     let stack = 1;
