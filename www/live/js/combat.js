@@ -2306,7 +2306,10 @@ function resolveTimedBlock(damage, player, enemy) {
     endTimedBlock("perfect", perfectCooldown);
     showOutcome("perfect", `${t("perfect_outcome")}`);
     
-    extendPerfectBlockChain(playerBlock);
+    // Critical State Perfect Block is a rescue, not a Duelist progression event.
+    if (!gameState.combat.flags.isCritical) {
+      extendPerfectBlockChain(playerBlock);
+    }
    
     if (gameState.combat.parryMaster?.isActive) {
       const stackChain = gameState.combat.playerBlock.stackChain;
