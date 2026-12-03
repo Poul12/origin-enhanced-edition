@@ -1444,6 +1444,7 @@ function resolveFinalEnemyAttack(enemy) {
 function exitCriticalState() {
   const combat = gameState.combat;
   const enemy = gameState.world.exploreOptions[gameState.world.selectedSlotIndex].enemyData;
+  cancelCriticalFinisherBar();
   combat.flags.isCritical = false;
   combat.flags.isBlocked = false;
 
@@ -1552,7 +1553,14 @@ function handlePlayerDeath() {
   const goldLeft = Math.max(0, gold - goldLoss);
   
   stopEnemyAttack(gameState.world.selectedSlotIndex);
-  
+
+  // An infinite Critical State lock has no expiry timer; clear it on death.
+  if (combat.actionLock?.locked &&
+      (combat.actionLock.reason === "critical" || combat.actionLock.until === Infinity)) {
+    unlockCriticalActions();
+  }
+
+  cancelCriticalFinisherBar();
   exitCombat();
   combat.flags.isCritical = false;
   combat.flags.isBlocked = false;
