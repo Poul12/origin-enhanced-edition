@@ -473,6 +473,23 @@ test("Berserker Critical State finisher records only the rescue result and grant
 });
 
 
+test("Warden Critical State hit bypasses normal spear debuff application", () => {
+  const handler = functionSource(combatStyleSource, "spearOnHit");
+  const calls = [];
+  const context = {
+    gameState: { combat: { flags: { isCritical: true }, activeRingMode: null } },
+    resolveSpearControl: enemy => calls.push(["resolveSpearControl", enemy]),
+    applySpearDebuff: (...args) => calls.push(["applySpearDebuff", ...args])
+  };
+  vm.runInNewContext(handler + "\\nthis.handle = spearOnHit;", context);
+  const enemy = { spear: { stacks: 0 } };
+
+  context.handle(enemy, { str: 100 });
+
+  assert.equal(context.gameState.combat.activeRingMode, "spear");
+  assert.deepEqual(calls, [["resolveSpearControl", enemy]]);
+});
+
 test("Warden Critical State timing records only the rescue result and grants no control rewards", () => {
   const resolver = functionSource(combatStyleSource, "resolveSpearControl");
 
