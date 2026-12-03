@@ -1294,13 +1294,39 @@ function slowPlayer(enemy, percent, durationMs) {
 }
 
 
+let criticalFinisherWarningTimeout = null;
+let criticalFinisherCleanupTimeout = null;
+let criticalFinisherFill = null;
+
+function cancelCriticalFinisherBar() {
+  if (criticalFinisherWarningTimeout !== null) {
+    clearTimeout(criticalFinisherWarningTimeout);
+    criticalFinisherWarningTimeout = null;
+  }
+  if (criticalFinisherCleanupTimeout !== null) {
+    clearTimeout(criticalFinisherCleanupTimeout);
+    criticalFinisherCleanupTimeout = null;
+  }
+
+  gameState.combat.flags.enemyFinisherActive = false;
+
+  const fill = criticalFinisherFill;
+  criticalFinisherFill = null;
+  if (fill) {
+    fill.classList.remove("finisher-fill");
+    fill.classList.add("enemy-cooldown-fill");
+  }
+}
+
 function startFinisherBar(durationMs, enemy) {
+  cancelCriticalFinisherBar();
   gameState.combat.flags.enemyFinisherActive = true;
 
   //const bar = document.getElementById("finisher-bar");
   //const fill = document.getElementById("finisher-fill");
   const bar = document.querySelector(".enemy-cooldown-bar");
   const fill = document.getElementById(`enemy-cooldown-fill-${gameState.world.selectedSlotIndex}`);
+  criticalFinisherFill = fill;
 
   const baseCooldown = calculateCooldown(enemy.atkSpd, enemy) * 1000;
 
@@ -1320,17 +1346,22 @@ function startFinisherBar(durationMs, enemy) {
   fill.style.width = "100%";
 
   // ostrzeżenie przed ciosem (300 ms)
-  setTimeout(() => {
+  criticalFinisherWarningTimeout = setTimeout(() => {
+    criticalFinisherWarningTimeout = null;
     //bar.classList.add("warning");
-    showEnemyOutcome("miss", `${t("now_outcome")}`, 500);
-  }, durationMs - 550);
+    if (gameState.combat.flags.isCritical) {
+      showEnemyOutcome("miss", `${t("now_outcome")}`, 500);
+    }
+  }, Math.max(0, durationMs - 550));
 
   // cleanup
-  setTimeout(() => {
+  criticalFinisherCleanupTimeout = setTimeout(() => {
+    criticalFinisherCleanupTimeout = null;
     //bar.classList.add("hidden");
     gameState.combat.flags.enemyFinisherActive = false;
     fill.classList.remove(`finisher-fill`);
     fill.classList.add(`enemy-cooldown-fill`);
+    if (criticalFinisherFill === fill) criticalFinisherFill = null;
     //bar.classList.remove("warning");
   }, durationMs);
 }
