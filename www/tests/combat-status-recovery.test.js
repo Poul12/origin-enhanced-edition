@@ -333,3 +333,90 @@ test("Critical State Perfect Block does not advance Duelist precision chain", ()
   assert.match(resolve, /if \(!gameState\.combat\.flags\.isCritical\) \{\s*extendPerfectBlockChain\(playerBlock\);\s*\}/);
   assert.equal((resolve.match(/extendPerfectBlockChain\(playerBlock\)/g) || []).length, 1);
 });
+
+
+test("Critical State block timing grants no ordinary Perfect Block rewards or side effects", () => {
+  const resolve = functionSource(combatSource, "resolveTimedBlock");
+
+  function createContext(isCritical, elapsed) {
+    const playerBlock = { startTime: 0, lastResult: null, stackChain: 2 };
+    const calls = [];
+    const context = {
+      gameState: {
+        combat: {
+          playerBlock,
+          flags: { isCritical, isBlocked: false },
+          openingStrike: { windUpMultiplier: 1 },
+          perfectChainStacks: 3,
+          parryMaster: null
+        },
+        world: { mode: "story", expeditionMode: "normal", selectedSlotIndex: 0 },
+        expedition: { modes: { normal: { level: { perfectBlock: 0 }, run: { perfectBlock: 0 } } } },
+        char: { combatAffixes: {}, bonus: { perfectChainBonus: false }, equipment: {} },
+        resources: { staminaState: { current: 20, max: 100 } }
+      },
+      getGameTime: () => elapsed,
+      getBlockWindows: () => ({ perfect: 10, normal: 30, miss: 30 }),
+      getTimedBlockCooldown: () => 600,
+      getTimedBlockReduction: () => 0.5,
+      getStaminaNormalBlockReduction: value => value * 0.8,
+      endTimedBlock: (result, cooldown) => {
+        calls.push(["endTimedBlock", result, cooldown]);
+        playerBlock.active = false;
+        playerBlock.lastResult = result;
+        playerBlock.cooldownUntil = elapsed + cooldown;
+      },
+      playSound: (...args) => calls.push(["playSound", ...args]),
+      showOutcome: (...args) => calls.push(["showOutcome", ...args]),
+      t: value => value,
+      getPerfectBlockRefund: () => 7,
+      onPerfectBlock: () => calls.push(["onPerfectBlock"]),
+      tryTriggerBlockReward: () => calls.push(["tryTriggerBlockReward"]),
+      tryInterruptEnemy: () => calls.push(["tryInterruptEnemy"]),
+      extendPerfectBlockChain: () => calls.push(["extendPerfectBlockChain"]),
+      reducePerfectBlockChain: () => calls.push(["reducePerfectBlockChain"]),
+      addWeaponMasteryExp: () => calls.push(["addWeaponMasteryExp"]),
+      gainStamina: () => calls.push(["gainStamina"]),
+      healPlayer: () => calls.push(["healPlayer"]),
+      applyArmorBreak: () => calls.push(["applyArmorBreak"]),
+      applyBleed: () => calls.push(["applyBleed"]),
+      longswordOnPerfect: () => calls.push(["longswordOnPerfect"]),
+      updateStatusPlayerUI: () => calls.push(["updateStatusPlayerUI"]),
+      reduceSkillCooldown: () => calls.push(["reduceSkillCooldown"]),
+      setSkillDisabled: () => calls.push(["setSkillDisabled"]),
+      showReward: () => calls.push(["showReward"]),
+      showStaminaPopup: () => calls.push(["showStaminaPopup"]),
+      recalculateDefenseBonus: () => calls.push(["recalculateDefenseBonus"])
+    };
+    vm.runInNewContext(resolve + "\\nthis.resolve = resolveTimedBlock;", context);
+    return { context, calls, playerBlock };
+  }
+
+  for (const [elapsed, expectedResult, expectedReduction] of [
+    [100, "perfect", 1],
+    [120, "normal", 0.4],
+    [140, "miss", 0]
+  ]) {
+    const { context, calls, playerBlock } = createContext(true, elapsed);
+    const staminaBefore = context.gameState.resources.staminaState.current;
+    const result = context.resolve(100, { blockPower: 1 }, {});
+    assert.equal(result, expectedReduction);
+    assert.equal(playerBlock.lastResult, expectedResult);
+    assert.equal(context.gameState.flags?.isBlocked, undefined);
+    assert.equal(context.gameState.combat.flags.isBlocked, true);
+    assert.equal(context.gameState.resources.staminaState.current, staminaBefore);
+    assert.equal(context.gameState.expedition.modes.normal.level.perfectBlock, 0);
+    assert.equal(context.gameState.combat.perfectChainStacks, 3);
+    assert.equal(playerBlock.stackChain, 2);
+    assert.deepEqual(calls.filter(call => call[0] === "endTimedBlock").map(call => call[1]), [expectedResult]);
+    assert.equal(calls.some(call => !["endTimedBlock", "playSound", "showOutcome"].includes(call[0])), false);
+  }
+
+  const ordinary = createContext(false, 100);
+  const ordinaryResult = ordinary.context.resolve(100, { blockPower: 1 }, {});
+  assert.equal(ordinaryResult, 1);
+  assert.ok(ordinary.calls.some(call => call[0] === "onPerfectBlock"));
+  assert.ok(ordinary.calls.some(call => call[0] === "tryTriggerBlockReward"));
+  assert.ok(ordinary.calls.some(call => call[0] === "extendPerfectBlockChain"));
+  assert.equal(ordinary.context.gameState.resources.staminaState.current, 27);
+});
