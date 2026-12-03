@@ -301,3 +301,27 @@ test("Critical State defensive rescue cannot auto-resolve while the stance is in
   assert.match(applyBlock, /if \(!playerBlock\.active\) return incomingDamage/);
   assert.match(applyBlock, /playerBlock\.mode === "defensive" && gameState\.combat\.flags\.isCritical/);
 });
+
+
+test("Critical State death clears the infinite action lock and finisher timers", () => {
+  const utility = fs.readFileSync(path.join(__dirname, "../live/js/combat-utility.js"), "utf8");
+  const death = functionSource(utility, "handlePlayerDeath");
+  assert.match(death, /combat\.actionLock\?\.locked[\s\S]*?combat\.actionLock\.reason === "critical"[\s\S]*?unlockCriticalActions\(\)/);
+  assert.ok(death.indexOf("unlockCriticalActions()") < death.indexOf("exitCombat()"));
+  assert.match(death, /cancelCriticalFinisherBar\(\)/);
+});
+
+test("Critical State exit cancels its pending finisher warning and cleanup timers", () => {
+  const utility = fs.readFileSync(path.join(__dirname, "../live/js/combat-utility.js"), "utf8");
+  const animations = fs.readFileSync(path.join(__dirname, "../live/js/combat-animations.js"), "utf8");
+  const exit = functionSource(utility, "exitCriticalState");
+  const cancel = functionSource(animations, "cancelCriticalFinisherBar");
+  const start = functionSource(animations, "startFinisherBar");
+  assert.match(exit, /cancelCriticalFinisherBar\(\)/);
+  assert.match(cancel, /clearTimeout\(criticalFinisherWarningTimeout\)/);
+  assert.match(cancel, /clearTimeout\(criticalFinisherCleanupTimeout\)/);
+  assert.match(cancel, /enemyFinisherActive = false/);
+  assert.match(start, /criticalFinisherWarningTimeout = setTimeout/);
+  assert.match(start, /criticalFinisherCleanupTimeout = setTimeout/);
+  assert.match(start, /if \(gameState\.combat\.flags\.isCritical\)[\s\S]*?showEnemyOutcome/);
+});
