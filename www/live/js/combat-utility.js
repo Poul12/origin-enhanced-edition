@@ -1555,8 +1555,7 @@ function handlePlayerDeath() {
   stopEnemyAttack(gameState.world.selectedSlotIndex);
 
   // An infinite Critical State lock has no expiry timer; clear it on death.
-  if (combat.actionLock?.locked &&
-      (combat.actionLock.reason === "critical" || combat.actionLock.until === Infinity)) {
+  if (combat.actionLock?.locked && combat.actionLock.reason === "critical") {
     unlockCriticalActions();
   }
 
