@@ -1396,30 +1396,27 @@ function performEnemyFinisherAttack(enemy, slotIndex) {
     enemy.finisherTimeout = null;
   }
 
+  const perfectRescue =
+    (combat.flags.isBlocked && combat.playerBlock.lastResult === `perfect`) ||
+    enemy.bleedLastResult === `perfect` ||
+    enemy.spearLastResult === `perfect`;
+
+  if (perfectRescue) {
+    // A Critical State perfect is only a life-saving result. Do not resolve
+    // the finisher as a normal enemy hit or trigger any damage-side effects.
+    combat.stats.currentHp = 2;
+    triggerCriticalShake();
+    updatePlayerHp(2);
+    resolveFinalEnemyAttack(enemy);
+    return;
+  }
+
   let dmg = applyBlock(enemy.dmg, player, enemy);
   
   ({ dmg: dmg } = calculateReducedEnemyDamage(dmg, enemy, player));
   
-  if (combat.flags.isBlocked && combat.playerBlock.lastResult === `perfect`) { 
-    //combatState.isBlocked = false;
-    combat.stats.currentHp = 2;
-    //console.error("combat.stats.currentHp", combat.stats.currentHp);
-  }
-
-  if (enemy.bleedLastResult === `perfect`) {
-    combat.stats.currentHp = 2;
-    //console.error("combat.stats.currentHp bleed", combat.stats.currentHp);
-  }
-
-  if (enemy.spearLastResult === `perfect`) {
-    combat.stats.currentHp = 2;
-    //console.error("combat.stats.currentHp spear", combat.stats.currentHp);
-  }
-
-  
   triggerCriticalShake();
   
-  //console.error("combatState.currentHp in perform finsher attack and dmg", combat.stats.currentHp, dmg);
   updatePlayerHp(combat.stats.currentHp - dmg);
 
   resolveFinalEnemyAttack(enemy);
