@@ -457,7 +457,7 @@ test("Berserker Critical State finisher records only the rescue result and grant
     playerAttackCooldown: { playerCooldownEnd: 0 },
     gameTime: {}
   };
-  vm.runInNewContext(handler + "\\nthis.handle = handleBleedAttack;", context);
+  vm.runInNewContext(handler + "\nthis.handle = handleBleedAttack;", context);
 
   context.handle(enemy, {});
 
@@ -481,7 +481,7 @@ test("Warden Critical State hit bypasses normal spear debuff application", () =>
     resolveSpearControl: enemy => calls.push(["resolveSpearControl", enemy]),
     applySpearDebuff: (...args) => calls.push(["applySpearDebuff", ...args])
   };
-  vm.runInNewContext(handler + "\\nthis.handle = spearOnHit;", context);
+  vm.runInNewContext(handler + "\nthis.handle = spearOnHit;", context);
   const enemy = { spear: { stacks: 0 } };
 
   context.handle(enemy, { str: 100 });
@@ -525,7 +525,7 @@ test("Warden Critical State timing records only the rescue result and grants no 
       document: { getElementById: () => ({ classList: { add() {}, remove() {} } }), querySelectorAll: () => [] },
       requestAnimationFrame: callback => callback()
     };
-    vm.runInNewContext(resolver + "\\nthis.resolve = resolveSpearControl;", context);
+    vm.runInNewContext(resolver + "\nthis.resolve = resolveSpearControl;", context);
 
     context.resolve(enemy);
 
@@ -564,7 +564,7 @@ test("Critical State perfect rescue for Duelist, Berserker, and Warden skips all
       updatePlayerHp: hp => { calls.push(["updatePlayerHp", hp]); combat.stats.currentHp = hp; },
       resolveFinalEnemyAttack: target => calls.push(["resolveFinalEnemyAttack", target])
     };
-    vm.runInNewContext(finisher + "\\nthis.runFinisher = performEnemyFinisherAttack;", context);
+    vm.runInNewContext(finisher + "\nthis.runFinisher = performEnemyFinisherAttack;", context);
 
     context.runFinisher(enemy, 0);
 
