@@ -28,6 +28,7 @@ function createMenuHarness(saveStory, mode = "story") {
     localStorage,
     gameState: { world: { mode } },
     appState: { recoveryNeeded: false },
+    window: { RuntimeDiagnostics: { record() {}, recordRecovery() {}, captureError() {} } },
     parseSavePayload: (serialized) => {
       try {
         const parsed = JSON.parse(serialized);
@@ -81,6 +82,7 @@ function createGameHarness(initialStorage = {}, now = Date.now()) {
   const context = vm.createContext({
     localStorage,
     Date: FixedDate,
+    window: { RuntimeDiagnostics: { record() {}, recordRecovery() {}, captureError() {} } },
     console
   });
 
@@ -397,6 +399,7 @@ function createBuffHarness({ now = 1800000000000, gameTime = 5000, activeBuffs =
   let currentTime = now;
   let nextTimerId = 1;
   const timers = new Map();
+  const scheduledTimers = new Map();
   const applied = [];
   const removed = [];
   const gameState = { combat: { activeBuffs } };
@@ -427,8 +430,25 @@ function createBuffHarness({ now = 1800000000000, gameTime = 5000, activeBuffs =
     Date: FakeDate,
     setTimeout: setTimeoutFake,
     clearTimeout: clearTimeoutFake,
+    window: { RuntimeDiagnostics: { record() {}, recordRecovery() {}, captureError() {} } },
     gameState,
     appState,
+    scheduleCombatTimer(key, callback, delay) {
+      cancelCombatTimer(key);
+      const timerId = setTimeoutFake(callback, delay);
+      scheduledTimers.set(key, timerId);
+      return key;
+    },
+    cancelCombatTimer(key) {
+      const timerId = scheduledTimers.get(key);
+      if (timerId !== undefined) clearTimeoutFake(timerId);
+      scheduledTimers.delete(key);
+    },
+    getCombatTimerRemaining(key) {
+      const timerId = scheduledTimers.get(key);
+      const timer = timerId === undefined ? null : timers.get(timerId);
+      return timer ? Math.max(0, timer.dueAt - currentTime) : null;
+    },
     getGameTime: () => appState.gameTime,
     saveGame() {},
     updatePlayerDmg(value) { applied.push(["dmg", value]); },
