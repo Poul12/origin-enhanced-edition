@@ -326,3 +326,10 @@ test("Critical State exit cancels its pending finisher warning and cleanup timer
   assert.match(start, /criticalFinisherCleanupTimeout = setTimeout/);
   assert.match(start, /if \(gameState\.combat\.flags\.isCritical\)[\s\S]*?showEnemyOutcome/);
 });
+
+test("Critical State Perfect Block does not advance Duelist precision chain", () => {
+  const combat = fs.readFileSync(path.join(__dirname, "../live/js/combat.js"), "utf8");
+  const resolve = functionSource(combat, "resolveTimedBlock");
+  assert.match(resolve, /if \(!gameState\.combat\.flags\.isCritical\) \{\s*extendPerfectBlockChain\(playerBlock\);\s*\}/);
+  assert.equal((resolve.match(/extendPerfectBlockChain\(playerBlock\)/g) || []).length, 1);
+});
