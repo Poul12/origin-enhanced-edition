@@ -8,6 +8,7 @@ const enemySource = fs.readFileSync(path.join(__dirname, "../live/js/enemy.js"),
 const skillSource = fs.readFileSync(path.join(__dirname, "../live/js/skills-combat.js"), "utf8");
 const enemySkillsSource = fs.readFileSync(path.join(__dirname, "../live/js/enemy-skills.js"), "utf8");
 const combatSource = fs.readFileSync(path.join(__dirname, "../live/js/combat.js"), "utf8");
+const combatStyleSource = fs.readFileSync(path.join(__dirname, "../live/js/combat-style.js"), "utf8");
 const menuViewSource = fs.readFileSync(path.join(__dirname, "../js/views/menuView.js"), "utf8");
 const sharedSource = fs.readFileSync(path.join(__dirname, "../js/shared.js"), "utf8");
 
@@ -421,4 +422,51 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
   assert.ok(ordinary.calls.some(call => call[0] === "tryTriggerBlockReward"));
   assert.ok(ordinary.calls.some(call => call[0] === "extendPerfectBlockChain"));
   assert.equal(ordinary.context.gameState.resources.staminaState.current, 27);
+});
+
+
+test("Berserker Critical State finisher records only the rescue result and grants no normal bleed effects", () => {
+  const handler = functionSource(combatStyleSource, "handleBleedAttack");
+  const calls = [];
+  const enemy = {
+    bleedStacks: 3,
+    bleedReady: true,
+    perfectBleed: { stacks: 2 },
+    hitAfterResolve: false
+  };
+  const context = {
+    getTimingResult: () => "perfect",
+    gameState: {
+      combat: { flags: { isCritical: true }, bleedTimingActive: true },
+      world: { selectedSlotIndex: 4 }
+    },
+    stopBleedTimingUI: () => calls.push(["stopBleedTimingUI"]),
+    performEnemyFinisherAttack: (...args) => calls.push(["performEnemyFinisherAttack", ...args]),
+    extendBleedStack: () => calls.push(["extendBleedStack"]),
+    playSound: () => calls.push(["playSound"]),
+    triggerBleedBurst: () => calls.push(["triggerBleedBurst"]),
+    triggerCriticalShake: () => calls.push(["triggerCriticalShake"]),
+    showOutcome: () => calls.push(["showOutcome"]),
+    reduceBleedStack: () => calls.push(["reduceBleedStack"]),
+    updateBleedRing: () => calls.push(["updateBleedRing"]),
+    performance: { now: () => 1234 },
+    getPlayerAttackSpeed: () => 1,
+    calculatePlayerCooldown: () => 500,
+    startAttackCooldown: () => calls.push(["startAttackCooldown"]),
+    playerAttackCooldown: { playerCooldownEnd: 0 },
+    gameTime: {}
+  };
+  vm.runInNewContext(handler + "\\nthis.handle = handleBleedAttack;", context);
+
+  context.handle(enemy, {});
+
+  assert.equal(enemy.bleedLastResult, "perfect");
+  assert.equal(enemy.bleedStacks, 3);
+  assert.equal(enemy.bleedReady, true);
+  assert.equal(enemy.hitAfterResolve, true);
+  assert.equal(context.gameState.combat.bleedTimingActive, false);
+  assert.deepEqual(calls, [
+    ["stopBleedTimingUI"],
+    ["performEnemyFinisherAttack", enemy, 4]
+  ]);
 });
