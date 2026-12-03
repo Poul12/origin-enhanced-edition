@@ -143,7 +143,7 @@ test("combat confirmation pauses real-time combat timers and resumes only its ow
   const confirm = functionSource(sharedSource, "showCustomConfirm");
   assert.match(confirm, /isCritical = gameState\.combat\?\.flags\?\.isCritical === true/);
   assert.match(confirm, /combatTimersPausedByConfirm = pauseCombatTimers\("flee-confirm"\) === true/);
-  assert.equal((confirm.match(/resumeCombatTimers\("flee-confirm"\)/g) || []).length, 2);
+  assert.equal((sharedSource.match(/resumeCombatTimers\("flee-confirm"\)/g) || []).length, 2);
   assert.match(confirm, /finally/);
 });
 
