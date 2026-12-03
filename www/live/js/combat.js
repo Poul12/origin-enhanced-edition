@@ -2196,6 +2196,30 @@ function resolveTimedBlock(damage, player, enemy) {
   const { perfect, normal, miss } = getBlockWindows(player);
   
   const perfectCooldown = getTimedBlockCooldown(player.blockPower);
+
+  // Critical State uses Perfect Block only to survive the finisher. Do not
+  // trigger ordinary block refunds, affixes, rewards, mastery, or chain effects.
+  if (gameState.combat.flags.isCritical) {
+    if (offset <= perfect) {
+      endTimedBlock("perfect", perfectCooldown);
+      playSound("perfect", 0.38);
+      showOutcome("perfect", `${t("perfect_outcome")}`);
+      return 1.0;
+    }
+
+    if (offset <= normal) {
+      const timedBlockReduction = getTimedBlockReduction(player.blockPower);
+      const finalBlockReduction = getStaminaNormalBlockReduction(timedBlockReduction);
+      endTimedBlock("normal", 3500);
+      playSound("normal", 0.40);
+      showOutcome("normal", `${t("good_outcome")}`);
+      return finalBlockReduction;
+    }
+
+    endTimedBlock("miss", 3500);
+    showOutcome("miss", `${t("miss_outcome")}`);
+    return 0;
+  }
  // console.error(`offset, perfect, normal`, offset, perfect, normal);
 
   if (offset <= perfect) {
