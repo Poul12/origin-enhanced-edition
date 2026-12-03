@@ -1658,7 +1658,8 @@ function showBleedTimingUI(player) {
     
     let criticalMultiplier = 1;
     if(gameState.combat.flags.isCritical) {
-      criticalMultiplier = 1.6;
+      // Critical State Berserker rescue: halve the previous 1.6x sweep speed.
+      criticalMultiplier = 0.8;
     }
     
     const progress = Math.abs(Math.sin(cycle * criticalMultiplier * Math.PI));
