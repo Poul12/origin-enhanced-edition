@@ -142,7 +142,7 @@ test("combat recovery does not scroll the rebuilt battle view to the attack dial
 test("combat confirmation pauses real-time combat timers and resumes only its own pause", () => {
   const confirm = functionSource(sharedSource, "showCustomConfirm");
   assert.match(confirm, /isCritical = gameState\.combat\?\.flags\?\.isCritical === true/);
-  assert.match(confirm, /combatTimersPausedByConfirm = pauseCombatTimers\(\) === true/);
+  assert.match(confirm, /combatTimersPausedByConfirm = pauseCombatTimers\("flee-confirm"\) === true/);
   assert.equal((confirm.match(/resumeCombatTimers\(\)/g) || []).length, 2);
   assert.match(confirm, /finally/);
 });
@@ -165,7 +165,8 @@ test("combat timer manager preserves remaining time across visibility pause", ()
       return id;
     },
     clearTimeout: id => timers.delete(id),
-    gameState: { combat: { actionLock: { locked: false, until: 0 } } }
+    gameState: { combat: { actionLock: { locked: false, until: 0 } } },
+    window: { RuntimeDiagnostics: { record() {} } }
   };
   context.advance = ms => {
     now += ms;
