@@ -356,6 +356,7 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
         resources: { staminaState: { current: 20, max: 100 } }
       },
       getGameTime: () => elapsed,
+      PERFECT_CENTER: 260,
       getBlockWindows: () => ({ perfect: 10, normal: 30, miss: 30 }),
       getTimedBlockCooldown: () => 600,
       getTimedBlockReduction: () => 0.5,
@@ -393,9 +394,9 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
   }
 
   for (const [elapsed, expectedResult, expectedReduction] of [
-    [100, "perfect", 1],
-    [120, "normal", 0.4],
-    [140, "miss", 0]
+    [260, "perfect", 1],
+    [280, "normal", 0.4],
+    [300, "miss", 0]
   ]) {
     const { context, calls, playerBlock } = createContext(true, elapsed);
     const staminaBefore = context.gameState.resources.staminaState.current;
@@ -412,7 +413,7 @@ test("Critical State block timing grants no ordinary Perfect Block rewards or si
     assert.equal(calls.some(call => !["endTimedBlock", "playSound", "showOutcome"].includes(call[0])), false);
   }
 
-  const ordinary = createContext(false, 100);
+  const ordinary = createContext(false, 260);
   const ordinaryResult = ordinary.context.resolve(100, { blockPower: 1 }, {});
   assert.equal(ordinaryResult, 1);
   assert.ok(ordinary.calls.some(call => call[0] === "onPerfectBlock"));
