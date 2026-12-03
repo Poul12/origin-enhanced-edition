@@ -9,6 +9,7 @@ const skillSource = fs.readFileSync(path.join(__dirname, "../live/js/skills-comb
 const enemySkillsSource = fs.readFileSync(path.join(__dirname, "../live/js/enemy-skills.js"), "utf8");
 const combatSource = fs.readFileSync(path.join(__dirname, "../live/js/combat.js"), "utf8");
 const combatStyleSource = fs.readFileSync(path.join(__dirname, "../live/js/combat-style.js"), "utf8");
+const combatUtilitySource = fs.readFileSync(path.join(__dirname, "../live/js/combat-utility.js"), "utf8");
 const menuViewSource = fs.readFileSync(path.join(__dirname, "../js/views/menuView.js"), "utf8");
 const sharedSource = fs.readFileSync(path.join(__dirname, "../js/shared.js"), "utf8");
 
@@ -469,4 +470,43 @@ test("Berserker Critical State finisher records only the rescue result and grant
     ["stopBleedTimingUI"],
     ["performEnemyFinisherAttack", enemy, 4]
   ]);
+});
+
+
+test("Critical State perfect rescue for Duelist, Berserker, and Warden skips all finisher damage resolution", () => {
+  const finisher = functionSource(combatUtilitySource, "performEnemyFinisherAttack");
+  for (const resultType of ["block", "bleed", "spear"]) {
+    const calls = [];
+    const enemy = {
+      dmg: 999,
+      finisherTimeout: null,
+      bleedLastResult: resultType === "bleed" ? "perfect" : null,
+      spearLastResult: resultType === "spear" ? "perfect" : null
+    };
+    const combat = {
+      flags: { isCritical: true, finisherResolved: false, isBlocked: resultType === "block" },
+      playerBlock: { lastResult: resultType === "block" ? "perfect" : null },
+      stats: { currentHp: 0 }
+    };
+    const context = {
+      gameState: { combat },
+      getPlayerStats: () => ({}),
+      clearTimeout: () => calls.push(["clearTimeout"]),
+      applyBlock: () => { calls.push(["applyBlock"]); return 999; },
+      calculateReducedEnemyDamage: () => { calls.push(["calculateReducedEnemyDamage"]); return { dmg: 999 }; },
+      triggerCriticalShake: () => calls.push(["triggerCriticalShake"]),
+      updatePlayerHp: hp => { calls.push(["updatePlayerHp", hp]); combat.stats.currentHp = hp; },
+      resolveFinalEnemyAttack: target => calls.push(["resolveFinalEnemyAttack", target])
+    };
+    vm.runInNewContext(finisher + "\\nthis.runFinisher = performEnemyFinisherAttack;", context);
+
+    context.runFinisher(enemy, 0);
+
+    assert.equal(combat.stats.currentHp, 2, resultType);
+    assert.equal(combat.flags.finisherResolved, true, resultType);
+    assert.equal(calls.some(call => call[0] === "applyBlock"), false, resultType);
+    assert.equal(calls.some(call => call[0] === "calculateReducedEnemyDamage"), false, resultType);
+    assert.deepEqual(calls.filter(call => call[0] === "updatePlayerHp").map(call => call[1]), [2]);
+    assert.equal(calls.some(call => call[0] === "resolveFinalEnemyAttack"), true, resultType);
+  }
 });
