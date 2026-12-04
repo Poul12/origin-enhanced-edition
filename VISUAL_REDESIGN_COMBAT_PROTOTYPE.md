@@ -20,15 +20,18 @@ The supplied user reference is the visual acceptance target. This document does 
 
 Repository: `Poul12/origin-enhanced-edition`  
 Branch: `feature/save-import-restore`  
-Inspected HEAD: `43a343ae3afb58d0c3ed082b2a7234ac193a1424`
+Inspected HEAD: `b9a77a15e099398d30966f050a1e74119f225f22`
 
 Relevant implementation:
 
 - `www/live/js/views/battleView.js` builds the battle view template and owns `renderBattleView()`, `initBattleView()` and `destroyBattleView()`.
 - `www/walka.html` is the older/static battle markup; the live runtime currently builds the actual battle view from `battleView.js`.
 - `www/live/js/combat.js` starts encounters and renders the player combat avatar. `renderPlayerAvatar()` composes the player from equipment layers.
-- `www/live/js/battle.js` renders exploration slots and enemies. The selected enemy remains inside `#explore-options` during combat.
-- `www/live/css/battle.css` styles the current slot-based presentation and combat animations.
+- `www/live/js/battle.js` renders exploration slots and enemies. The selected enemy remains inside `#explore-options` during combat; its sprite is an image with ID `enemy-slot-${i}` and is appended inside the selected `.explore-slot`.
+- `www/live/js/combat.js` obtains the selected enemy through `.explore-slot[data-index]`, attaches `enemy.dom.slot` to that slot, appends `.enemy-content` to the enemy image, and animates the player through `#player-combat-slot.fade-in`. This confirms that moving the selected enemy or player nodes to a new wrapper would break assumptions unless all consumers are adapted.
+- `www/live/css/battle.css` styles the current slot-based presentation and combat animations. Player slot and enemy slot currently have approximately 87 × 150 px containers; player layered avatar is 78 × 125 px; enemy sprite is created inline at 80 × 120 px.
+- `www/js/menu.js` contains `liveCssLoadPath()` and its list includes `live/css/battle.css`, but the checked startup path did not show a call to that function. Before adding a prototype stylesheet, trace the active CSS loading path instead of assuming this helper is active.
+- `www/js/asset-manager.js` resolves code files (`.js`/`.css`) from the local checkout on `localhost`/`127.0.0.1`, but ordinary image assets are served from the configured external asset repository (`Poul12.github.io/rpglooter-assets`) unless locally cached/offline fallback applies. A new background image therefore needs an explicit asset-delivery decision; placing it only in this repository will not automatically make it available in the normal online runtime.
 - `www/js/assetBundles.js` declares combat, enemy and story assets.
 - `www/js/asset-manager.js` resolves and preloads assets from the existing asset-management system.
 - `www/live/js/location.js` maps current location IDs to existing small slot backgrounds. The first active Story locations are currently Elmaris Port, Thalorn Village and Reaper's Road; do not silently rename these to Rivenfell.
@@ -79,13 +82,14 @@ Do not bake characters, text, health bars, icons or buttons into the background 
 
 ## Implementation sequence
 
-1. **Finish DOM/CSS dependency audit.** Trace every combat node used by combat, animation, HUD and cleanup code. Identify stylesheet loading and asset preloading.
-2. **Add a non-destructive arena wrapper.** Keep current IDs and controls intact; initially use the current player/enemy sprites and existing combat behavior.
-3. **Add the portrait arena layout.** Scope all visual rules to the new wrapper and the combat view. Hide the old VS treatment visually only after confirming no logic depends on it.
-4. **Add the forest environment asset.** Use a clean background with no characters/UI; register it in the chosen asset pipeline. Keep it separate from player/enemy sprites.
-5. **Scale and position combatants.** Reuse the current layered player equipment and enemy sprite rendering. Validate hit/attack/dodge/windup/death animations at the new scale.
-6. **Restyle health bars, HUD and controls.** Preserve values, selectors, handlers and cooldown/status feedback.
-7. **Run regression checks and user device test.** Check ordinary combat, each combat style, Critical State, pause/flee, status effects, potions, skills, enemy death, victory/defeat and view cleanup. Compare visual output at the user's portrait viewport.
+1. **Finish DOM/CSS dependency audit.** Trace all selectors, DOM-parent assumptions, transforms and combat animation targets. Confirm which CSS loading function actually runs at startup.
+2. **Choose and verify the background delivery path.** The image asset host is a separate repository from `origin-enhanced-edition`; do not silently publish to it. For local prototype testing, decide whether to use a documented local asset path or a temporary asset-host update after explicit approval.
+3. **Add a non-destructive arena presentation layer.** Prefer styling the existing `#combat-slots` and its descendants first. Do not move `#player-combat-slot`, the selected `.explore-slot`, enemy sprite, or their health/status/effect nodes until every parent-dependent consumer has been audited.
+4. **Add the portrait arena layout.** Scope all visual rules to the battle view. Suppress the old VS graphic visually only after confirming no logic depends on it.
+5. **Integrate the clean forest background as a separate reusable asset.** Keep characters, HUD, controls and effects out of the image.
+6. **Scale and position combatants.** Reuse the current layered player equipment and enemy sprite rendering. Validate hit/attack/dodge/windup/death animations at the new scale; note that the current player entrance animation applies transforms to the slot itself.
+7. **Restyle health bars, HUD and controls.** Preserve values, selectors, handlers, hit targets, cooldown/status feedback and the existing thumb-friendly controls.
+8. **Run regression checks and user device test.** Check ordinary combat, each combat style, Critical State, pause/flee, status effects, potions, skills, enemy death, victory/defeat and view cleanup. Compare visual output at the user's portrait viewport.
 
 ## Acceptance criteria
 
@@ -105,3 +109,18 @@ Do not bake characters, text, health bars, icons or buttons into the background 
 - Replacing all enemies, player layers, skill icons or the entire asset library.
 - Redesigning exploration, inventory, skills, menu or other screens yet.
 - Publishing/deploying new assets to the external asset repository without a separate, explicit deployment decision.
+
+
+## Follow-up audit findings (HEAD b9a77a1)
+
+- The selected enemy is not a detached battle actor: it remains a selected exploration slot. `startCombat(i)` stores that slot in `enemy.dom.slot`, adds `.enemy-content` to the `#enemy-slot-i` image, and later calls `renderOptions()` and `renderPlayerCombatSlot(enemy)`. The first prototype should therefore change the visual presentation without relocating these nodes.
+- The player entrance animation uses `#player-combat-slot.fade-in` and transforms the slot from offscreen to its combat position. Scaling the slot itself can conflict with this transform; the player avatar layer should be scaled/positioned separately where possible.
+- The enemy sprite receives inline width/height of 80 × 120 px in `battle.js`; CSS-only width changes may be overridden by inline dimensions unless targeted deliberately.
+- The live CSS helper `liveCssLoadPath()` is defined in `www/js/menu.js` and includes `live/css/battle.css`, but no call was found in the inspected `bootGame()` / `startGame()` path. The current CSS delivery path remains to be verified before wiring a new stylesheet.
+- Image assets are resolved separately from local code files. In local browser testing, JS/CSS paths resolve to the current checkout, while ordinary images use the external asset host unless cached or offline. Do not assume a generated background placed in this repo will load in online mode.
+
+## Current work state
+
+- The forest background has been generated as a visual concept only. It has not been committed to either repository, registered in a manifest, or wired into the runtime.
+- No gameplay code, CSS, or runtime DOM has been modified for the arena yet.
+- Next safe coding slice: verify the active CSS loader and asset source, then add a strictly scoped visual layer that preserves all current combat DOM nodes and event targets.
