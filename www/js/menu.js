@@ -1823,6 +1823,7 @@ async function liveCssLoadPath() {
     //"live/css/menu.css",
     "live/css/map.css",
     "live/css/battle.css",
+    "live/css/combat-arena-prototype.css",
     "live/css/explore.css",
     "live/css/skills.css",
     "live/css/inventory.css",
