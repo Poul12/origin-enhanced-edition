@@ -143,3 +143,13 @@ Next implementation steps:
 2. If the coverage is correct, replace the temporary gradients with the approved portrait forest environment image after confirming the asset delivery destination. Do not write to the separate asset repository without explicit permission.
 3. Design and implement the new HUD as a separate phase: top resources/stats, HP and stamina orbs, EXP/mastery, combat status indicators, skills/actions and potions. Preserve existing IDs, event delegation, and state updates while changing presentation.
 4. Only after the scene composition is approved, tune exploration slots and combatant scale/placement. Do not conflate exploration's four-slot row with the selected enemy's combat presentation.
+
+
+## Rivenfell artwork integration — 2026-12-05
+
+- The user confirmed that `img/backgrounds/rivenfell-forest-scene.png` is present in `Poul12/rpglooter-assets` on `gh-pages` and authorized using it in Origin Enhanced Edition.
+- Verified the asset repository tree contains the PNG at that exact path (3,562,067 bytes). The manifest already contains it with hash `073e5e7301b72f4dc0a2c9c7e12a586c`; the local PNG's MD5 was independently computed and matches. No asset repository files or manifest entries were changed.
+- `www/js/app.js` now calls `preloadLocationSceneAsset()` before loading the live CSS/JS runtime. It uses the existing `setCssAssetVar` / AssetManager pipeline to decode and set `--location-scene-bg`. Failure is caught and logged so a missing/offline image does not block game startup.
+- `www/live/css/combat-arena-prototype.css` now uses `var(--location-scene-bg, none)` as the full-screen `#game-layer` background, with a restrained dark overlay for legibility and the existing gradient atmosphere as fallback. It does not change slot geometry or combat behavior. The fixed bottom navigation remains outside the background layer's intended visible coverage as before.
+- Implementation commits: app loader `32b95020cff3a933628042ca6ee6c77e2af82c1d`; scene CSS `03ab3c79f41c515172741dcc97a0dc77f9c0d9a8`.
+- Next: user should hard-refresh the local Story build and inspect the background in both exploration and combat. Verify that the forest image loads, covers the playable scene behind the HUD, and that the bottom navigation remains separate. No on-device visual test has been performed by the assistant.
