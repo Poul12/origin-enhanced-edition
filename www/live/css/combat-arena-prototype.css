@@ -47,3 +47,153 @@
  * #explore-options, .explore-slot or .enemy-slot.
  * Their existing positions, transforms and animations remain authoritative.
  */
+
+
+/* =========================================================
+   Battle HUD prototype — portrait with horizontal resources
+   ========================================================= */
+#game-layer:has(#battle-view) .combat-hud {
+  position: fixed;
+  top: var(--stats-h);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, rgba(7, 10, 10, .72), rgba(7, 10, 10, .28));
+  z-index: 999;
+}
+
+#game-layer:has(#battle-view) .player-resource-hud {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(72vw, 390px);
+  min-width: 0;
+  flex: 0 1 390px;
+}
+
+#game-layer:has(#battle-view) .player-avatar-frame {
+  position: relative;
+  flex: 0 0 clamp(44px, 13vw, 58px);
+  width: clamp(44px, 13vw, 58px);
+  height: clamp(44px, 13vw, 58px);
+  padding: 3px;
+  box-sizing: border-box;
+  border: 2px solid #9a8151;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #34312a, #090a0a 58%, #51432d);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.9), 0 3px 10px rgba(0,0,0,.8), inset 0 0 7px rgba(226,194,126,.25);
+  overflow: hidden;
+}
+
+#game-layer:has(#battle-view) #battle-player-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+#game-layer:has(#battle-view) .player-resource-bars {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+#game-layer:has(#battle-view) .player-resource-bar {
+  position: relative;
+  width: 100%;
+  height: 17px;
+  min-width: 0;
+  border: 1px solid rgba(190, 163, 111, .72);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(10,12,13,.96), rgba(25,25,24,.92));
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,.75);
+  overflow: hidden;
+}
+
+#game-layer:has(#battle-view) .player-resource-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  height: 100%;
+  transition: width .22s ease-out;
+}
+
+#game-layer:has(#battle-view) .hp-resource-bar .player-resource-fill {
+  background: linear-gradient(180deg, #ef4a42 0%, #a50e13 48%, #5d080b 100%);
+  box-shadow: inset 0 1px 2px rgba(255,190,170,.45), 2px 0 6px rgba(190,20,20,.35);
+}
+
+#game-layer:has(#battle-view) .stamina-resource-bar .player-resource-fill {
+  background: linear-gradient(180deg, #72eaff 0%, #087da5 48%, #06384f 100%);
+  box-shadow: inset 0 1px 2px rgba(205,250,255,.5), 2px 0 6px rgba(0,150,210,.35);
+}
+
+#game-layer:has(#battle-view) .player-resource-label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff;
+  font: 700 11px/1 Georgia, serif;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#game-layer:has(#battle-view) .player-resource-icon {
+  color: #ffe2d6;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 1px 3px #000;
+}
+
+#game-layer:has(#battle-view) .stamina-resource-bar .player-resource-icon {
+  color: #c9f8ff;
+}
+
+#game-layer:has(#battle-view) .legacy-resource-orbs {
+  display: none !important;
+}
+
+#game-layer:has(#battle-view) .combat-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 6px;
+  background: transparent;
+}
+
+@media (max-width: 380px) {
+  #game-layer:has(#battle-view) .combat-hud {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  #game-layer:has(#battle-view) .player-resource-hud {
+    width: 70vw;
+    gap: 7px;
+  }
+
+  #game-layer:has(#battle-view) .player-resource-bar {
+    height: 16px;
+  }
+
+  #game-layer:has(#battle-view) .player-resource-label {
+    font-size: 10px;
+  }
+}
