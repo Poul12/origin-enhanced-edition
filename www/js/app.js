@@ -271,10 +271,28 @@ async function preloadCssAssets() {
   await setCssAssetVar("--skill-tree-bg", "img/backgrounds/tree-skills-bg.png");
 }
 
+async function preloadLocationSceneAsset() {
+  try {
+    await setCssAssetVar(
+      "--location-scene-bg",
+      "img/backgrounds/rivenfell-forest-scene.png"
+    );
+    appTrace("location-scene.asset-ready");
+  } catch (error) {
+    // The scene artwork is an enhancement; never block game startup if it
+    // cannot be resolved (for example, when offline and not yet cached).
+    console.warn("⚠️ Location scene background unavailable", error);
+    appTrace("location-scene.asset-failed", {
+      message: String(error?.message || error)
+    });
+  }
+}
+
 async function loadLiveRuntime() {
   const startedAt = performance.now();
   appTrace("live-runtime.load.start");
   try {
+    await preloadLocationSceneAsset();
     await Promise.all([liveCssLoadPath(), liveJsLoadPath()]);
     appTrace("live-runtime.load.complete", { durationMs: Math.round(performance.now() - startedAt) });
   } catch (error) {
