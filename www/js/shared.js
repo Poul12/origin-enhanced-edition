@@ -1425,13 +1425,11 @@ function setStatValue(id, value) {
 
 function renderStaminaOrb(stamina, maxStamina) {
   const staminaLabelEl = document.getElementById("stamina-label");
+  const battleLabelEl = document.getElementById("player-stamina-bar-label");
   
-  if(staminaLabelEl) {
-    //console.error(`in if renderStaminaOrb stamina, maxStamina`, stamina, maxStamina);
-    staminaLabelEl.textContent = `${stamina.toFixed(0)} / ${maxStamina}`;
-  }
-  
-  //console.error(`renderStaminaOrb stamina, maxStamina`, stamina, maxStamina);
+  const formattedStamina = `${stamina.toFixed(0)} / ${maxStamina}`;
+  if (staminaLabelEl) staminaLabelEl.textContent = formattedStamina;
+  if (battleLabelEl) battleLabelEl.textContent = formattedStamina;
   
   const staminaOrb = document?.getElementById("stamina-orb-fill");
   const orb = document.querySelector(".stamina-orb");
@@ -1439,6 +1437,8 @@ function renderStaminaOrb(stamina, maxStamina) {
   if (staminaOrb && maxStamina) {
     const percent = Math.min(100, Math.round(100 * stamina / maxStamina));
     document.querySelector(".stamina-orb .orb-liquid").style.height = percent + "%";
+    const battleFill = document.getElementById("player-stamina-bar-fill");
+    if (battleFill) battleFill.style.width = percent + "%";
     orb.classList.toggle("full", percent >= 99);
     
     if (percent < 20) {
@@ -1446,9 +1446,7 @@ function renderStaminaOrb(stamina, maxStamina) {
     } else if (percent >= 25) {
       orb.classList.remove("low");
     }
-
   }
-
 }
 
 /*function renderHpBar(hp, maxHp) {
@@ -1609,6 +1607,12 @@ function renderHpBar(hp, maxHp) {
         `${formatNumber(hp)}/${formatNumber(maxHp)}`;
     }
   }
+
+  const battleHpFill = document.getElementById("player-hp-bar-fill");
+  const battleHpLabel = document.getElementById("player-hp-bar-label");
+  const hpPercent = maxHp > 0 ? Math.max(0, Math.min(100, (hp / maxHp) * 100)) : 0;
+  if (battleHpFill) battleHpFill.style.width = hpPercent + "%";
+  if (battleHpLabel) battleHpLabel.textContent = `${formatNumber(hp)} / ${formatNumber(maxHp)}`;
   
   const hpOrb = document.getElementById("hp-orb-fill");
   const orb = document.querySelector(".hp-orb");
