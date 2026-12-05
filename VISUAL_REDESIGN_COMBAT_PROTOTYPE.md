@@ -153,3 +153,13 @@ Next implementation steps:
 - `www/live/css/combat-arena-prototype.css` now uses `var(--location-scene-bg, none)` as the full-screen `#game-layer` background, with a restrained dark overlay for legibility and the existing gradient atmosphere as fallback. It does not change slot geometry or combat behavior. The fixed bottom navigation remains outside the background layer's intended visible coverage as before.
 - Implementation commits: app loader `32b95020cff3a933628042ca6ee6c77e2af82c1d`; scene CSS `03ab3c79f41c515172741dcc97a0dc77f9c0d9a8`.
 - Next: user should hard-refresh the local Story build and inspect the background in both exploration and combat. Verify that the forest image loads, covers the playable scene behind the HUD, and that the bottom navigation remains separate. No on-device visual test has been performed by the assistant.
+
+
+## Browser asset-cache failure — 2026-12-05
+
+- User reported the launcher error `Problem with data files save` while entering Story after the Rivenfell artwork was added.
+- The supplied diagnostics confirmed that the Story save loaded successfully and the remote asset manifest loaded successfully (709 entries). The failure occurred while downloading the single new PNG and calling `AssetManager.saveFile()` -> `Filesystem.writeFile()`. The browser local-test environment has no Capacitor Filesystem plugin; this is a browser asset-cache incompatibility, not a corrupted `save_story`.
+- In `www/js/asset-manager.js`, after loading the remote manifest, AssetManager now checks for the Capacitor Filesystem plugin. If unavailable, it switches to remote asset URLs and returns `online_remote` without attempting local cache writes or cleanup. Native Capacitor builds with Filesystem present retain the existing cache/sync behavior.
+- Fix commit: `141a1ffe0125326894ac022a55131930c0c339fc`.
+- Static verification confirmed the guard is after successful remote manifest loading and before the update/sync/write path; the existing Rivenfell preloader and CSS variable remain wired. The assistant has not run the app on the user's device.
+- Next: refresh the local browser Story build and retry Continue. If the launcher opens, verify that the forest scene image appears; then export a fresh diagnostics report only if another error occurs. No save data should be deleted or reset for this fix.
