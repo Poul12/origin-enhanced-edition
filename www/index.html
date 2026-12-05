@@ -164,35 +164,42 @@
 <!-- TOP COMBAT HUD -->
 <div class="combat-hud">
 
-  <!-- HP ORB -->
-  <div class="orb-container left" data-stat="hpstat">
-    <div class="orb hp-orb">
-      <div class="orb-liquid" id="hp-orb-fill"></div>
-      <div class="orb-glass"></div>
-      <div class="orb-label" id="hp-label">100 / 100</div>
+  <div class="player-resource-hud">
+    <div class="player-avatar-frame">
+      <img
+        id="battle-player-avatar"
+        data-src="assets/bootstrap/img/classes/warrior-avatar.png"
+        alt="Postać gracza"
+      >
     </div>
-    
-    <span id="hp-label-diff" class="stat-diff"></span>
-    <span id="hp-label-diff-preview" class="stat-diff stat-preview"></span>  
-    
-    <div class="orb-frame">
-         <img data-src="img/backgrounds/hp-orb-frame3.png" alt="HP Orb" class="orb-img">
+
+    <div class="player-resource-bars">
+      <div class="player-resource-bar hp-resource-bar">
+        <div class="player-resource-fill" id="player-hp-bar-fill"></div>
+        <div class="player-resource-label">
+          <span class="player-resource-icon">♥</span>
+          <span id="player-hp-bar-label">100 / 100</span>
+        </div>
+      </div>
+
+      <div class="player-resource-bar stamina-resource-bar">
+        <div class="player-resource-fill" id="player-stamina-bar-fill"></div>
+        <div class="player-resource-label">
+          <span class="player-resource-icon">✦</span>
+          <span id="player-stamina-bar-label">100 / 100</span>
+        </div>
+      </div>
     </div>
-  
   </div>
 
   <!-- CENTER COMBAT FEEDBACK -->
   <div class="combat-center">
-
     <div id="combat-feedback">
       <div id="combat-outcome" class="combat-msg outcome">
         <div class="main"></div>
       </div>
-
       <div id="combat-rewards"></div>
-     
       <div id="combat-control-meter" class="hidden">
-       
         <div class="control-bar">
           <div class="segment"></div>
           <div class="segment"></div>
@@ -200,12 +207,9 @@
           <div class="segment"></div>
           <div class="segment"></div>
         </div>
-       
       </div>
-
     </div>
 
-    
     <div id="perfect-block-wrapper">
       <div class="perfect-block-bar hidden" id="timing-mode">
         <div class="miss-window"></div>
@@ -215,7 +219,6 @@
         <div class="glass-crack"></div>
         <div class="time-indicator"></div>
       </div>
-      
       <div class="perfect-block-bar hidden" id="poise-mode">
         <div class="poise-bar">
           <div class="poise-fill"></div>
@@ -223,26 +226,35 @@
           <div class="poise-threshold"></div>
         </div>
       </div>
-        
     </div>
-    
-    
   </div>
 
-  <!-- STAMINA ORB -->
-  <div class="orb-container right" data-stat="stamina">
-   
-    <div class="stamina-popup-container"></div>
-
-    <div class="orb stamina-orb">
-      <div class="orb-liquid" id="stamina-orb-fill"></div>
-      <div class="orb-glass"></div>
-      <div class="orb-label" id="stamina-label">100 / 100</div>
+  <!-- Legacy orb nodes remain hidden for existing combat systems that update them. -->
+  <div class="legacy-resource-orbs" aria-hidden="true">
+    <div class="orb-container left" data-stat="hpstat">
+      <div class="orb hp-orb">
+        <div class="orb-liquid" id="hp-orb-fill"></div>
+        <div class="orb-glass"></div>
+        <div class="orb-label" id="hp-label">100 / 100</div>
+      </div>
+      <span id="hp-label-diff" class="stat-diff"></span>
+      <span id="hp-label-diff-preview" class="stat-diff stat-preview"></span>
+      <div class="orb-frame">
+        <img data-src="img/backgrounds/hp-orb-frame3.png" alt="" class="orb-img">
+      </div>
     </div>
-    <div class="orb-frame">
-         <img data-src="img/backgrounds/hp-orb-frame3.png" alt="HP Orb" class="stamina-img">
-    </div>
 
+    <div class="orb-container right" data-stat="stamina">
+      <div class="stamina-popup-container"></div>
+      <div class="orb stamina-orb">
+        <div class="orb-liquid" id="stamina-orb-fill"></div>
+        <div class="orb-glass"></div>
+        <div class="orb-label" id="stamina-label">100 / 100</div>
+      </div>
+      <div class="orb-frame">
+        <img data-src="img/backgrounds/hp-orb-frame3.png" alt="" class="stamina-img">
+      </div>
+    </div>
   </div>
 
 </div>
