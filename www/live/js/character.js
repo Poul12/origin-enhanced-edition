@@ -618,6 +618,10 @@ function getCombatIcon(type) {
     }
     
     document.getElementById("hp-label").textContent = `${hp} / ${maxHp}`;
+    const battleHpFill = document.getElementById("player-hp-bar-fill");
+    const battleHpLabel = document.getElementById("player-hp-bar-label");
+    if (battleHpFill) battleHpFill.style.width = percent + "%";
+    if (battleHpLabel) battleHpLabel.textContent = `${hp} / ${maxHp}`;
   }
 
    
