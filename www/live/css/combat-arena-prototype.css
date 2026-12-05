@@ -1,26 +1,31 @@
 /*
- * Origin Enhanced Edition — full-screen location atmosphere prototype.
+ * Origin Enhanced Edition — full-screen Rivenfell location scene.
  *
  * The environment belongs to the whole playable screen, not to the
  * explore-options row or combat slots. Existing HUD and combat DOM stay put.
- * This is a temporary CSS atmosphere layer until the approved forest artwork
- * is delivered through the game's asset pipeline.
+ * The scene image is resolved through AssetManager and supplied as a CSS var.
  */
 
 #game-layer:has(#battle-view) {
   background-color: #0a100f;
   background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 13, 12, 0.32) 0%,
+      rgba(8, 13, 12, 0.12) 38%,
+      rgba(7, 11, 10, 0.36) 100%
+    ),
+    var(--location-scene-bg, none),
     radial-gradient(ellipse at 50% 24%, rgba(108, 139, 119, 0.22), transparent 42%),
-    radial-gradient(ellipse at 12% 58%, rgba(34, 69, 48, 0.3), transparent 40%),
-    radial-gradient(ellipse at 88% 64%, rgba(20, 48, 39, 0.34), transparent 42%),
     linear-gradient(180deg, #101a19 0%, #17231f 34%, #20271f 66%, #0c100e 100%);
   background-repeat: no-repeat;
+  background-position: center center;
   background-size: cover;
 }
 
 /*
- * Let the location atmosphere remain visible behind the existing top HUD.
- * These are transitional translucent surfaces, not the final HUD redesign.
+ * Transitional translucent surfaces let the location image remain visible
+ * behind the existing upper HUD. These are not the final HUD redesign.
  */
 #game-layer:has(#battle-view) .stats-bar,
 #game-layer:has(#battle-view) .combat-hud,
