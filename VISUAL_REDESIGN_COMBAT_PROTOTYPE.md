@@ -122,7 +122,24 @@ Do not bake characters, text, health bars, icons or buttons into the background 
 ## Current work state
 
 - A portrait forest/ruined-fortress background has been generated (864 × 1821 PNG, approximately 3.5 MB) as a clean environment plate with no characters or UI. It has not yet been committed or wired into the game because the runtime normally resolves image assets from the separate `Poul12.github.io/rpglooter-assets` repository; do not silently publish there.
-- Added `www/live/css/combat-arena-prototype.css`, a scoped first-pass arena layout. It uses CSS atmosphere/ground gradients as a temporary background, creates a taller shared combat stage only while `#player-combat-slot.fade-in` is active, anchors the existing player slot lower-left, overlays the existing `#explore-options` row at the lower-right, and visually suppresses the VS graphic. It does not move or recreate combat DOM nodes or alter gameplay scripts.
+- The user tested the first arena layout and reported that it changed only the combat-slot area, made the selected slots misaligned, and clipped upper status indicators. This is not the desired composition. Treat that first implementation as rejected; do not extend its slot-positioning rules.
+- Replaced `www/live/css/combat-arena-prototype.css` with a full playable-screen atmosphere layer. The background is attached to `#game-layer` whenever `#battle-view` exists, not to `#combat-slots`; the existing top stat strip, combat HUD/orbs, and EXP/mastery bar receive transitional translucent surfaces so the environment can visually continue behind them. The bottom `.bottom-menu` is deliberately not restyled and remains outside the environment's intended visual area. All combat slot positions, player entrance transforms, selected enemy DOM and combat animation targets are left to the existing CSS/JS.
+- This current pass uses CSS gradients only. The generated forest image is still not wired because it requires a deliberate asset-delivery path. This is not yet the final visual redesign or a final HUD treatment.
 - Added `live/css/combat-arena-prototype.css` to `liveCssLoadPath()` in `www/js/menu.js`; verified that `loadLiveRuntime()` in `www/js/app.js` invokes that loader. The stylesheet is loaded after `battle.css` so its scoped rules take precedence.
 - Changes committed to `feature/save-import-restore`: `39907be` (scoped arena stylesheet) and `7923b14` (load stylesheet).
 - This is an initial layout skeleton, not the approved final art direction yet: it still needs the generated background asset delivery, combatant scale/placement tuning, HUD/control redesign, and real-device validation.
+
+
+## User direction update — full playable screen
+
+The user's reference screenshots distinguish exploration (four random location slots) from combat (player and selected enemy face each other). The environment background must span the complete playable scene from behind the upper resource/stat strip and the HP/stamina orb HUD through the potion/skill controls, stopping before the fixed bottom navigation menu. The whole HUD is intended for a later visual redesign; the current translucent top surfaces are only a temporary integration check.
+
+The first combat-only prototype was rejected by the user: it affected only the explore-options area, made the slots misalign and clipped status indicators. The current CSS intentionally removes those positioning overrides and instead establishes the background on `#game-layer`, which contains the fixed stats bar, orb HUD, EXP/mastery bar, app view and bottom menu. The bottom menu itself is left untouched.
+
+Current implementation commit: `8881bd39661d57f66462e150950fb5b99843c9e7`.
+
+Next implementation steps:
+1. Have the user inspect the new full-screen atmosphere in both exploration and combat. Confirm that the background is visible continuously behind the HUD and view, while bottom navigation remains visually separate.
+2. If the coverage is correct, replace the temporary gradients with the approved portrait forest environment image after confirming the asset delivery destination. Do not write to the separate asset repository without explicit permission.
+3. Design and implement the new HUD as a separate phase: top resources/stats, HP and stamina orbs, EXP/mastery, combat status indicators, skills/actions and potions. Preserve existing IDs, event delegation, and state updates while changing presentation.
+4. Only after the scene composition is approved, tune exploration slots and combatant scale/placement. Do not conflate exploration's four-slot row with the selected enemy's combat presentation.
