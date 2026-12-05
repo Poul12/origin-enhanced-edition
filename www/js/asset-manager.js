@@ -1649,6 +1649,25 @@ class AssetManager {
       }
       
       this.buildCacheIndex();
+
+      // Browser-based local testing has no Capacitor Filesystem plugin.
+      // In that environment, assets are served directly from GitHub Pages;
+      // attempting to persist a newly added asset would fail at writeFile()
+      // and incorrectly block Story mode startup.
+      if (!this.Filesystem) {
+        this.useOnlineAssets = true;
+        window.RuntimeDiagnostics?.record("asset-manager.cache-unavailable", {
+          reason: "capacitor-filesystem-unavailable",
+          strategy: "remote-assets"
+        });
+        window.RuntimeDiagnostics?.record("asset-manager.init.complete", {
+          mode: "online_remote",
+          durationMs: Math.round(performance.now() - initStartedAt)
+        });
+        return {
+          mode: "online_remote"
+        };
+      }
       
       // =========================
       // UPDATES
