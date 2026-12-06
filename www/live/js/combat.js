@@ -161,16 +161,13 @@ async function startCombat(i) {
   const char = gameState.char;
   const perfectBar = document.querySelector(".perfect-block-bar");
   const bar = document.getElementById("poise-mode");
-  const masteryBar = document.getElementById("mastery-bar-container");
   const expBar = document.getElementById("exp-bar-container");
   const style = getCurrentWeaponStyle();
   const selectedOpt = world.exploreOptions[i];
   if (!selectedOpt || isEnemyReengageLocked(selectedOpt.enemyData)) return;
 
-  masteryBar.classList.remove(`hidden`);
-  expBar.classList.add(`hidden`);
-
-  masteryBar.dataset.discipline = style || "unknown";
+  expBar.classList.add("hud-mastery-mode");
+  expBar.dataset.discipline = style || "unknown";
   const masteryStyleApplied = setMasteryStyle(style);
   if (masteryStyleApplied) {
     showMasteryTitle(style);
@@ -2514,11 +2511,8 @@ function exitCombat() {
   hidePlayerAvatar();
   vsSymbolAnimationHide();
   
-  const masteryBar = document.getElementById("mastery-bar-container");
   const expBar = document.getElementById("exp-bar-container");
-
-  masteryBar.classList.add(`hidden`);
-  expBar.classList.remove(`hidden`);
+  expBar.classList.remove("hud-mastery-mode");
 }
 
 
