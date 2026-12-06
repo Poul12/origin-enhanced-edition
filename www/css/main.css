@@ -3017,3 +3017,129 @@ body.low-hp #low-hp-vignette {
     width: min(82vw, 320px);
   }
 }
+
+
+/* HUD alignment corrections: keep level plaque attached to portrait,
+   center the two compact combat stats beneath it, and mirror EXP markup. */
+.player-profile-column {
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+}
+
+.player-avatar-frame {
+  position: relative !important;
+  align-self: flex-start !important;
+  flex: 0 0 clamp(49px, 15vw, 64px) !important;
+}
+
+.player-level-plaque {
+  position: absolute !important;
+  top: auto !important;
+  bottom: -6px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+}
+
+.player-profile-stats {
+  position: relative !important;
+  top: auto !important;
+  left: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex: 0 0 116px !important;
+  width: 116px !important;
+  min-width: 116px !important;
+  max-width: 116px !important;
+  align-self: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  margin: 3px 0 0 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.player-profile-stats .stat-block {
+  display: flex !important;
+  flex: 0 0 56px !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  max-width: 56px !important;
+  height: 21px !important;
+  overflow: visible !important;
+}
+
+.player-profile-stats .stat-icon {
+  flex: 0 0 21px !important;
+  width: 21px !important;
+  height: 21px !important;
+  margin-right: -7px !important;
+}
+
+.player-profile-stats .stat-main {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 17px !important;
+  box-sizing: border-box !important;
+  padding: 0 3px 0 5px !important;
+  font-size: 11px !important;
+  overflow: visible !important;
+}
+
+#mastery-bar-container.hud-mastery-bar {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#mastery-bar-container.hud-mastery-bar .hp-row {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin: 0 !important;
+}
+
+#mastery-bar-container.hud-mastery-bar .bar-icon {
+  flex: 0 0 27px !important;
+  width: 27px !important;
+  height: 16px !important;
+  margin: 0 !important;
+}
+
+#mastery-bar-container.hud-mastery-bar .bar-background {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 8px !important;
+  min-width: 0 !important;
+}
+
+#mastery-bar-container.hud-mastery-bar #mastery-bar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: inherit !important;
+}
+
+#mastery-bar-container.hud-mastery-bar #mastery-label {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+}
+
+#mastery-bar-container.hud-mastery-bar #mastery-title {
+  display: none !important;
+}
