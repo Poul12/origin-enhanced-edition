@@ -3228,3 +3228,87 @@ body.low-hp #low-hp-vignette {
   min-height: 0 !important;
   border-radius: inherit !important;
 }
+
+
+/* DMG and DEF share the currency cluster, stacked in a compact column. */
+.top-hud-combat-stats {
+  display: flex !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.top-hud-combat-stats .player-profile-stats {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.top-hud-combat-stats .stat-block {
+  display: flex !important;
+  flex: 0 0 25px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 25px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.top-hud-combat-stats .stat-icon {
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+.top-hud-combat-stats .stat-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.top-hud-combat-stats .stat-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 3px !important;
+  font: 700 12px/20px Georgia, serif !important;
+  text-align: center !important;
+}
+.top-hud-combat-stats .stat-diff,
+.top-hud-combat-stats .stat-preview,
+.top-hud-combat-stats .stat-debuff {
+  display: none !important;
+}
+@media (max-width: 380px) {
+  .top-hud-combat-stats {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+  .top-hud-combat-stats .player-profile-stats,
+  .top-hud-combat-stats .stat-block {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+  }
+  .top-hud-combat-stats .stat-icon {
+    flex-basis: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .top-hud-combat-stats .stat-main {
+    font-size: 11px !important;
+  }
+}
