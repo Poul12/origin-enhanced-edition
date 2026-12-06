@@ -2197,8 +2197,14 @@ function renderStats() {
 
       masteryBar.style.width = masteryPercent + "%";
       const masteryLabel = document.getElementById("mastery-label");
-      masteryLabel.textContent = `${mastery.exp} / ${mastery.expToNext}`;
-      document.getElementById("weapon-mastery").textContent = mastery.level;
+      if (masteryLabel) {
+        masteryLabel.textContent = `${mastery.exp} / ${mastery.expToNext}`;
+      }
+
+      const masteryLevel = document.getElementById("weapon-mastery");
+      if (masteryLevel) {
+        masteryLevel.textContent = mastery.level;
+      }
     }
   }
   
