@@ -3377,3 +3377,75 @@ body.low-hp #low-hp-vignette {
     height: 26px !important;
   }
 }
+
+
+/* Final alignment: combat stats use the same row geometry as Gold / Energy. */
+.top-hud-combat-stats {
+  flex: 0 0 59px !important;
+  width: 59px !important;
+  min-width: 59px !important;
+  gap: 3px !important;
+}
+.top-hud-combat-stats .player-profile-stats {
+  width: 59px !important;
+  min-width: 59px !important;
+  max-width: 59px !important;
+  gap: 3px !important;
+}
+.top-hud-combat-stats .stat-block {
+  display: flex !important;
+  flex: 0 0 20px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 20px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 2px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.top-hud-combat-stats .stat-icon {
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 23px !important;
+  width: 23px !important;
+  height: 23px !important;
+}
+.top-hud-combat-stats .stat-img {
+  width: 125% !important;
+  height: 125% !important;
+  object-fit: contain !important;
+}
+.top-hud-combat-stats .stat-main {
+  flex: 1 1 auto !important;
+  min-width: 29px !important;
+  max-width: none !important;
+  height: 20px !important;
+  margin-left: -5px !important;
+  padding: 0 3px 0 5px !important;
+  box-sizing: border-box !important;
+  font: 700 12px/20px Georgia, serif !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  border-radius: 0 9px 9px 0 !important;
+}
+
+/* Show numeric progress on normal EXP and fit mastery values inside the track. */
+#exp-bar-container #exp-label {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-label {
+  font-size: 7px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.2px !important;
+  white-space: nowrap !important;
+}
