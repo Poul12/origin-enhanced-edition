@@ -2460,7 +2460,7 @@ function initTooltipSystem() {
   const tooltipContent = tooltip.querySelector(".stat-tooltip-content");
 
   document.addEventListener("click", e => {
-    const statBlock = e.target.closest(".extra-stat-block, .stat-block, .orb-container");
+    const statBlock = e.target.closest(".extra-stat-block, .stat-block, .orb-container, .player-resource-bar[data-stat]");
     
     //playSound(`open-slot`, 0.4);
         
@@ -2582,7 +2582,7 @@ function initTooltipSystem() {
       const tooltipContent = tooltip.querySelector(".stat-tooltip-content");
 
       document.addEventListener("click", e => {
-        const statBlock = e.target.closest(".extra-stat-block, .stat-block, .orb-container");
+        const statBlock = e.target.closest(".extra-stat-block, .stat-block, .orb-container, .player-resource-bar[data-stat]");
         
         // klik poza statem → zamknij
         if (!statBlock) {
