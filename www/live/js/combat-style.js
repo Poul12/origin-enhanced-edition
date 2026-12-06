@@ -1527,32 +1527,34 @@ function setMasteryLevelUp(amount) {
 }
 
 function addWeaponMasteryExp(style, amount, source = null){
-  const mastery = gameState.char.weaponMastery[style];
-
-  mastery.exp += amount;
-  
-  while(mastery.exp >= mastery.expToNext){
-    mastery.exp -= mastery.expToNext;
-
-    mastery.level++;
-    mastery.skillPoints++;
-
-    mastery.expToNext = getWeaponMasteryExpRequirement(mastery.level);
-
-    //showFloatingText(`${style} Mastery Lv.${mastery.level}`);
-    document.getElementById("weapon-mastery").textContent = mastery.level;
-
-    //console.log(`${style} Mastery Lv.${mastery.level}`);
+  const mastery = gameState?.char?.weaponMastery?.[style];
+  if (!mastery || !Number.isFinite(amount) || amount <= 0) {
+    console.warn("[Mastery EXP] Invalid discipline or amount:", style, amount, source);
+    return false;
   }
 
-  //console.log(`${style} Mastery Lv.${mastery.level}, Exp: ${mastery.exp}, amount, source`, amount, source);
+  mastery.exp += amount;
+
+  while (mastery.exp >= mastery.expToNext) {
+    mastery.exp -= mastery.expToNext;
+    mastery.level++;
+    mastery.skillPoints++;
+    mastery.expToNext = getWeaponMasteryExpRequirement(mastery.level);
+
+    // The old weapon-mastery level node is not part of the shared HUD anymore.
+    const masteryLevelNode = document.getElementById("weapon-mastery");
+    if (masteryLevelNode) masteryLevelNode.textContent = mastery.level;
+  }
 
   const percent = Math.min(125, Math.round(100 * mastery.exp / mastery.expToNext));
-  document.getElementById("mastery-bar").style.width = percent + "%";
-  document.getElementById("mastery-label").textContent = `${mastery.exp} / ${mastery.expToNext}`;
+  const masteryBar = document.getElementById("mastery-bar");
+  if (masteryBar) masteryBar.style.width = percent + "%";
 
-  
+  const masteryLabel = document.getElementById("mastery-label");
+  if (masteryLabel) masteryLabel.textContent = `${mastery.exp} / ${mastery.expToNext}`;
+
   saveGame();
+  return true;
 }
 
 function getWeaponMasteryExpRequirement(level){
