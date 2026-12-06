@@ -3211,12 +3211,15 @@ body.low-hp #low-hp-vignette {
   margin: 0 !important;
   overflow: visible !important;
 }
+#mastery-bar-container.hud-mastery-bar .hp-row {
+  gap: 4px !important;
+}
 #mastery-bar-container.hud-mastery-bar .bar-background {
-  height: 8px !important;
-  border: 1px solid rgba(190,163,111,.72) !important;
-  border-radius: 4px !important;
-  background: linear-gradient(180deg,rgba(10,12,13,.96),rgba(25,25,24,.92)) !important;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.75) !important;
+  height: 5px !important;
+  border: 1px solid rgba(181,151,255,.55) !important;
+  border-radius: 5px !important;
+  background: linear-gradient(180deg,#1b1725,#09070d) !important;
+  box-shadow: inset 0 0 3px #000,0 0 4px rgba(130,100,255,.25) !important;
 }
 #mastery-bar-container.hud-mastery-bar #mastery-bar {
   position: absolute !important;
