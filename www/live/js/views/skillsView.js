@@ -309,24 +309,31 @@ function showMasteryBar() {
 
   const style = getCurrentWeaponStyle();
   
-  setMasteryStyle(style, true);
-  
   const colors = MASTERY_COLORS[style];
   const title = document.getElementById("mastery-skill-title");
-  const mastery = gameState.char.weaponMastery[style];
+  const masteryBarFill = document.getElementById("mastery-skill-bar");
+  const mastery = gameState.char?.weaponMastery?.[style];
+  if (!colors || !mastery) {
+    console.warn("[Skills mastery] Could not resolve active weapon discipline:", style);
+    return;
+  }
+  setMasteryStyle(style, true);
   const masteryExp = mastery?.exp ?? 0;
   const masteryExpToNext = mastery?.expToNext ?? 0;
   const masteryLevel = mastery?.level ?? 0;
   const masteryPercent = Math.min(125, Math.round(100 * masteryExp / masteryExpToNext));
 
-  title.textContent = t(colors?.title) ?? "";
-  title.style.color = colors?.c2;
+  if (title) {
+    title.textContent = t(colors.title) ?? "";
+    title.style.color = colors.c2;
+  }
   masteryLvl.textContent = t(`item_lvl_text`) + ` ` + masteryLevel;
   
-  masteryBar.style.width = masteryPercent + "%";
+  if (masteryBarFill) masteryBarFill.style.width = masteryPercent + "%";
   const masteryLabel = document.getElementById("mastery-skill-label");
-  masteryLabel.textContent = `${masteryExp} / ${masteryExpToNext}`;
-  document.getElementById("weapon-mastery").textContent = masteryLevel;
+  if (masteryLabel) masteryLabel.textContent = `${masteryExp} / ${masteryExpToNext}`;
+  const legacyMasteryLevel = document.getElementById("weapon-mastery");
+  if (legacyMasteryLevel) legacyMasteryLevel.textContent = masteryLevel;
 
 }
 
