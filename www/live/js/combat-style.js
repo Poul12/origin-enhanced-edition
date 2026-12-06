@@ -1639,8 +1639,9 @@ function showMasteryTitle(style){
 
   const el = document.getElementById("mastery-title");
   const label = document.getElementById("mastery-label");
+  if (!el || !label || !colors) return;
 
-  el.textContent = t(colors?.title);
+  el.textContent = t(colors.title);
 
   el.style.opacity = 1;
   el.style.transform = "translateX(-50%) translateY(0px)";
