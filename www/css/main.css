@@ -2526,3 +2526,78 @@ body.low-hp #low-hp-vignette {
     height: 26px;
   }
 }
+
+
+/* HUD detail refinement: level plaque overlaps portrait;
+   DMG/DEF keep a stable four-digit value field. */
+.player-profile-column {
+  position: relative;
+  overflow: visible;
+  padding-top: 5px;
+}
+
+.player-level-plaque {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  width: auto;
+  min-width: 46px;
+  min-height: 15px;
+  margin: 0;
+  padding: 1px 6px;
+  white-space: nowrap;
+  border-radius: 7px;
+}
+
+.player-profile-stats {
+  width: 82px;
+  max-width: none;
+  flex: 0 0 82px;
+  align-self: center;
+  justify-content: space-between;
+  gap: 4px;
+  overflow: visible;
+}
+
+.player-profile-stats .stat-block {
+  flex: 0 0 39px;
+  width: 39px;
+  min-width: 39px;
+  max-width: 39px;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.player-profile-stats .stat-icon {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+}
+
+.player-profile-stats .stat-main {
+  display: inline-flex;
+  flex: 0 0 4ch;
+  width: 4ch;
+  min-width: 4ch;
+  max-width: 4ch;
+  box-sizing: content-box;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+@media (max-width: 380px) {
+  .player-profile-stats {
+    width: 82px;
+    flex-basis: 82px;
+  }
+
+  .player-profile-stats .stat-block {
+    flex-basis: 39px;
+    width: 39px;
+    min-width: 39px;
+    max-width: 39px;
+  }
+}
