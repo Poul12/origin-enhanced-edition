@@ -3341,13 +3341,7 @@ body.low-hp #low-hp-vignette {
 #exp-bar-container.hud-mastery-mode #mastery-title {
   display: none !important;
 }
-#exp-bar-container.hud-mastery-mode .bar-background {
-  height: 5px !important;
-  border: 1px solid rgba(181,151,255,.55) !important;
-  border-radius: 5px !important;
-  background: linear-gradient(180deg,#1b1725,#09070d) !important;
-  box-shadow: inset 0 0 3px #000,0 0 4px rgba(130,100,255,.25) !important;
-}
+/* Keep the same track surface as normal EXP; only the mastery fill color changes. */
 #exp-bar-container.hud-mastery-mode #mastery-bar {
   height: 100% !important;
   min-height: 0 !important;
@@ -3360,4 +3354,26 @@ body.low-hp #low-hp-vignette {
 /* Match the exact vertical rhythm used by Gold and Energy. */
 .top-hud-combat-stats .player-profile-stats {
   gap: 5px !important;
+}
+
+/* Same vertical spacing and row height as the Gold / Energy stack. */
+.top-hud-combat-stats .stat-block {
+  flex: 0 0 30px !important;
+  height: 30px !important;
+}
+.top-hud-combat-stats .stat-icon {
+  flex-basis: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+@media (max-width: 380px) {
+  .top-hud-combat-stats .stat-block {
+    flex-basis: 26px !important;
+    height: 26px !important;
+  }
+  .top-hud-combat-stats .stat-icon {
+    flex-basis: 26px !important;
+    width: 26px !important;
+    height: 26px !important;
+  }
 }
