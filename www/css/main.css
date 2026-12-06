@@ -2603,21 +2603,38 @@ body.low-hp #low-hp-vignette {
 }
 
 
-/* Final HUD composition: level plaque at avatar base, icon-led
-   DMG/DEF bars, balanced currencies and integrated EXP meter. */
+/* Final HUD composition: compact left profile with combat stats
+   anchored immediately below the portrait. */
+.player-resource-hud {
+  gap: 3px;
+}
+
 .player-profile-column {
-  padding-top: 0;
-  gap: 1px;
+  position: relative;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+}
+
+.player-avatar-frame {
+  align-self: flex-start;
+  flex: 0 0 clamp(49px, 15vw, 64px);
+  width: clamp(49px, 15vw, 64px);
+  height: clamp(49px, 15vw, 64px);
 }
 
 .player-level-plaque {
   top: auto;
-  bottom: 31px;
+  bottom: -6px;
   left: 50%;
-  z-index: 5;
+  z-index: 6;
   transform: translateX(-50%);
   min-width: 48px;
   min-height: 16px;
+  margin: 0;
   padding: 1px 6px;
   background: linear-gradient(180deg, #393025, #100e0b);
   border: 1px solid #a48a59;
@@ -2625,12 +2642,17 @@ body.low-hp #low-hp-vignette {
 }
 
 .player-profile-stats {
+  position: absolute;
+  top: 61px;
+  left: 0;
+  display: flex;
   width: 116px;
   flex: 0 0 116px;
+  margin: 0;
+  padding: 0;
   gap: 4px;
-  margin-top: 3px;
+  align-self: flex-start;
 }
-
 .player-profile-stats .stat-block {
   position: relative;
   flex: 0 0 56px;
@@ -2885,8 +2907,14 @@ body.low-hp #low-hp-vignette {
 }
 
 @media (max-width: 380px) {
-  .player-profile-column,
+  .player-profile-column {
+    width: 54px;
+    flex-basis: 54px;
+    height: 54px;
+  }
+
   .player-profile-stats {
+    top: 52px;
     width: 116px;
     flex-basis: 116px;
   }
