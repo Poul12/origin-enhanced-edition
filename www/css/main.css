@@ -2631,7 +2631,7 @@ body.low-hp #low-hp-vignette {
 
 .player-level-plaque {
   position: absolute;
-  top: auto;
+  top: calc(clamp(49px, 15vw, 64px) - 8px);
   bottom: auto;
   left: 50%;
   z-index: 6;
@@ -2656,6 +2656,10 @@ body.low-hp #low-hp-vignette {
   padding: 0;
   gap: 4px;
   align-self: flex-start;
+}
+
+#mastery-bar-container.hud-mastery-bar.hidden {
+  display: none;
 }
 
 #mastery-bar-container.hud-mastery-bar {
