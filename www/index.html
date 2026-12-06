@@ -171,6 +171,15 @@
           <span id="player-stamina-bar-label">100 / 100</span>
         </div>
       </div>
+      <div class="bar-container hud-exp-bar" id="exp-bar-container">
+        <div class="hp-row">
+          <div class="bar-icon">EXP</div>
+          <div class="bar-background">
+            <div id="exp-bar"></div>
+            <span id="exp-label" class="bar-label">0 / 100</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -262,18 +271,7 @@
 
 </div>
 
-<!-- EXP BAR  -->
-<div class="bar-container" id="exp-bar-container">
-  <div class="hp-row">  
-    
-    <div class="bar-icon"></div>
-    <div class="bar-background">
-      <div id="exp-bar">
-        <span id="exp-label" class="bar-label">0 / 100</span>
-      </div>
-    </div>
-  </div>
-</div>    
+<!-- EXP bar moved into the shared player resource HUD. -->
    
 <div class="bar-container hidden" id="mastery-bar-container">
   <div class="hp-row">  
