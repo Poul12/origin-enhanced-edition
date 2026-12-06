@@ -1617,19 +1617,19 @@ const MASTERY_COLORS = {
 function setMasteryStyle(style, skill = false){
 
     const colors = MASTERY_COLORS[style];
-
-    //console.log(`style: `, style);
-  
-    let bar = document.getElementById("mastery-bar");
-    if(skill) {
-      bar = document.getElementById("mastery-skill-bar");
+    let bar = document.getElementById(skill ? "mastery-skill-bar" : "mastery-bar");
+    if (!bar || !colors) {
+      console.warn("[HUD mastery] Unrecognized discipline:", style);
+      return false;
     }
-  
-    bar.style.setProperty("--c1",colors?.c1);
-    bar.style.setProperty("--c2",colors?.c2);
-    bar.style.setProperty("--c3",colors?.c3);
-    bar.style.setProperty("--glow",colors?.glow);
 
+    bar.style.setProperty("--c1", colors.c1);
+    bar.style.setProperty("--c2", colors.c2);
+    bar.style.setProperty("--c3", colors.c3);
+    bar.style.setProperty("--glow", colors.glow);
+    bar.style.background = `linear-gradient(to right, ${colors.c1}, ${colors.c2}, ${colors.c3})`;
+    bar.style.boxShadow = `0 0 12px ${colors.glow}`;
+    return true;
 }
 
 function showMasteryTitle(style){
