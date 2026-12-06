@@ -168,11 +168,15 @@ async function startCombat(i) {
   if (!selectedOpt || isEnemyReengageLocked(selectedOpt.enemyData)) return;
 
   masteryBar.classList.remove(`hidden`);
-  //console.log(`masteryBar`, masteryBar);
   expBar.classList.add(`hidden`);
-  
-  setMasteryStyle(style);
-  showMasteryTitle(style);
+
+  masteryBar.dataset.discipline = style || "unknown";
+  const masteryStyleApplied = setMasteryStyle(style);
+  if (masteryStyleApplied) {
+    showMasteryTitle(style);
+  } else {
+    console.warn("[HUD mastery] Could not identify the active discipline:", style);
+  }
   
   //window.scrollTo(0, 0);
    
