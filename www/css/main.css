@@ -2021,3 +2021,321 @@ body.low-hp #low-hp-vignette {
     font-size: 10px;
   }
 }
+
+
+/* =========================================================
+   Approved persistent HUD layout — portrait, resources,
+   combat stats and currencies. Keep shared across views.
+   ========================================================= */
+.stats-bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  pointer-events: none;
+}
+
+.stats-bar > .stat-group,
+.stats-bar > .legacy-stat-group {
+  display: none !important;
+}
+
+.combat-hud {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 8px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.player-resource-hud {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: flex-start;
+  gap: 7px;
+  width: auto;
+  max-width: 62vw;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.player-profile-column {
+  display: flex;
+  flex: 0 0 clamp(58px, 18vw, 78px);
+  width: clamp(58px, 18vw, 78px);
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.player-avatar-frame {
+  flex: 0 0 clamp(58px, 18vw, 78px);
+  width: clamp(58px, 18vw, 78px);
+  height: clamp(58px, 18vw, 78px);
+  padding: 2px;
+  border: 2px solid #b49a67;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #66543b, #171513 66%, #050505);
+  box-shadow: 0 0 0 1px #080706, 0 3px 9px rgba(0,0,0,.9), inset 0 0 7px rgba(231,197,126,.28);
+}
+
+#battle-player-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.player-level-plaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 17px;
+  margin-top: -5px;
+  padding: 1px 3px;
+  box-sizing: border-box;
+  color: #f0dfb8;
+  font: 700 11px/1 Georgia, serif;
+  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(180deg, #393025, #100e0b);
+  border: 1px solid #a48a59;
+  border-radius: 2px 2px 8px 8px;
+  box-shadow: 0 2px 4px #000;
+}
+
+.player-level-plaque .level-badge {
+  display: inline;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.player-profile-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 1px;
+  margin-top: 2px;
+}
+
+.player-profile-stats .stat-block {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.player-profile-stats .stat-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.player-profile-stats .stat-img {
+  width: 115%;
+  height: 115%;
+}
+
+.player-profile-stats .stat-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  margin-left: -3px;
+  padding: 0 3px 0 5px;
+  box-sizing: border-box;
+  justify-content: center;
+  font: 700 11px/1 Georgia, serif;
+  border-radius: 0 7px 7px 0;
+}
+
+.player-profile-stats .stat-diff,
+.player-profile-stats .stat-preview,
+.player-profile-stats .stat-debuff {
+  font-size: 9px;
+}
+
+.player-resource-bars {
+  display: flex;
+  flex: 0 1 clamp(126px, 38vw, 320px);
+  width: clamp(126px, 38vw, 320px);
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+  padding-top: 13px;
+}
+
+.player-resource-bar {
+  width: 100%;
+  height: 20px;
+  border: 2px solid #9c8050;
+  border-radius: 2px 13px 13px 2px;
+  background: linear-gradient(180deg, #171411, #050505);
+  box-shadow: inset 0 1px 4px #000, 0 2px 5px rgba(0,0,0,.85);
+}
+
+.hp-resource-bar {
+  width: 100%;
+}
+
+.stamina-resource-bar {
+  width: 80%;
+}
+
+.player-resource-label {
+  font: 700 12px/1 Georgia, serif;
+  letter-spacing: 0;
+}
+
+.top-hud-right {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.top-hud-currencies {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 72px;
+}
+
+.top-hud-currencies .stat-block {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+}
+
+.top-hud-currencies .stat-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.top-hud-currencies .stat-img {
+  width: 125%;
+  height: 125%;
+}
+
+.top-hud-currencies .stat-main {
+  flex: 1 1 auto;
+  min-width: 34px;
+  height: 25px;
+  margin-left: -5px;
+  padding: 0 5px 0 7px;
+  font: 700 15px/1 Georgia, serif;
+  border-radius: 0 12px 12px 0;
+}
+
+.top-hud-settings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(31px, 9vw, 42px);
+  height: clamp(31px, 9vw, 42px);
+  padding: 3px;
+  border: 1px solid #8e7950;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #51432d, #100e0b 70%);
+  box-shadow: 0 2px 6px #000;
+}
+
+.top-hud-settings img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.combat-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 380px) {
+  .combat-hud {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .player-resource-hud {
+    gap: 5px;
+    max-width: 60vw;
+  }
+
+  .player-resource-bars {
+    flex-basis: clamp(118px, 36vw, 145px);
+    width: clamp(118px, 36vw, 145px);
+    padding-top: 11px;
+  }
+
+  .player-resource-bar {
+    height: 18px;
+  }
+
+  .player-resource-label {
+    font-size: 10px;
+  }
+
+  .top-hud-right {
+    right: 5px;
+    gap: 3px;
+  }
+
+  .top-hud-currencies {
+    min-width: 65px;
+    gap: 4px;
+  }
+
+  .top-hud-currencies .stat-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .top-hud-currencies .stat-main {
+    height: 22px;
+    font-size: 13px;
+  }
+
+  .top-hud-settings {
+    width: 30px;
+    height: 30px;
+  }
+}
