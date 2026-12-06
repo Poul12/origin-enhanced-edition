@@ -2603,23 +2603,26 @@ body.low-hp #low-hp-vignette {
 }
 
 
-/* Final HUD composition: compact left profile with combat stats
-   anchored immediately below the portrait. */
+/* Final HUD composition: compact profile; stats flow directly
+   beneath the portrait instead of being offset below the HUD. */
 .player-resource-hud {
   gap: 3px;
 }
 
 .player-profile-column {
   position: relative;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  display: flex;
+  flex: 0 0 54px;
+  width: 54px;
+  height: auto;
+  flex-direction: column;
   align-items: flex-start;
   gap: 0;
   padding: 0;
 }
 
 .player-avatar-frame {
+  position: relative;
   align-self: flex-start;
   flex: 0 0 clamp(49px, 15vw, 64px);
   width: clamp(49px, 15vw, 64px);
@@ -2627,8 +2630,9 @@ body.low-hp #low-hp-vignette {
 }
 
 .player-level-plaque {
+  position: absolute;
   top: auto;
-  bottom: -6px;
+  bottom: auto;
   left: 50%;
   z-index: 6;
   transform: translateX(-50%);
@@ -2642,16 +2646,93 @@ body.low-hp #low-hp-vignette {
 }
 
 .player-profile-stats {
-  position: absolute;
-  top: 61px;
-  left: 0;
+  position: relative;
+  top: auto;
+  left: auto;
   display: flex;
   width: 116px;
-  flex: 0 0 116px;
+  flex: 0 0 auto;
   margin: 0;
   padding: 0;
   gap: 4px;
   align-self: flex-start;
+}
+
+#mastery-bar-container.hud-mastery-bar {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+#mastery-bar-container.hud-mastery-bar .hp-row {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+  margin: 0;
+  align-items: center;
+}
+
+#mastery-bar-container.hud-mastery-bar .level-badge {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: 10px;
+}
+
+#mastery-bar-container.hud-mastery-bar .bar-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  margin: 0;
+}
+
+#mastery-bar-container.hud-mastery-bar .bar-background {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  height: 8px;
+  min-width: 0;
+  border: 1px solid rgba(181,151,255,.55);
+  border-radius: 5px;
+  background: linear-gradient(180deg,#1b1725,#09070d);
+}
+
+#mastery-bar-container.hud-mastery-bar #mastery-bar {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  border-radius: inherit;
+}
+
+#perfect-block-wrapper {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 91px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(76vw, 320px);
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  z-index: 1200;
+  pointer-events: auto;
+}
+
+.combat-center {
+  pointer-events: none;
+}
+
+#perfect-block-wrapper .perfect-block-bar {
+  pointer-events: auto;
 }
 .player-profile-stats .stat-block {
   position: relative;
@@ -2910,13 +2991,14 @@ body.low-hp #low-hp-vignette {
   .player-profile-column {
     width: 54px;
     flex-basis: 54px;
-    height: 54px;
+    height: auto;
   }
 
   .player-profile-stats {
-    top: 52px;
+    top: auto;
+    left: auto;
     width: 116px;
-    flex-basis: 116px;
+    flex-basis: auto;
   }
 
   .player-profile-stats .stat-block {
@@ -2924,5 +3006,10 @@ body.low-hp #low-hp-vignette {
     width: 56px;
     min-width: 56px;
     max-width: 56px;
+  }
+
+  #perfect-block-wrapper {
+    top: calc(env(safe-area-inset-top, 0px) + 91px);
+    width: min(82vw, 320px);
   }
 }
