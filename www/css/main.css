@@ -2339,3 +2339,190 @@ body.low-hp #low-hp-vignette {
     height: 30px;
   }
 }
+
+
+/* HUD refinement pass: scale down controls, align combat stats,
+   and keep the shared HUD completely transparent. */
+.stats-bar,
+.combat-hud {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.combat-hud {
+  padding: 4px 7px 0;
+}
+
+.player-resource-hud {
+  gap: 5px;
+  max-width: 59vw;
+}
+
+.player-profile-column {
+  flex-basis: clamp(49px, 15vw, 64px);
+  width: clamp(49px, 15vw, 64px);
+  gap: 1px;
+}
+
+.player-avatar-frame {
+  flex-basis: clamp(49px, 15vw, 64px);
+  width: clamp(49px, 15vw, 64px);
+  height: clamp(49px, 15vw, 64px);
+}
+
+.player-level-plaque {
+  min-height: 15px;
+  font-size: 10px;
+}
+
+.player-profile-stats {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  margin-top: 1px;
+}
+
+.player-profile-stats .stat-block {
+  flex: 1 1 50%;
+  width: 50%;
+  min-width: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.player-profile-stats .stat-icon {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+}
+
+.player-profile-stats .stat-main {
+  height: 13px;
+  margin-left: -2px;
+  padding: 0 2px 0 3px;
+  font-size: 9px;
+}
+
+.player-profile-stats .stat-diff,
+.player-profile-stats .stat-preview,
+.player-profile-stats .stat-debuff {
+  display: none;
+}
+
+.player-resource-bars {
+  flex-basis: clamp(105px, 31vw, 260px);
+  width: clamp(105px, 31vw, 260px);
+  gap: 4px;
+  padding-top: 9px;
+}
+
+.player-resource-bar {
+  height: 16px;
+  border-width: 1px;
+}
+
+.stamina-resource-bar {
+  width: 80%;
+}
+
+.player-resource-label {
+  font-size: 10px;
+}
+
+.player-resource-icon {
+  font-size: 10px;
+}
+
+.top-hud-right {
+  top: 4px;
+  right: 6px;
+  gap: 3px;
+}
+
+.top-hud-currencies {
+  min-width: 59px;
+  gap: 3px;
+}
+
+.top-hud-currencies .stat-icon {
+  flex-basis: 23px;
+  width: 23px;
+  height: 23px;
+}
+
+.top-hud-currencies .stat-main {
+  min-width: 29px;
+  height: 20px;
+  font-size: 12px;
+  padding: 0 3px 0 5px;
+}
+
+.top-hud-settings {
+  width: 29px;
+  height: 29px;
+}
+
+.player-resource-bar[data-stat] {
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+@media (max-width: 380px) {
+  .combat-hud {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .player-profile-column,
+  .player-avatar-frame {
+    flex-basis: 49px;
+    width: 49px;
+    height: 49px;
+  }
+
+  .player-resource-bars {
+    flex-basis: clamp(102px, 30vw, 118px);
+    width: clamp(102px, 30vw, 118px);
+    padding-top: 8px;
+  }
+
+  .player-resource-bar {
+    height: 15px;
+  }
+
+  .player-resource-label {
+    font-size: 9px;
+  }
+
+  .top-hud-right {
+    right: 4px;
+    gap: 2px;
+  }
+
+  .top-hud-currencies {
+    min-width: 54px;
+  }
+
+  .top-hud-currencies .stat-icon {
+    flex-basis: 21px;
+    width: 21px;
+    height: 21px;
+  }
+
+  .top-hud-currencies .stat-main {
+    min-width: 26px;
+    height: 18px;
+    font-size: 11px;
+  }
+
+  .top-hud-settings {
+    width: 26px;
+    height: 26px;
+  }
+}
