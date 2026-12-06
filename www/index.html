@@ -129,10 +129,10 @@
           data-src="img/classes/warrior-avatar.png"
           alt="Postać gracza"
         >
-      </div>
-      <div class="player-level-plaque">
-        <span>Lv.</span>
-        <span class="level-badge" id="player-level">1</span>
+        <div class="player-level-plaque">
+          <span>Lv.</span>
+          <span class="level-badge" id="player-level">1</span>
+        </div>
       </div>
       <div class="player-profile-stats">
         <div class="stat-block" data-stat="dmgstat">
@@ -180,15 +180,13 @@
           </div>
         </div>
       </div>
-      <div class="bar-container hud-mastery-bar hidden" id="mastery-bar-container">
+      <div class="bar-container hud-exp-bar hud-mastery-bar hidden" id="mastery-bar-container">
         <div class="hp-row">
-          <div class="level-badge" id="weapon-mastery">1</div>
-          <div class="bar-icon"></div>
+          <div class="bar-icon">EXP</div>
           <div class="bar-background">
-            <div id="mastery-bar">
-              <span id="mastery-label" class="bar-label">0 / 100</span>
-              <div id="mastery-title"></div>
-            </div>
+            <div id="mastery-bar"></div>
+            <span id="mastery-label" class="bar-label">0 / 100</span>
+            <div id="mastery-title"></div>
           </div>
         </div>
       </div>
