@@ -3312,3 +3312,52 @@ body.low-hp #low-hp-vignette {
     font-size: 11px !important;
   }
 }
+
+
+/* Both EXP modes occupy the exact same HUD track; only the fill changes. */
+#exp-bar-container #mastery-bar,
+#exp-bar-container #mastery-label,
+#exp-bar-container #mastery-title {
+  display: none !important;
+}
+#exp-bar-container.hud-mastery-mode #exp-bar,
+#exp-bar-container.hud-mastery-mode #exp-label {
+  display: none !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-bar {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: inherit !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-label {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-title {
+  display: none !important;
+}
+#exp-bar-container.hud-mastery-mode .bar-background {
+  height: 5px !important;
+  border: 1px solid rgba(181,151,255,.55) !important;
+  border-radius: 5px !important;
+  background: linear-gradient(180deg,#1b1725,#09070d) !important;
+  box-shadow: inset 0 0 3px #000,0 0 4px rgba(130,100,255,.25) !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-bar {
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: inherit !important;
+}
+#exp-bar-container.hud-mastery-mode .bar-icon {
+  color: #c5a5ff !important;
+}
+
+/* Match the exact vertical rhythm used by Gold and Energy. */
+.top-hud-combat-stats .player-profile-stats {
+  gap: 5px !important;
+}
