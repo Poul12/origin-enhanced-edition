@@ -2558,3 +2558,34 @@ box-shadow:
   font-size: 21px;
   letter-spacing: .35px;
 }
+
+
+/* ORIGIN exploration UI — compact location plaque matched to battle */
+#map-view .location-name-container {
+  width: min(64vw, 230px);
+  height: 34px;
+  margin: 2px auto 0;
+  padding: 0 5px;
+  border-color: #b18a4d;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.92), 0 2px 6px rgba(0,0,0,.78);
+}
+
+#map-view .location-name-container::before {
+  inset: 2px;
+  border-color: rgba(207,170,103,.72);
+}
+
+#map-view .location-name-container::after {
+  left: 5px;
+  font-size: 8px;
+}
+
+#map-view .location-svg {
+  width: 100%;
+  height: 100%;
+}
+
+#map-view .ribbon-text {
+  font-size: 18px;
+  letter-spacing: .2px;
+}
