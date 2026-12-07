@@ -3517,3 +3517,92 @@ box-shadow:
 #battle-view .segment-marker {
   filter: drop-shadow(0 2px 3px rgba(0,0,0,.9));
 }
+
+
+/* ORIGIN exploration UI — tighter plaque, compact event markers, framed navigation */
+#battle-view .location-name-container {
+  width: min(64vw, 230px);
+  height: 34px;
+  margin: -8px auto 0;
+  padding: 0 5px;
+  border-color: #b18a4d;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.92), 0 2px 6px rgba(0,0,0,.78);
+}
+
+#battle-view .location-name-container::before {
+  inset: 2px;
+  border-color: rgba(207,170,103,.72);
+}
+
+#battle-view .location-name-container::after {
+  left: 5px;
+  font-size: 8px;
+}
+
+#battle-view .location-svg {
+  width: 100%;
+  height: 100%;
+}
+
+#battle-view .ribbon-text {
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+#battle-view .progress-container {
+  margin-top: 25px;
+  border-color: #b18a4d;
+  box-shadow:
+    inset 0 1px 0 rgba(230,202,151,.16),
+    inset 0 -2px 4px rgba(0,0,0,.8),
+    0 0 0 1px rgba(35,25,13,.9),
+    0 3px 7px rgba(0,0,0,.7);
+}
+
+#battle-view .segment-marker {
+  top: -31px;
+  animation: none;
+  transform: translateX(-50%) scale(var(--marker-scale, 1));
+  transform-origin: center bottom;
+}
+
+#battle-view .miniboss-segment .segment-marker { --marker-scale: .88; }
+#battle-view .boss-segment .segment-marker { --marker-scale: 1.02; }
+#battle-view .chest-segment .segment-marker,
+#battle-view .shrine-segment .segment-marker { --marker-scale: .82; }
+
+#battle-view .marker-svg {
+  width: 20px;
+  height: 27px;
+}
+
+#battle-view .marker-icon {
+  top: 5px;
+  width: 15px;
+  height: 15px;
+}
+
+#battle-view .arrow-button {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid #b18a4d;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(55,47,37,.97), rgba(12,13,16,.98));
+  box-shadow: inset 0 1px 1px rgba(240,207,147,.2), 0 2px 6px rgba(0,0,0,.8);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.75));
+}
+
+#battle-view .arrow-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: sepia(.35) saturate(1.25) brightness(1.08);
+}
+
+#battle-view .arrow-button:active {
+  transform: scale(.94);
+  background: linear-gradient(145deg, rgba(91,70,39,.98), rgba(20,17,14,.98));
+}
