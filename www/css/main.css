@@ -3449,3 +3449,79 @@ body.low-hp #low-hp-vignette {
   letter-spacing: -0.2px !important;
   white-space: nowrap !important;
 }
+
+
+/* DMG/DEF are structurally and visually identical to Gold/Energy. */
+.top-hud-combat-stats.top-hud-currencies {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 59px !important;
+  width: 59px !important;
+  min-width: 59px !important;
+  max-width: 59px !important;
+  gap: 3px !important;
+  padding-top: 9px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.top-hud-right > .top-hud-currencies:not(.top-hud-combat-stats) {
+  padding-top: 9px !important;
+  box-sizing: border-box !important;
+}
+.top-hud-combat-stats .stat-block {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+.top-hud-combat-stats .stat-icon {
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 21px !important;
+  width: 21px !important;
+  height: 21px !important;
+  margin: 0 !important;
+}
+.top-hud-combat-stats .stat-img {
+  width: 120% !important;
+  height: 120% !important;
+  object-fit: contain !important;
+}
+.top-hud-combat-stats .stat-main {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 17px !important;
+  margin-left: -3px !important;
+  padding: 0 3px 0 5px !important;
+  box-sizing: border-box !important;
+  font: 700 11px/1 Georgia, serif !important;
+  border-radius: 0 9px 9px 0 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+.top-hud-combat-stats .stat-diff,
+.top-hud-combat-stats .stat-preview,
+.top-hud-combat-stats .stat-debuff {
+  display: none !important;
+}
+#exp-bar-container.hud-mastery-mode #mastery-label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  inset: 0 !important;
+  transform: translateY(1px) !important;
+  font-size: 8px !important;
+  line-height: 8px !important;
+  letter-spacing: -0.2px !important;
+  white-space: nowrap !important;
+}
