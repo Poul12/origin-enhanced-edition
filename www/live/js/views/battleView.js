@@ -9,7 +9,7 @@ function getBattleTemplate() {
      <svg viewBox="0 0 400 100" class="location-svg">
       <defs>
         
-        <path id="ribbon-arc" d="M20,40 Q200,10 380,37" />
+        <path id="ribbon-arc" d="M24,58 L376,58" />
       </defs>
       <text class="ribbon-text">
         <textPath href="#ribbon-arc" startOffset="50%" text-anchor="middle" id="ribbonText">
