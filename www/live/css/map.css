@@ -2458,3 +2458,75 @@ box-shadow:
 .hidden {
   display: none;
 }
+
+/* ORIGIN exploration UI — matching dark-metal location plaque */
+#map-view .location-name-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(86vw, 330px);
+  height: 52px;
+  margin: 5px auto 0;
+  padding: 0 18px;
+  color: #f2dfb5;
+  background:
+    linear-gradient(180deg, rgba(53,45,36,.96), rgba(13,13,16,.98) 48%, rgba(35,27,22,.98));
+  border: 1px solid #9c7a46;
+  border-radius: 4px;
+  clip-path: polygon(0 9px, 9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), 0 3px 9px rgba(0,0,0,.8);
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.75));
+}
+
+#map-view .location-name-container::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(198,164,103,.55);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, rgba(183,145,82,.10), transparent 18%, transparent 82%, rgba(183,145,82,.10));
+  pointer-events: none;
+}
+
+#map-view .location-name-container::after {
+  content: "✦";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c6a36a;
+  font: 12px/1 Georgia, serif;
+  text-shadow: 0 0 5px rgba(201,157,83,.45);
+  pointer-events: none;
+}
+
+#map-view .location-name-frame {
+  display: none;
+}
+
+#map-view .location-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  top: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#map-view .ribbon-text {
+  font-family: "Cinzel", "Georgia", serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: .6px;
+  fill: #f3e4c4;
+  stroke: rgba(25,17,10,.85);
+  stroke-width: .7px;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px rgba(0,0,0,.95);
+  user-select: none;
+}
