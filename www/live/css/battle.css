@@ -3606,3 +3606,114 @@ box-shadow:
   transform: scale(.94);
   background: linear-gradient(145deg, rgba(91,70,39,.98), rgba(20,17,14,.98));
 }
+
+
+/* ORIGIN exploration art assets — transparent PNG frames and complete marker emblems */
+#battle-view .location-name-container {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.8));
+}
+#battle-view .location-name-container::before,
+#battle-view .location-name-container::after {
+  content: none;
+  display: none;
+}
+#battle-view .location-name-frame {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 1;
+  pointer-events: none;
+}
+#battle-view .location-svg {
+  position: relative;
+  z-index: 2;
+}
+#battle-view .progress-container {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 9px 22px;
+  min-height: 34px;
+}
+#battle-view .progress-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url("https://Poul12.github.io/rpglooter-assets/img/ui/exploration/progress-frame.png") center / 100% 100% no-repeat;
+}
+#battle-view .progress-segment {
+  position: relative;
+  z-index: 1;
+  height: 8px;
+  border-radius: 0;
+  border: 0;
+  background: linear-gradient(180deg, #39352f, #171719);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.85);
+}
+#battle-view .progress-segment.visited {
+  background: linear-gradient(180deg, #d0ad68, #80602e);
+  box-shadow: inset 0 1px 1px rgba(255,235,185,.35), 0 0 3px rgba(192,148,72,.25);
+}
+#battle-view .progress-segment.current {
+  background: linear-gradient(180deg, #ffe2a0, #bd812e);
+  box-shadow: 0 0 6px rgba(224,166,78,.75), inset 0 1px 1px rgba(255,255,255,.6);
+}
+#battle-view .progress-segment.boss-segment:not(.visited):not(.current),
+#battle-view .progress-segment.miniboss-segment:not(.visited):not(.current) {
+  background: linear-gradient(180deg, #39352f, #171719);
+  border: 0;
+}
+#battle-view .segment-marker {
+  z-index: 3;
+  top: -31px;
+  width: 31px;
+  height: 31px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.9));
+}
+#battle-view .marker-svg { display: none; }
+#battle-view .marker-icon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  filter: none;
+}
+#battle-view .segment-marker.used {
+  opacity: .58;
+  filter: grayscale(.45) brightness(.78) drop-shadow(0 2px 3px rgba(0,0,0,.9));
+}
+#battle-view .arrow-button {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.8));
+}
+#battle-view .arrow-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+#battle-view .arrow-button:active {
+  background: transparent;
+}
