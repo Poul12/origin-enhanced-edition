@@ -325,10 +325,10 @@ function initializeProgressBar(steps) {
     if (step.visited) segment.classList.add("visited");
     if (index === gameState.world.currentStepIndex) segment.classList.add("current");
 
-    // Ustalanie szerokości segmentu
-    const baseWidth = 10;
-    const width = baseWidth + (step.enemies || 0) * 10;
-    segment.style.width = `${width}px`;
+    // The frame has five segment windows on each side of its central
+    // diamond. Assign each of the ten route steps to a matching window.
+    // This is layout-only; step order and progression state remain unchanged.
+    segment.style.gridColumn = String(index < 5 ? index + 1 : index + 2);
 
     container.appendChild(segment);
   });
