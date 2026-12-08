@@ -3886,3 +3886,42 @@ box-shadow:
 #battle-view #progress-container .progress-segment.miniboss-segment:not(.visited):not(.current) {
   background: linear-gradient(180deg, #39352f, #171719);
 }
+
+
+/* Final responsive track geometry.
+   The route may contain more than ten steps (e.g. Story locations with
+   extended stepCount), so never let CSS Grid create extra rows. */
+#battle-view #progress-container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: 1fr;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(96vw, 760px);
+  height: clamp(38px, 8.5vw, 54px);
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 11.5%;
+  column-gap: .35%;
+  row-gap: 0;
+  overflow: visible;
+}
+#battle-view #progress-container .progress-segment {
+  grid-row: 1;
+  width: 100% !important;
+  min-width: 0;
+  height: 38%;
+  min-height: 0;
+  align-self: center;
+  justify-self: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+}
+#battle-view #progress-container .progress-segment-center-left {
+  clip-path: polygon(0 0, 100% 0, 82% 50%, 100% 100%, 0 100%);
+}
+#battle-view #progress-container .progress-segment-center-right {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18% 50%);
+}
