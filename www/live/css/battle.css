@@ -3732,8 +3732,8 @@ box-shadow:
   position: relative;
   isolation: isolate;
   width: min(400px, calc(100% - 24px));
-  height: 42px;
-  min-height: 42px;
+  height: 44px;
+  min-height: 44px;
   margin: 14px auto 5px;
   padding: 0 9.1%;
   column-gap: .55%;
@@ -3752,8 +3752,11 @@ box-shadow:
   pointer-events: none;
   background-image: url("https://Poul12.github.io/rpglooter-assets/img/ui/exploration/progress-frame.png");
   background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: 100% 200%;
+  /* Source PNG is 2:1 with the artwork in the upper quarter.
+     Keep its aspect ratio and shift the transparent canvas so the full frame
+     (top and bottom gold rails) fills this 44px viewport. */
+  background-position: center 24%;
+  background-size: 100% auto;
 }
 #battle-view .progress-segment {
   position: relative;
@@ -3818,4 +3821,11 @@ box-shadow:
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+
+/* Exploration location title: increase readability inside the PNG plaque. */
+#battle-view .ribbon-text {
+  font-size: 27px;
+  letter-spacing: .55px;
 }
