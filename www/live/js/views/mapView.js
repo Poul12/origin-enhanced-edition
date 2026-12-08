@@ -7,7 +7,7 @@ async function getMapTemplate() {
     
   <div class="location-name-container">
      
-    <img data-src="img/ui/exploration/location-title-frame.png" alt="Ramka" class="location-name-frame" /> 
+    <img src="https://Poul12.github.io/rpglooter-assets/img/ui/exploration/location-title-frame.png" alt="Ramka" class="location-name-frame" /> 
      
      <svg viewBox="0 0 400 100" class="location-svg">
       <defs>
