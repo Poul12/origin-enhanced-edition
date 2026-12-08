@@ -219,7 +219,7 @@ const markerColors = {
   elite: "#7b1e61"
 };
 
-function createSegmentMarker(iconSrc, color, isUsed = false) {
+function createSegmentMarker(iconPath, color, isUsed = false) {
   const wrapper = document.createElement("div");
   wrapper.className = "segment-marker";
 
@@ -229,10 +229,15 @@ function createSegmentMarker(iconSrc, color, isUsed = false) {
 
   const icon = document.createElement("img");
   icon.className = "marker-icon";
-  icon.src = iconSrc;
   icon.alt = "marker icon";
-  wrapper.appendChild(icon);
 
+  // The exploration bar can be created before COMBAT_ASSETS finishes
+  // preloading. Use the resolved (cached) URL when available and a direct
+  // remote URL as a safe fallback instead of assigning an undefined src.
+  const resolvedUrl = assetManager.getResolvedAsset(iconPath);
+  icon.src = resolvedUrl || `${assetManager.remoteBaseUrl}/${iconPath}`;
+
+  wrapper.appendChild(icon);
   return wrapper;
 }
 
@@ -284,13 +289,13 @@ function initializeProgressBar(steps) {
 
       // Dobieramy ikonę w zależności od typu zawartości
     if (step.contents.includes("boss")) {
-      const bossSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-boss.png');
+      const bossSrc = 'img/ui/exploration/markers/marker-boss.png';
       const marker = createSegmentMarker(bossSrc, markerColors.boss);
       segment.appendChild(marker);
       //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-boss.png`;
       segment.classList.add("boss-segment");
     } else if (step.contents.includes("story_event") && isMiniBoss) {
-      const minibossSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-skull.png');
+      const minibossSrc = 'img/ui/exploration/markers/marker-skull.png';
       const marker = createSegmentMarker(minibossSrc, markerColors.mini_boss);
       marker.style.transform = "scale(1.25)";
       marker.style.transformOrigin = "center bottom"; // aby „wyrastał” w górę, jak pinezka
@@ -300,14 +305,14 @@ function initializeProgressBar(steps) {
       segment.classList.add("miniboss-segment");
     } else if (step.contents.includes("chest")) {
       const isUsed = step.used?.chest;
-      const chestSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-chest.png');
+      const chestSrc = 'img/ui/exploration/markers/marker-chest.png';
       const marker = createSegmentMarker(chestSrc, markerColors.chest, isUsed);
       segment.appendChild(marker);
       //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-chest.png`;
       //segment.classList.add("chest-segment");
     } else if (step.contents.includes("shrine")) {
       const isUsed = step.used?.shrine;
-      const shrineSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-shrine.png');
+      const shrineSrc = 'img/ui/exploration/markers/marker-shrine.png';
       const marker = createSegmentMarker(shrineSrc, markerColors.shrine, isUsed);
       segment.appendChild(marker);
       //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-shrine.png`;
