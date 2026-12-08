@@ -227,16 +227,12 @@ function createSegmentMarker(iconSrc, color, isUsed = false) {
     wrapper.classList.add("used");
   }
 
-  wrapper.innerHTML = `
-    <svg viewBox="0 0 40 50" class="marker-svg">
-      <path d="M20,5 C30,5 35,12 35,20 C35,30 20,45 20,45 C20,45 5,30 5,20 C5,12 10,5 20,5 Z"
-        fill="${color}"
-        stroke="#00ccff"
-        stroke-width="2"
-      />
-    </svg>
-    <img class="marker-icon" src="${iconSrc}" alt="marker icon">
-  `;
+  const icon = document.createElement("img");
+  icon.className = "marker-icon";
+  icon.src = iconSrc;
+  icon.alt = "marker icon";
+  wrapper.appendChild(icon);
+
   return wrapper;
 }
 
@@ -288,33 +284,33 @@ function initializeProgressBar(steps) {
 
       // Dobieramy ikonę w zależności od typu zawartości
     if (step.contents.includes("boss")) {
-      const bossSrc = assetManager.getResolvedAsset('img/icons/segment-boss-icon.png');
+      const bossSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-boss.png');
       const marker = createSegmentMarker(bossSrc, markerColors.boss);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/icons/segment-boss-icon.png`;
+      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-boss.png`;
       segment.classList.add("boss-segment");
     } else if (step.contents.includes("story_event") && isMiniBoss) {
-      const minibossSrc = assetManager.getResolvedAsset('img/icons/segment-miniboss-icon.png');
+      const minibossSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-skull.png');
       const marker = createSegmentMarker(minibossSrc, markerColors.mini_boss);
       marker.style.transform = "scale(1.25)";
       marker.style.transformOrigin = "center bottom"; // aby „wyrastał” w górę, jak pinezka
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/icons/segment-miniboss-icon.png`;
+      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-skull.png`;
      // console.error(`mini boss segment`);
       segment.classList.add("miniboss-segment");
     } else if (step.contents.includes("chest")) {
       const isUsed = step.used?.chest;
-      const chestSrc = assetManager.getResolvedAsset('img/icons/segment-chest-icon.png');
+      const chestSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-chest.png');
       const marker = createSegmentMarker(chestSrc, markerColors.chest, isUsed);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/icons/segment-chest-icon.png`;
+      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-chest.png`;
       //segment.classList.add("chest-segment");
     } else if (step.contents.includes("shrine")) {
       const isUsed = step.used?.shrine;
-      const shrineSrc = assetManager.getResolvedAsset('img/icons/segment-shrine-icon.png');
+      const shrineSrc = assetManager.getResolvedAsset('img/ui/exploration/markers/marker-shrine.png');
       const marker = createSegmentMarker(shrineSrc, markerColors.shrine, isUsed);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/icons/segment-shrine-icon.png`;
+      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-shrine.png`;
       //segment.classList.add("shrine-segment");
     }
     // Dodajemy ikonę nad segmentem
