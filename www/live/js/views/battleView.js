@@ -32,11 +32,11 @@ function getBattleTemplate() {
     <div class="arrows-center">
   
       <button id="prev-btn" class="arrow-button" onclick="goBack()">
-        <img data-src="img/icons/explore-arrow-left-icon.png" alt="left" class="arrow-icon" />
+        <img data-src="img/ui/exploration/arrows/arrow-left.png" alt="left" class="arrow-icon" />
       </button>
       <button id="next-btn" class="arrow-button" onclick="rollOptions()">
         <span class="quest-short-info hidden" id="next-level">${t("next_location_btn")}</span>
-        <img data-src="img/icons/explore-arrow-right-icon.png" id="arrow-next-icon" alt="right" class="arrow-icon" />
+        <img data-src="img/ui/exploration/arrows/arrow-right.png" id="arrow-next-icon" alt="right" class="arrow-icon" />
       </button>
   
     </div>
