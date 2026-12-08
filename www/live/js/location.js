@@ -279,13 +279,12 @@ function initializeProgressBar(steps) {
   container.innerHTML = "";
   const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Keep every generated step on one responsive track. The frame's
-  // center jewel remains a reserved gap; steps are split evenly around it.
-  const leftCount = Math.ceil(steps.length / 2);
-  const rightCount = Math.floor(steps.length / 2);
-  const centerGap = steps.length > 1 ? "5.4%" : "0";
+  // Every regular location has exactly ten progress steps:
+  // five slots on each side of the frame's central diamond.
+  const leftCount = 5;
+  const centerGap = "5.4%";
   container.style.gridTemplateColumns =
-    `repeat(${leftCount}, minmax(0, 1fr)) ${centerGap} repeat(${rightCount}, minmax(0, 1fr))`;
+    `repeat(5, minmax(0, 1fr)) ${centerGap} repeat(5, minmax(0, 1fr))`;
 
   steps.forEach((step, index) => {
     const segment = document.createElement("div");
@@ -335,8 +334,8 @@ function initializeProgressBar(steps) {
 
     // Leave the central jewel clear while preserving the original step order.
     segment.style.gridColumn = String(index < leftCount ? index + 1 : index + 2);
-    if (steps.length > 1 && index === leftCount - 1) segment.classList.add("progress-segment-center-left");
-    if (steps.length > 1 && index === leftCount) segment.classList.add("progress-segment-center-right");
+    if (index === leftCount - 1) segment.classList.add("progress-segment-center-left");
+    if (index === leftCount) segment.classList.add("progress-segment-center-right");
 
     container.appendChild(segment);
   });
