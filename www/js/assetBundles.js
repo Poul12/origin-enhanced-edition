@@ -175,13 +175,16 @@ const COMBAT_ASSETS = [
   "img/icons/reward-separator-icon-en.png",
 
 
-  "img/icons/segment-boss-icon.png",
-  "img/icons/segment-miniboss-icon.png",
-  "img/icons/segment-chest-icon.png",
-  "img/icons/segment-shrine-icon.png",
-
-  "img/icons/explore-arrow-left-icon.png",
-  "img/icons/explore-arrow-right-icon.png",
+  "img/ui/exploration/location-title-frame.png",
+  "img/ui/exploration/progress-frame.png",
+  "img/ui/exploration/markers/marker-fire.png",
+  "img/ui/exploration/markers/marker-chest.png",
+  "img/ui/exploration/markers/marker-event.png",
+  "img/ui/exploration/markers/marker-shrine.png",
+  "img/ui/exploration/markers/marker-skull.png",
+  "img/ui/exploration/markers/marker-boss.png",
+  "img/ui/exploration/arrows/arrow-left.png",
+  "img/ui/exploration/arrows/arrow-right.png",
   "img/icons/quest-book-icon.png",
   "img/icons/quest-book-icon-update.png",
   "img/icons/menu-market-icon.png",
