@@ -4,7 +4,7 @@ function getBattleTemplate() {
  
    
   <div class="location-name-container">
-     <img data-src="img/backgrounds/ribbon-title2.png" alt="Ramka" class="location-name-frame" /> 
+     <img data-src="img/ui/exploration/location-title-frame.png" alt="Ramka" class="location-name-frame" /> 
      <!-- <div id="location-name" class="location-name"></div>-->
      <svg viewBox="0 0 400 100" class="location-svg">
       <defs>
