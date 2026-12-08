@@ -3881,7 +3881,7 @@ box-shadow:
   max-height: 15px;
   margin: 0;
   padding: 0;
-  transform: translateY(clamp(30px, 8.5vw, 36px));
+  transform: translateY(clamp(66px, 9.2vw, 72px));
   box-sizing: border-box;
   border: 0;
   border-radius: 0;
