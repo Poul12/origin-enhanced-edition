@@ -3829,3 +3829,60 @@ box-shadow:
   font-size: 27px;
   letter-spacing: .55px;
 }
+
+
+/* Responsive 10-step progress track: five windows on either side of
+   the central diamond. Each generated step is placed into its own opening. */
+#battle-view #progress-container {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr))
+    5.4%
+    repeat(5, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  grid-auto-flow: row;
+  align-items: center;
+  justify-content: stretch;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 20px));
+  height: clamp(36px, 11vw, 48px);
+  min-height: 0;
+  margin: 14px auto 5px;
+  padding: 0 8.1%;
+  column-gap: .55%;
+  row-gap: 0;
+  overflow: visible;
+}
+#battle-view #progress-container::before {
+  inset: 0;
+  background-size: 100% 100%;
+  background-position: center;
+}
+#battle-view #progress-container .progress-segment {
+  grid-row: 1;
+  width: 100% !important;
+  min-width: 0;
+  height: 48%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  align-self: center;
+  justify-self: stretch;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #39352f, #171719);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.85);
+}
+#battle-view #progress-container .progress-segment.visited {
+  background: linear-gradient(180deg, #d0ad68, #80602e);
+  box-shadow: inset 0 1px 1px rgba(255,235,185,.35);
+}
+#battle-view #progress-container .progress-segment.current {
+  background: linear-gradient(180deg, #ffe2a0, #bd812e);
+  box-shadow: 0 0 5px rgba(224,166,78,.65), inset 0 1px 1px rgba(255,255,255,.55);
+}
+#battle-view #progress-container .progress-segment.boss-segment:not(.visited):not(.current),
+#battle-view #progress-container .progress-segment.miniboss-segment:not(.visited):not(.current) {
+  background: linear-gradient(180deg, #39352f, #171719);
+}
