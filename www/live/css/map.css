@@ -2619,3 +2619,10 @@ box-shadow:
   position: relative;
   z-index: 2;
 }
+
+
+/* Exploration location title: match the larger readable battle title. */
+#map-view .ribbon-text {
+  font-size: 27px;
+  letter-spacing: .55px;
+}
