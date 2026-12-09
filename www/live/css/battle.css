@@ -3908,3 +3908,10 @@ box-shadow:
 #battle-view #progress-container .progress-segment-center-right {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18% 50%);
 }
+
+
+/* Progress frame alignment: move the cropped PNG artwork upward inside
+   the existing progress grid; keep all ten step cells in their current row. */
+#battle-view #progress-container::before {
+  background-position: center 38%;
+}
