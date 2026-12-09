@@ -281,10 +281,8 @@ function initializeProgressBar(steps) {
 
   // Every regular location has exactly ten progress steps:
   // five slots on each side of the frame's central diamond.
-  const leftCount = 5;
-  const centerGap = "5.4%";
-  container.style.gridTemplateColumns =
-    `repeat(5, minmax(0, 1fr)) ${centerGap} repeat(5, minmax(0, 1fr))`;
+  const leftCount = 5; // five frame cells on each side of the central ornament
+
 
   steps.forEach((step, index) => {
     const segment = document.createElement("div");
