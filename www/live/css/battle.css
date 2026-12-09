@@ -3752,10 +3752,11 @@ box-shadow:
 #battle-view #progress-container > .progress-segment-track {
   position: absolute;
   z-index: 1;
-  top: 22%;
+  /* The PNG's actual ten recessed cells sit in the lower central band. */
+  top: 42%;
   left: 10.1%;
   right: 10.1%;
-  height: 28%;
+  height: 21%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 8% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
