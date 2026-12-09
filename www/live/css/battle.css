@@ -3722,7 +3722,7 @@ box-shadow:
 /* Progress bar: separate frame artwork from a precisely positioned inner track.
    Segment geometry is measured against the frame's visible slot area, not the outer PNG box. */
 #battle-view #progress-container {
-  --progress-frame-height: clamp(40px, 11.2vw, 46px);
+  --progress-frame-height: clamp(50px, 14.5vw, 58px);
   display: block;
   position: relative;
   isolation: isolate;
@@ -3757,11 +3757,11 @@ box-shadow:
   top: 36%;
   left: 10.1%;
   right: 10.1%;
-  height: 12%;
+  height: 28%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
-  column-gap: .3%;
+  column-gap: 0;
   align-items: stretch;
   justify-items: stretch;
   overflow: visible;
