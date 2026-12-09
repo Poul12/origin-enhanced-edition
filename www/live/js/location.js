@@ -277,6 +277,8 @@ function initializeProgressBar(steps) {
   if(!container) return;
   
   container.innerHTML = "";
+  const track = document.createElement("div");
+  track.className = "progress-segment-track";
   const story = getStoryConfig(gameState.world.currentLocation);
 
   // Every regular location has exactly ten progress steps:
@@ -335,9 +337,10 @@ function initializeProgressBar(steps) {
     if (index === leftCount - 1) segment.classList.add("progress-segment-center-left");
     if (index === leftCount) segment.classList.add("progress-segment-center-right");
 
-    container.appendChild(segment);
+    track.appendChild(segment);
   });
-  
+
+  container.appendChild(track);
   saveGame();
 }
 
