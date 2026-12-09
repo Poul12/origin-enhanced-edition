@@ -3753,14 +3753,16 @@ box-shadow:
   position: absolute;
   z-index: 1;
   /* The PNG's actual ten recessed cells sit in the lower central band. */
-  top: 42%;
+  /* Align to the recessed horizontal channel in the PNG. The artwork has
+     transparent space above that channel, so the grid sits in its lower band. */
+  top: 58%;
   left: 10.1%;
   right: 10.1%;
-  height: 21%;
+  height: 12%;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) 8% repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
-  column-gap: .55%;
+  column-gap: .3%;
   align-items: stretch;
   justify-items: stretch;
   overflow: visible;
