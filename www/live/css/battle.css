@@ -3752,10 +3752,9 @@ box-shadow:
 #battle-view #progress-container > .progress-segment-track {
   position: absolute;
   z-index: 1;
-  /* The PNG's actual ten recessed cells sit in the lower central band. */
-  /* Align to the recessed horizontal channel in the PNG. The artwork has
-     transparent space above that channel, so the grid sits in its lower band. */
-  top: 58%;
+  /* Position the segment grid over the frame's recessed horizontal channel.
+     Keep the grid and frame in the same container so scaling stays proportional. */
+  top: 36%;
   left: 10.1%;
   right: 10.1%;
   height: 12%;
