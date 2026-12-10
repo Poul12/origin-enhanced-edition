@@ -3809,3 +3809,85 @@ box-shadow:
 #battle-view #progress-container .progress-segment-center-right {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18% 50%);
 }
+
+/* Exploration progress rail: frame and cells use the same frame-relative box.
+   The frame image supplies the intrinsic aspect ratio; JS positions each cell
+   in normalized coordinates so no viewport-specific offsets are involved. */
+#battle-view #progress-container {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: min(400px, calc(100% - 24px));
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 14px auto 5px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+#battle-view #progress-container > .progress-frame-art {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+#battle-view #progress-container > .progress-segment-track {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#battle-view #progress-container .progress-segment {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  clip-path: none;
+  background: linear-gradient(180deg, #39352f, #171719);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.7);
+}
+
+#battle-view #progress-container .progress-segment.visited {
+  background: linear-gradient(180deg, #d0ad68, #80602e);
+  box-shadow: inset 0 1px 1px rgba(255,235,185,.35);
+}
+
+#battle-view #progress-container .progress-segment.current {
+  background: linear-gradient(180deg, #ffe2a0, #bd812e);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55);
+}
+
+#battle-view #progress-container .progress-segment.boss-segment:not(.visited):not(.current),
+#battle-view #progress-container .progress-segment.miniboss-segment:not(.visited):not(.current) {
+  background: linear-gradient(180deg, #39352f, #171719);
+}
+
+#battle-view #progress-container .progress-segment-center-left,
+#battle-view #progress-container .progress-segment-center-right {
+  clip-path: none;
+}
+
