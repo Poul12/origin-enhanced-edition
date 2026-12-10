@@ -3891,8 +3891,5 @@ box-shadow:
   background: linear-gradient(180deg, #39352f, #171719);
 }
 
-#battle-view #progress-container .progress-segment-center-left,
-#battle-view #progress-container .progress-segment-center-right {
-  clip-path: none;
-}
+/* Center-cell clip paths are calculated from the source frame geometry in JS. */
 
