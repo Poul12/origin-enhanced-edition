@@ -3831,6 +3831,11 @@ box-shadow:
   isolation: isolate;
 }
 
+#battle-view #progress-container::before {
+  content: none !important;
+  display: none !important;
+}
+
 #battle-view #progress-container > .progress-frame-art {
   position: absolute;
   inset: 0;
