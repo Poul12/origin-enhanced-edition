@@ -3765,7 +3765,9 @@ box-shadow:
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
-  column-gap: 1.5px;
+  /* Scale the inter-cell gutters with viewport width so each fill stays
+     visually separated and aligned to its own recessed frame slot. */
+  column-gap: clamp(2px, 0.75vw, 3.5px);
   align-items: stretch;
   justify-items: stretch;
   overflow: visible;
