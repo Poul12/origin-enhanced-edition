@@ -3777,9 +3777,9 @@ box-shadow:
   align-self: stretch;
   justify-self: stretch;
   box-sizing: border-box;
-  width: 100% !important;
+  width: auto;
   min-width: 0;
-  height: 100%;
+  height: auto;
   min-height: 0;
   max-height: none;
   margin: 0;
