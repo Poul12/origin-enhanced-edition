@@ -302,72 +302,40 @@ function initializeProgressBar(steps) {
   track.className = "progress-segment-track";
   const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Ten slots: five on each side of the central diamond.
-  // Values are normalized to the same 1000 x 100 space as the frame image.
-  // Pixel-level calibration of these bounds does not affect responsive scaling.
+  // Ten openings measured from the supplied 2135 x 736 progress-frame.png.
+  // Store every cell independently: the end cells are narrower and the two
+  // cells beside the central diamond have asymmetric, angled inner edges.
   const geometry = {
-    // Coordinates are measured against the full 2135 x 736 PNG canvas.
-    // The transparent margins are therefore included in every percentage.
-    // Slightly overscan the transparent slot vertically. The frame PNG is
-    // rendered above the fills, so its upper/lower rails mask the overscan
-    // and leave the fills covering the complete recessed opening.
-    channelTop: 39.2,
-    channelHeight: 9.2,
-    leftStart: 90,
-    rightStart: 541,
-    cellWidth: 60,
-    // The frame's divider pitch is slightly wider than the previous estimate.
-    // Keep the first cell fixed and let each following cell advance by 2
-    // normalized units so the fills stay centered in their own openings.
-    cellGap: 17,
-    // The two cells beside the central diamond have tapered inner ends.
-    centerEdgeWidth: 53
+    frameWidth: 2135,
+    frameHeight: 736,
+    channelTop: 310,
+    channelHeight: 38,
+    cells: [
+      { left: 201, right: 313 },
+      { left: 346, right: 478 },
+      { left: 513, right: 648 },
+      { left: 682, right: 821 },
+      { left: 855, right: 1039, clip: "polygon(0 0, 87% 0, 98% 50%, 100% 100%, 0 100%)" },
+      { left: 1095, right: 1284, clip: "polygon(14% 0, 100% 0, 100% 100%, 0 100%, 3% 50%)" },
+      { left: 1318, right: 1455 },
+      { left: 1490, right: 1625 },
+      { left: 1658, right: 1791 },
+      { left: 1824, right: 1935 }
+    ]
   };
 
-  const leftCount = 5;
-  steps.forEach((step, index) => {
-    const segment = document.createElement("div");
-    segment.classList.add("progress-segment");
-
-    const isMiniBoss = story.storyInjections?.[index]?.inject?.miniboss;
-
-    if (step.contents.includes("boss")) {
-      const marker = createSegmentMarker("img/ui/exploration/markers/marker-boss.png", markerColors.boss);
-      segment.appendChild(marker);
-      segment.classList.add("boss-segment");
-    } else if (step.contents.includes("story_event") && isMiniBoss) {
-      const marker = createSegmentMarker("img/ui/exploration/markers/marker-skull.png", markerColors.mini_boss);
-      marker.style.transform = "scale(1.25)";
-      marker.style.transformOrigin = "center bottom";
-      segment.appendChild(marker);
-      segment.classList.add("miniboss-segment");
-    } else if (step.contents.includes("chest")) {
-      const marker = createSegmentMarker("img/ui/exploration/markers/marker-chest.png", markerColors.chest, step.used?.chest);
-      segment.appendChild(marker);
-    } else if (step.contents.includes("shrine")) {
-      const marker = createSegmentMarker("img/ui/exploration/markers/marker-shrine.png", markerColors.shrine, step.used?.shrine);
-      segment.appendChild(marker);
+    // Position this segment inside its exact PNG opening. Use the PNG's
+    // intrinsic dimensions so the geometry remains correct at every scale.
+    const cell = geometry.cells[index];
+    if (cell) {
+      const frameWidth = frame.naturalWidth || geometry.frameWidth;
+      const frameHeight = frame.naturalHeight || geometry.frameHeight;
+      segment.style.left = `${cell.left / frameWidth * 100}%`;
+      segment.style.top = `${geometry.channelTop / frameHeight * 100}%`;
+      segment.style.width = `${(cell.right - cell.left) / frameWidth * 100}%`;
+      segment.style.height = `${geometry.channelHeight / frameHeight * 100}%`;
+      if (cell.clip) segment.style.clipPath = cell.clip;
     }
-
-    if (step.visited) segment.classList.add("visited");
-    if (index === gameState.world.currentStepIndex) segment.classList.add("current");
-
-    // Calculate each cell from the same frame-relative geometry.
-    const sideIndex = index < leftCount ? index : index - leftCount;
-    const start = index < leftCount ? geometry.leftStart : geometry.rightStart;
-    const x = start + sideIndex * (geometry.cellWidth + geometry.cellGap);
-    // The fifth and tenth cells sit beside the central diamond; shorten
-    // them slightly to follow the tapered inner edges of those two slots.
-    const isGroupEnd = sideIndex === leftCount - 1;
-    const cellWidth = isGroupEnd ? geometry.centerEdgeWidth : geometry.cellWidth;
-
-    segment.style.left = `${x / 10}%`;
-    segment.style.top = `${geometry.channelTop}%`;
-    segment.style.width = `${cellWidth / 10}%`;
-    segment.style.height = `${geometry.channelHeight}%`;
-
-    if (index === leftCount - 1) segment.classList.add("progress-segment-center-left");
-    if (index === leftCount) segment.classList.add("progress-segment-center-right");
 
     track.appendChild(segment);
   });
