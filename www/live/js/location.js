@@ -278,9 +278,7 @@ function initializeProgressBar(steps) {
 
   container.innerHTML = "";
 
-  // Frame and fills share one normalized coordinate system (1000 x 100).
-  // The frame image's intrinsic ratio is applied to the container on load,
-  // so its artwork is never stretched to fit an arbitrary CSS height.
+  // Frame and segment fills use the same normalized PNG coordinate system.
   const frame = document.createElement("img");
   frame.className = "progress-frame-art";
   frame.alt = "";
@@ -300,11 +298,9 @@ function initializeProgressBar(steps) {
 
   const track = document.createElement("div");
   track.className = "progress-segment-track";
-  const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Ten openings measured from the supplied 2135 x 736 progress-frame.png.
-  // Store every cell independently: the end cells are narrower and the two
-  // cells beside the central diamond have asymmetric, angled inner edges.
+  // Measurements taken from the supplied 2135 x 736 frame PNG.
+  // The fifth and sixth cells are clipped around the central diamond.
   const geometry = {
     frameWidth: 2135,
     frameHeight: 736,
@@ -324,18 +320,30 @@ function initializeProgressBar(steps) {
     ]
   };
 
-    // Position this segment inside its exact PNG opening. Use the PNG's
-    // intrinsic dimensions so the geometry remains correct at every scale.
+  const frameWidth = frame.naturalWidth || geometry.frameWidth;
+  const frameHeight = frame.naturalHeight || geometry.frameHeight;
+  const safeSteps = Array.isArray(steps) ? steps : [];
+
+  safeSteps.forEach((step, index) => {
     const cell = geometry.cells[index];
-    if (cell) {
-      const frameWidth = frame.naturalWidth || geometry.frameWidth;
-      const frameHeight = frame.naturalHeight || geometry.frameHeight;
-      segment.style.left = `${cell.left / frameWidth * 100}%`;
-      segment.style.top = `${geometry.channelTop / frameHeight * 100}%`;
-      segment.style.width = `${(cell.right - cell.left) / frameWidth * 100}%`;
-      segment.style.height = `${geometry.channelHeight / frameHeight * 100}%`;
-      if (cell.clip) segment.style.clipPath = cell.clip;
+    if (!cell) return;
+
+    const segment = document.createElement("div");
+    segment.className = "progress-segment";
+    segment.dataset.stepIndex = String(index);
+
+    if (step?.visited) segment.classList.add("visited");
+    if (index === gameState.world.currentStepIndex) segment.classList.add("current");
+    if (index !== gameState.world.currentStepIndex) {
+      if (step?.contents?.includes("mini_boss")) segment.classList.add("miniboss-segment");
+      if (step?.contents?.includes("boss")) segment.classList.add("boss-segment");
     }
+
+    segment.style.left = `${cell.left / frameWidth * 100}%`;
+    segment.style.top = `${geometry.channelTop / frameHeight * 100}%`;
+    segment.style.width = `${(cell.right - cell.left) / frameWidth * 100}%`;
+    segment.style.height = `${geometry.channelHeight / frameHeight * 100}%`;
+    if (cell.clip) segment.style.clipPath = cell.clip;
 
     track.appendChild(segment);
   });
