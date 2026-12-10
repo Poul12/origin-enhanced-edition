@@ -3754,10 +3754,10 @@ box-shadow:
   z-index: 1;
   /* Position the segment grid over the frame's recessed horizontal channel.
      Keep the grid and frame in the same container so scaling stays proportional. */
-  top: 18%;
+  top: 62%;
   left: 10.1%;
   right: 10.1%;
-  height: 28%;
+  height: 17%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
