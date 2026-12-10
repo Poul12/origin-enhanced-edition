@@ -306,8 +306,8 @@ function initializeProgressBar(steps) {
   // Values are normalized to the same 1000 x 100 space as the frame image.
   // Pixel-level calibration of these bounds does not affect responsive scaling.
   const geometry = {
-    channelTop: 40,
-    channelHeight: 20,
+    channelTop: 45,
+    channelHeight: 10,
     leftStart: 85,
     rightStart: 535,
     cellWidth: 70,
