@@ -306,15 +306,17 @@ function initializeProgressBar(steps) {
   // Values are normalized to the same 1000 x 100 space as the frame image.
   // Pixel-level calibration of these bounds does not affect responsive scaling.
   const geometry = {
-    // Keep the fill centered in the recessed channel, but reduce its height
-    // so the frame's own gold borders remain visible above and below it.
-    channelTop: 47.5,
-    channelHeight: 5,
+    // Coordinates are measured against the full 2135 x 736 PNG canvas.
+    // The transparent margins are therefore included in every percentage.
+    // The recessed cells sit around y=40-48% of the source image.
+    channelTop: 40.4,
+    channelHeight: 7.5,
     leftStart: 90,
-    rightStart: 540,
-    cellWidth: 66,
-    cellGap: 10,
-    centerEdgeWidth: 60
+    rightStart: 541,
+    cellWidth: 60,
+    cellGap: 15,
+    // The two cells beside the central diamond have tapered inner ends.
+    centerEdgeWidth: 56
   };
 
   const leftCount = 5;
@@ -349,9 +351,8 @@ function initializeProgressBar(steps) {
     const sideIndex = index < leftCount ? index : index - leftCount;
     const start = index < leftCount ? geometry.leftStart : geometry.rightStart;
     const x = start + sideIndex * (geometry.cellWidth + geometry.cellGap);
-    // The fifth and tenth cells sit at the two outer ends of the paired
-    // five-cell groups; shorten them slightly to stay within their tapered
-    // end slots instead of touching the frame's terminal bevels.
+    // The fifth and tenth cells sit beside the central diamond; shorten
+    // them slightly to follow the tapered inner edges of those two slots.
     const isGroupEnd = sideIndex === leftCount - 1;
     const cellWidth = isGroupEnd ? geometry.centerEdgeWidth : geometry.cellWidth;
 
