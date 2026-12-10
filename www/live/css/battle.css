@@ -3722,7 +3722,9 @@ box-shadow:
 /* Progress bar: separate frame artwork from a precisely positioned inner track.
    Segment geometry is measured against the frame's visible slot area, not the outer PNG box. */
 #battle-view #progress-container {
-  --progress-frame-height: clamp(58px, 16vw, 66px);
+  /* Give the frame a little more vertical room on narrow phones. The track
+     remains positioned as a percentage of this same frame box. */
+  --progress-frame-height: clamp(64px, 18vw, 74px);
   display: block;
   position: relative;
   isolation: isolate;
@@ -3754,10 +3756,10 @@ box-shadow:
   z-index: 1;
   /* Position the segment grid over the frame's recessed horizontal channel.
      Keep the grid and frame in the same container so scaling stays proportional. */
-  top: 62%;
+  top: 68%;
   left: 10.1%;
   right: 10.1%;
-  height: 17%;
+  height: 22%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
