@@ -3756,14 +3756,16 @@ box-shadow:
   z-index: 1;
   /* Position the segment grid over the frame's recessed horizontal channel.
      Keep the grid and frame in the same container so scaling stays proportional. */
-  top: 68%;
+  /* The visible recessed channel sits in the upper third of the frame image.
+     Keep the ten cells inside that channel; the center ornament remains a reserved grid column. */
+  top: 35%;
   left: 10.1%;
   right: 10.1%;
-  height: 22%;
+  height: 12%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) 7% repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100%;
-  column-gap: 0;
+  column-gap: 1.5px;
   align-items: stretch;
   justify-items: stretch;
   overflow: visible;
