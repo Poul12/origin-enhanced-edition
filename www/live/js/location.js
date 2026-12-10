@@ -306,12 +306,15 @@ function initializeProgressBar(steps) {
   // Values are normalized to the same 1000 x 100 space as the frame image.
   // Pixel-level calibration of these bounds does not affect responsive scaling.
   const geometry = {
-    channelTop: 45,
-    channelHeight: 10,
-    leftStart: 85,
-    rightStart: 535,
-    cellWidth: 70,
-    cellGap: 7
+    // Keep the fill centered in the recessed channel, but reduce its height
+    // so the frame's own gold borders remain visible above and below it.
+    channelTop: 47.5,
+    channelHeight: 5,
+    leftStart: 90,
+    rightStart: 540,
+    cellWidth: 66,
+    cellGap: 10,
+    centerEdgeWidth: 60
   };
 
   const leftCount = 5;
@@ -346,10 +349,15 @@ function initializeProgressBar(steps) {
     const sideIndex = index < leftCount ? index : index - leftCount;
     const start = index < leftCount ? geometry.leftStart : geometry.rightStart;
     const x = start + sideIndex * (geometry.cellWidth + geometry.cellGap);
+    // The fifth and tenth cells sit at the two outer ends of the paired
+    // five-cell groups; shorten them slightly to stay within their tapered
+    // end slots instead of touching the frame's terminal bevels.
+    const isGroupEnd = sideIndex === leftCount - 1;
+    const cellWidth = isGroupEnd ? geometry.centerEdgeWidth : geometry.cellWidth;
 
     segment.style.left = `${x / 10}%`;
     segment.style.top = `${geometry.channelTop}%`;
-    segment.style.width = `${geometry.cellWidth / 10}%`;
+    segment.style.width = `${cellWidth / 10}%`;
     segment.style.height = `${geometry.channelHeight}%`;
 
     if (index === leftCount - 1) segment.classList.add("progress-segment-center-left");
