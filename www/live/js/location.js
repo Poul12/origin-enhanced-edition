@@ -316,9 +316,12 @@ function initializeProgressBar(steps) {
     leftStart: 90,
     rightStart: 541,
     cellWidth: 60,
-    cellGap: 15,
+    // The frame's divider pitch is slightly wider than the previous estimate.
+    // Keep the first cell fixed and let each following cell advance by 2
+    // normalized units so the fills stay centered in their own openings.
+    cellGap: 17,
     // The two cells beside the central diamond have tapered inner ends.
-    centerEdgeWidth: 56
+    centerEdgeWidth: 53
   };
 
   const leftCount = 5;
