@@ -308,9 +308,11 @@ function initializeProgressBar(steps) {
   const geometry = {
     // Coordinates are measured against the full 2135 x 736 PNG canvas.
     // The transparent margins are therefore included in every percentage.
-    // The recessed cells sit around y=40-48% of the source image.
-    channelTop: 40.4,
-    channelHeight: 7.5,
+    // Slightly overscan the transparent slot vertically. The frame PNG is
+    // rendered above the fills, so its upper/lower rails mask the overscan
+    // and leave the fills covering the complete recessed opening.
+    channelTop: 39.2,
+    channelHeight: 9.2,
     leftStart: 90,
     rightStart: 541,
     cellWidth: 60,
