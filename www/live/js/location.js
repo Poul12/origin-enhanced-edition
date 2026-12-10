@@ -278,7 +278,6 @@ function initializeProgressBar(steps) {
 
   container.innerHTML = "";
 
-  // Frame and segment fills use the same normalized PNG coordinate system.
   const frame = document.createElement("img");
   frame.className = "progress-frame-art";
   frame.alt = "";
@@ -298,25 +297,28 @@ function initializeProgressBar(steps) {
 
   const track = document.createElement("div");
   track.className = "progress-segment-track";
+  const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Measurements taken from the supplied 2135 x 736 frame PNG.
-  // The fifth and sixth cells are clipped around the central diamond.
+  // Cell coordinates are measured against the supplied 2135 x 736 PNG.
+  // Widen each fill by 6 source pixels on its free edge(s), equivalent to
+  // roughly 2 rendered pixels at the current mobile layout width.
+  // The two central cells retain the diamond's exact diagonal cut.
   const geometry = {
     frameWidth: 2135,
     frameHeight: 736,
     channelTop: 310,
     channelHeight: 38,
     cells: [
-      { left: 201, right: 313 },
-      { left: 346, right: 478 },
-      { left: 513, right: 648 },
-      { left: 682, right: 821 },
-      { left: 855, right: 1039, clip: "polygon(0 0, 87% 0, 98% 50%, 100% 100%, 0 100%)" },
-      { left: 1095, right: 1284, clip: "polygon(14% 0, 100% 0, 100% 100%, 0 100%, 3% 50%)" },
-      { left: 1318, right: 1455 },
-      { left: 1490, right: 1625 },
-      { left: 1658, right: 1791 },
-      { left: 1824, right: 1935 }
+      { left: 195, right: 319 },
+      { left: 340, right: 484 },
+      { left: 507, right: 654 },
+      { left: 676, right: 827 },
+      { left: 849, right: 1039, clip: "polygon(0 0, 87.4% 0, 97.9% 50%, 100% 100%, 0 100%)" },
+      { left: 1095, right: 1290, clip: "polygon(13.6% 0, 100% 0, 100% 100%, 3.1% 100%, 5.8% 50%)" },
+      { left: 1312, right: 1461 },
+      { left: 1484, right: 1631 },
+      { left: 1652, right: 1797 },
+      { left: 1818, right: 1941 }
     ]
   };
 
@@ -328,15 +330,46 @@ function initializeProgressBar(steps) {
     const cell = geometry.cells[index];
     if (!cell) return;
 
+    const contents = Array.isArray(step?.contents) ? step.contents : [];
     const segment = document.createElement("div");
     segment.className = "progress-segment";
     segment.dataset.stepIndex = String(index);
 
+    // Restore the original exploration event markers and their used states.
+    const isMiniBoss = story.storyInjections?.[index]?.inject?.miniboss;
+
+    if (contents.includes("boss")) {
+      segment.appendChild(createSegmentMarker(
+        "img/ui/exploration/markers/marker-boss.png",
+        markerColors.boss
+      ));
+      segment.classList.add("boss-segment");
+    } else if (contents.includes("story_event") && isMiniBoss) {
+      const marker = createSegmentMarker(
+        "img/ui/exploration/markers/marker-skull.png",
+        markerColors.mini_boss
+      );
+      marker.style.transform = "scale(1.25)";
+      marker.style.transformOrigin = "center bottom";
+      segment.appendChild(marker);
+      segment.classList.add("miniboss-segment");
+    } else if (contents.includes("chest")) {
+      segment.appendChild(createSegmentMarker(
+        "img/ui/exploration/markers/marker-chest.png",
+        markerColors.chest,
+        step?.used?.chest
+      ));
+    } else if (contents.includes("shrine")) {
+      segment.appendChild(createSegmentMarker(
+        "img/ui/exploration/markers/marker-shrine.png",
+        markerColors.shrine,
+        step?.used?.shrine
+      ));
+    }
+
     if (step?.visited) segment.classList.add("visited");
-    if (index === gameState.world.currentStepIndex) segment.classList.add("current");
-    if (index !== gameState.world.currentStepIndex) {
-      if (step?.contents?.includes("mini_boss")) segment.classList.add("miniboss-segment");
-      if (step?.contents?.includes("boss")) segment.classList.add("boss-segment");
+    if (index === gameState.world.currentStepIndex) {
+      segment.classList.add("current");
     }
 
     segment.style.left = `${cell.left / frameWidth * 100}%`;
