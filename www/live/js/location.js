@@ -274,66 +274,84 @@ const MAX_LEVELS_PER_REGION = 26; // możesz zmienić
 
 function initializeProgressBar(steps) {
   const container = document.getElementById("progress-container");
-  if(!container) return;
-  
+  if (!container) return;
+
   container.innerHTML = "";
+
+  // Frame and fills share one normalized coordinate system (1000 x 100).
+  // The frame image's intrinsic ratio is applied to the container on load,
+  // so its artwork is never stretched to fit an arbitrary CSS height.
+  const frame = document.createElement("img");
+  frame.className = "progress-frame-art";
+  frame.alt = "";
+  frame.draggable = false;
+
+  const applyFrameAspectRatio = () => {
+    if (frame.naturalWidth > 0 && frame.naturalHeight > 0) {
+      container.style.aspectRatio = `${frame.naturalWidth} / ${frame.naturalHeight}`;
+    }
+  };
+
+  frame.addEventListener("load", applyFrameAspectRatio, { once: true });
+  frame.src = assetManager.getResolvedAsset("img/ui/exploration/progress-frame.png")
+    || "https://Poul12.github.io/rpglooter-assets/img/ui/exploration/progress-frame.png";
+  container.appendChild(frame);
+  if (frame.complete) applyFrameAspectRatio();
+
   const track = document.createElement("div");
   track.className = "progress-segment-track";
   const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Every regular location has exactly ten progress steps:
-  // five slots on each side of the frame's central diamond.
-  const leftCount = 5; // five frame cells on each side of the central ornament
+  // Ten slots: five on each side of the central diamond.
+  // Values are normalized to the same 1000 x 100 space as the frame image.
+  // Pixel-level calibration of these bounds does not affect responsive scaling.
+  const geometry = {
+    channelTop: 40,
+    channelHeight: 20,
+    leftStart: 85,
+    rightStart: 535,
+    cellWidth: 70,
+    cellGap: 7
+  };
 
-
+  const leftCount = 5;
   steps.forEach((step, index) => {
     const segment = document.createElement("div");
     segment.classList.add("progress-segment");
 
     const isMiniBoss = story.storyInjections?.[index]?.inject?.miniboss;
-    //const isMiniboss = true;
-    //console.error(`isMiniBoss, index`, isMiniBoss, index);
 
-      // Dobieramy ikonę w zależności od typu zawartości
     if (step.contents.includes("boss")) {
-      const bossSrc = 'img/ui/exploration/markers/marker-boss.png';
-      const marker = createSegmentMarker(bossSrc, markerColors.boss);
+      const marker = createSegmentMarker("img/ui/exploration/markers/marker-boss.png", markerColors.boss);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-boss.png`;
       segment.classList.add("boss-segment");
     } else if (step.contents.includes("story_event") && isMiniBoss) {
-      const minibossSrc = 'img/ui/exploration/markers/marker-skull.png';
-      const marker = createSegmentMarker(minibossSrc, markerColors.mini_boss);
+      const marker = createSegmentMarker("img/ui/exploration/markers/marker-skull.png", markerColors.mini_boss);
       marker.style.transform = "scale(1.25)";
-      marker.style.transformOrigin = "center bottom"; // aby „wyrastał” w górę, jak pinezka
+      marker.style.transformOrigin = "center bottom";
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-skull.png`;
-     // console.error(`mini boss segment`);
       segment.classList.add("miniboss-segment");
     } else if (step.contents.includes("chest")) {
-      const isUsed = step.used?.chest;
-      const chestSrc = 'img/ui/exploration/markers/marker-chest.png';
-      const marker = createSegmentMarker(chestSrc, markerColors.chest, isUsed);
+      const marker = createSegmentMarker("img/ui/exploration/markers/marker-chest.png", markerColors.chest, step.used?.chest);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-chest.png`;
-      //segment.classList.add("chest-segment");
     } else if (step.contents.includes("shrine")) {
-      const isUsed = step.used?.shrine;
-      const shrineSrc = 'img/ui/exploration/markers/marker-shrine.png';
-      const marker = createSegmentMarker(shrineSrc, markerColors.shrine, isUsed);
+      const marker = createSegmentMarker("img/ui/exploration/markers/marker-shrine.png", markerColors.shrine, step.used?.shrine);
       segment.appendChild(marker);
-      //icon.src = `${ASSET_BASE}img/ui/exploration/markers/marker-shrine.png`;
-      //segment.classList.add("shrine-segment");
     }
-    // Dodajemy ikonę nad segmentem
-    //segment.appendChild(icon);
 
-    // Oznaczenia stanu segmentu
     if (step.visited) segment.classList.add("visited");
     if (index === gameState.world.currentStepIndex) segment.classList.add("current");
 
-    // Leave the central jewel clear while preserving the original step order.
-    segment.style.gridColumn = String(index < leftCount ? index + 1 : index + 2);
+    // Calculate each cell from the same frame-relative geometry.
+    const sideIndex = index < leftCount ? index : index - leftCount;
+    const start = index < leftCount ? geometry.leftStart : geometry.rightStart;
+    const x = start + sideIndex * (geometry.cellWidth + geometry.cellGap);
+
+    segment.style.left = `${x / 10}%`;
+    segment.style.top = `${geometry.channelTop}%`;
+    segment.style.width = `${geometry.cellWidth / 10}%`;
+    segment.style.height = `${geometry.channelHeight}%`;
+
     if (index === leftCount - 1) segment.classList.add("progress-segment-center-left");
     if (index === leftCount) segment.classList.add("progress-segment-center-right");
 
@@ -343,7 +361,6 @@ function initializeProgressBar(steps) {
   container.appendChild(track);
   saveGame();
 }
-
 function getStoryConfig(location) {
   const key = location?.trim() || "";
   const config = STORY_CONTROLLER[key] || {};
