@@ -299,29 +299,26 @@ function initializeProgressBar(steps) {
   track.className = "progress-segment-track";
   const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Cell coordinates are measured against the supplied 2135 x 736 PNG.
-  // Widen each fill by 6 source pixels on its free edge(s), equivalent to
-  // roughly 2 rendered pixels at the current mobile layout width.
-  // The two central cells retain the diamond's exact diagonal cut.
+  // Geometry measured from the transparent openings in progress-frame.png (2135 x 736).
+  // Each fill overlaps the opening by ~4 source pixels so it visually meets the
+  // inner gold rails after the PNG is scaled to the phone viewport.
+  // The two cells beside the central diamond use independent diagonal clipping.
   const geometry = {
     frameWidth: 2135,
     frameHeight: 736,
-    // The transparent cell openings in the source PNG run from y=307 to y=351.
-    // Use their full measured height so the fills touch the inner rails.
-    channelTop: 307,
-    channelHeight: 45,
+    channelTop: 305,
+    channelHeight: 49,
     cells: [
-      { left: 195, right: 319 },
-      { left: 340, right: 484 },
-      { left: 507, right: 654 },
-      { left: 676, right: 827 },
-      // The fifth and sixth cells follow the two diagonal edges of the center diamond.
-      { left: 849, right: 1049, clip: "polygon(0 0, 76.5% 0, 91% 50%, 97% 100%, 0 100%)" },
-      { left: 1088, right: 1290, clip: "polygon(22% 0, 100% 0, 100% 100%, 1.5% 100%, 12.9% 50%)" },
-      { left: 1312, right: 1461 },
-      { left: 1484, right: 1631 },
-      { left: 1652, right: 1797 },
-      { left: 1818, right: 1941 }
+      { left: 199, right: 313 },
+      { left: 346, right: 482 },
+      { left: 509, right: 645 },
+      { left: 686, right: 822 },
+      { left: 850, right: 1044, clip: "polygon(0 0, 62% 0, 93% 50%, 97% 100%, 0 100%)" },
+      { left: 1096, right: 1289, clip: "polygon(21% 0, 100% 0, 100% 100%, 0 100%, 6% 50%)" },
+      { left: 1313, right: 1460 },
+      { left: 1488, right: 1619 },
+      { left: 1656, right: 1796 },
+      { left: 1824, right: 1938 }
     ]
   };
 
