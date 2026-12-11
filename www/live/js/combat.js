@@ -588,84 +588,37 @@ function renderCombat(renderPotion = false) {
         ${renderFocusSkillButton(player.level)}
       </div>
     
-      <div class="attack-row">
-        <div class="attack-slot">
-          <div class="attack-wrapper left" id="left-hand" data-action="block">
-    
-            <button class="attack-button common" id="attack-left">
-              <img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Atak Lewa Ręka" />
-              <span class="block-cooldown-overlay"></span>
-              <div class="lock-overlay"></div>
-            </button>
-
-            <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}</div>
-            <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}</div>
-            <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}</div>
-          </div>
+      <div class="attack-row combat-action-layout">
+        <div class="attack-wrapper left" id="left-hand" data-action="block">
+          <button class="attack-button common" id="attack-left" type="button" aria-label="Tarcza">
+            <img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Tarcza" />
+            <span class="block-cooldown-overlay"></span>
+            <div class="lock-overlay"></div>
+          </button>
         </div>
-
-        <div class="attack-slot">
-          <div class="attack-wrapper right" id="right-hand" data-action="attack">
-            <div class="guard-ring hidden" id="guard-ring">
-             <svg viewBox="0 0 100 100" class="guard-svg">
-
-               <!-- tło -->
-               <circle
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke="rgba(255,255,255,0.08)"
-                stroke-width="6"
-               />
-
-               <!-- segment 1 -->
-               <circle
-                class="guard-segment seg-1"
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke-width="6"
-                transform="rotate(-90 50 50)"
-               />
-
-               <!-- segment 2 -->
-               <circle
-                class="guard-segment seg-2"
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke-width="6"
-                transform="rotate(-90 50 50)"
-               />
-
-               <!-- segment 3 -->
-               <circle
-                class="guard-segment seg-3"
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke-width="6"
-                transform="rotate(-90 50 50)"
-               />
-
-             </svg>            
-            </div>
-            <button class="attack-button common" id="attack-button">
-              <img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Atak Prawa Ręka" />
-              <div class="cooldown-overlay"></div>
-              <div class="lock-overlay"></div>
-            </button>
-            <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}</div>
-            <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}</div>
-            <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
-          </div>
+        <div class="combat-skills-grid" aria-label="Umiejętności">
+          <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}</div>
+          <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}</div>
+          <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}</div>
+          <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}</div>
+          <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}</div>
+          <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
         </div>
-
-        <!-- Miejsce na dynamiczny przycisk -->
+        <div class="attack-wrapper right" id="right-hand" data-action="attack">
+          <div class="guard-ring hidden" id="guard-ring">
+            <svg viewBox="0 0 100 100" class="guard-svg">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+              <circle class="guard-segment seg-1" cx="50" cy="50" r="46" fill="none" stroke-width="6" transform="rotate(-90 50 50)" />
+              <circle class="guard-segment seg-2" cx="50" cy="50" r="46" fill="none" stroke-width="6" transform="rotate(-90 50 50)" />
+              <circle class="guard-segment seg-3" cx="50" cy="50" r="46" fill="none" stroke-width="6" transform="rotate(-90 50 50)" />
+            </svg>
+          </div>
+          <button class="attack-button common" id="attack-button" type="button" aria-label="Broń">
+            <img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Broń" />
+            <div class="cooldown-overlay"></div>
+            <div class="lock-overlay"></div>
+          </button>
+        </div>
         <div class="attack-center" id="attack-center-container" data-action="flee"></div>
       </div>
 
