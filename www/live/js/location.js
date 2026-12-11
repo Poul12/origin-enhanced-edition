@@ -312,13 +312,19 @@ function initializeProgressBar(steps) {
       { left: 199, right: 313 },
       { left: 346, right: 482 },
       { left: 509, right: 645 },
-      { left: 686, right: 822 },
-      { left: 850, right: 1044, clip: "polygon(0 0, 62% 0, 93% 50%, 97% 100%, 0 100%)" },
-      { left: 1096, right: 1289, clip: "polygon(21% 0, 100% 0, 100% 100%, 0 100%, 6% 50%)" },
-      { left: 1313, right: 1460 },
-      { left: 1488, right: 1619 },
+      // Cell 4: close both side gaps with a small controlled overlap.
+      { left: 678, right: 830 },
+      // Cell 5: soften the upper-right cut so it follows the diamond without leaving a wedge.
+      { left: 850, right: 1044, clip: "polygon(0 0, 79% 0, 96% 50%, 99% 100%, 0 100%)" },
+      // Cell 6: extend the lower-left corner into the frame's diagonal channel.
+      { left: 1096, right: 1289, clip: "polygon(17% 0, 100% 0, 100% 100%, -4% 100%, 2% 50%)" },
+      // Cell 7: close the inner and outer edge gaps.
+      { left: 1305, right: 1468 },
+      // Cell 8 (third from the right): extend the right edge to meet its divider.
+      { left: 1488, right: 1628 },
       { left: 1656, right: 1796 },
-      { left: 1824, right: 1938 }
+      // Cell 10: extend the left edge slightly beneath the end divider.
+      { left: 1816, right: 1938 }
     ]
   };
 
