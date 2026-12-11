@@ -3872,8 +3872,8 @@ box-shadow:
   border-radius: 0;
   transform: none;
   clip-path: none;
-  background: linear-gradient(180deg, #39352f, #171719);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,.7);
+  background: linear-gradient(180deg, #514735, #28231b);
+  box-shadow: none;
 }
 
 #battle-view #progress-container .progress-segment.visited {
