@@ -306,15 +306,18 @@ function initializeProgressBar(steps) {
   const geometry = {
     frameWidth: 2135,
     frameHeight: 736,
-    channelTop: 310,
-    channelHeight: 38,
+    // The transparent cell openings in the source PNG run from y=307 to y=351.
+    // Use their full measured height so the fills touch the inner rails.
+    channelTop: 307,
+    channelHeight: 45,
     cells: [
       { left: 195, right: 319 },
       { left: 340, right: 484 },
       { left: 507, right: 654 },
       { left: 676, right: 827 },
-      { left: 849, right: 1039, clip: "polygon(0 0, 87.4% 0, 97.9% 50%, 100% 100%, 0 100%)" },
-      { left: 1095, right: 1290, clip: "polygon(13.6% 0, 100% 0, 100% 100%, 3.1% 100%, 5.8% 50%)" },
+      // The fifth and sixth cells follow the two diagonal edges of the center diamond.
+      { left: 849, right: 1049, clip: "polygon(0 0, 76.5% 0, 91% 50%, 97% 100%, 0 100%)" },
+      { left: 1088, right: 1290, clip: "polygon(22% 0, 100% 0, 100% 100%, 1.5% 100%, 12.9% 50%)" },
       { left: 1312, right: 1461 },
       { left: 1484, right: 1631 },
       { left: 1652, right: 1797 },
