@@ -280,6 +280,7 @@ function renderSkillButtons(playerLevel, start = 1, end = 6) {
         <div class="skill-wrapper">
           <button class="skill-button empty" disabled title="Nie przypisano skilla">
             <div class="skill-icon base">⛔</div>
+            <span class="skill-position-number">${i}</span>
           </button>
         </div>
       `;
@@ -339,6 +340,7 @@ function renderSkillButtons(playerLevel, start = 1, end = 6) {
           title="${titleText}"
         >
           ${isUnlocked ? cooldownOverlayHTML : "🔒"}
+          <span class="skill-position-number">${i}</span>
         </button>
       </div>
     `;*/
