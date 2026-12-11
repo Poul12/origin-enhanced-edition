@@ -355,10 +355,10 @@
 
 .quest-icon {
   position: absolute;
-  width: 120%;
-  height: 120%;
-  top: -10%;
-  right: -10%; 
+  width: 96%;
+  height: 96%;
+  top: 2%;
+  right: 2%;
   opacity: 1;
   filter:
   drop-shadow(0 3px 6px rgba(0, 0, 0, 1))
