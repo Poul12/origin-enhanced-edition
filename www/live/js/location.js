@@ -299,32 +299,32 @@ function initializeProgressBar(steps) {
   track.className = "progress-segment-track";
   const story = getStoryConfig(gameState.world.currentLocation);
 
-  // Geometry measured from the transparent openings in progress-frame.png (2135 x 736).
-  // Each fill overlaps the opening by ~4 source pixels so it visually meets the
-  // inner gold rails after the PNG is scaled to the phone viewport.
-  // The two cells beside the central diamond use independent diagonal clipping.
+  // Geometry measured from the actual transparent cell openings in progress-frame.png (2135 x 736).
+  // A 2-3 px source overlap closes hairline gaps after the frame is scaled to mobile width.
+  // The center pair follows the diamond's sloped edges rather than using rectangular fills.
   const geometry = {
     frameWidth: 2135,
     frameHeight: 736,
     channelTop: 305,
     channelHeight: 49,
     cells: [
-      { left: 199, right: 313 },
-      { left: 346, right: 482 },
-      { left: 509, right: 645 },
-      // Cell 4: close both side gaps with a small controlled overlap.
-      { left: 678, right: 830 },
-      // Cell 5: soften the upper-right cut so it follows the diamond without leaving a wedge.
-      { left: 850, right: 1044, clip: "polygon(0 0, 79% 0, 96% 50%, 99% 100%, 0 100%)" },
-      // Cell 6: extend the lower-left corner into the frame's diagonal channel.
-      { left: 1096, right: 1289, clip: "polygon(17% 0, 100% 0, 100% 100%, -4% 100%, 2% 50%)" },
-      // Cell 7: close the inner and outer edge gaps.
-      { left: 1305, right: 1468 },
-      // Cell 8 (third from the right): extend the right edge to meet its divider.
-      { left: 1488, right: 1628 },
-      { left: 1656, right: 1796 },
-      // Cell 10: extend the left edge slightly beneath the end divider.
-      { left: 1816, right: 1938 }
+      { left: 194, right: 319 },
+      { left: 339, right: 484 },
+      // Cell 3: extend the right edge to the divider.
+      { left: 506, right: 654 },
+      // Cell 4: small overlap at both dividers.
+      { left: 675, right: 827 },
+      // Cell 5: follow the upper and lower slopes of the center diamond.
+      { left: 849, right: 1046, clip: "polygon(0 0, 81% 0, 93% 50%, 100% 100%, 0 100%)" },
+      // Cell 6: close the lower-left corner while retaining the diamond's diagonal.
+      { left: 1092, right: 1290, clip: "polygon(17% 0, 100% 0, 100% 100%, -0.5% 100%, 5% 50%)" },
+      // Cell 7: overlap both side dividers slightly.
+      { left: 1312, right: 1461 },
+      // Cell 8 (third from the right): extend the right edge past the hairline gap.
+      { left: 1484, right: 1632 },
+      { left: 1652, right: 1797 },
+      // Cell 10: overlap the left and right end dividers.
+      { left: 1818, right: 1942 }
     ]
   };
 
