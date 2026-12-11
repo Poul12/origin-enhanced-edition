@@ -3897,11 +3897,11 @@ box-shadow:
    Keep the title, progress rail and navigation as separate layout groups;
    the navigation wrapper moves as one unit so T and the quest journal stay aligned. */
 #battle-view #progress-container {
-  margin-top: -14px;
+  margin-top: -19px;
 }
 
 #battle-view .explore-direction-wrapper {
-  transform: translateY(-20px);
+  transform: translateY(-45px);
 }
 
 #battle-view #progress-container .progress-segment {
