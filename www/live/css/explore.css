@@ -3865,3 +3865,65 @@ box-shadow:
     min-height: 58px;
   }
 }
+
+
+/* The location plaque is moved outside #battle-view during combat. */
+.attack-dialog-container .combat-location-title-slot .location-name-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 286px;
+  height: 42px;
+  margin: 0;
+  padding: 0 8px;
+  color: #f2dfb5;
+  background: linear-gradient(180deg, rgba(53,45,36,.96), rgba(13,13,16,.98) 48%, rgba(35,27,22,.98));
+  border: 1px solid #9c7a46;
+  border-radius: 4px;
+  clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), 0 3px 9px rgba(0,0,0,.8);
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.75));
+}
+.attack-dialog-container .combat-location-title-slot .location-name-container::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(198,164,103,.55);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(183,145,82,.10), transparent 18%, transparent 82%, rgba(183,145,82,.10));
+  pointer-events: none;
+}
+.attack-dialog-container .combat-location-title-slot .location-name-container::after {
+  content: "✦";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c6a36a;
+  font: 10px/1 Georgia, serif;
+  pointer-events: none;
+}
+.attack-dialog-container .combat-location-title-slot .location-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.attack-dialog-container .combat-location-title-slot .ribbon-text {
+  font-family: "Cinzel", "Georgia", serif;
+  font-weight: 700;
+  font-size: clamp(14px, 4.5vw, 21px);
+  letter-spacing: .35px;
+  fill: #f3e4c4;
+  stroke: rgba(25,17,10,.85);
+  stroke-width: .7px;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px rgba(0,0,0,.95);
+  user-select: none;
+}
