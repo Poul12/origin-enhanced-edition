@@ -600,12 +600,12 @@ function renderCombat(renderPotion = false) {
         </div>
 
         <div class="combat-skills-grid" aria-label="Umiejętności">
-          <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}</div>
-          <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}</div>
-          <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}</div>
-          <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}</div>
-          <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}</div>
-          <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
+          <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}<span class="skill-position-number">1</span></div>
+          <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}<span class="skill-position-number">2</span></div>
+          <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}<span class="skill-position-number">3</span></div>
+          <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}<span class="skill-position-number">4</span></div>
+          <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}<span class="skill-position-number">5</span></div>
+          <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}<span class="skill-position-number">6</span></div>
         </div>
 
         <div class="attack-slot action-slot-right">
