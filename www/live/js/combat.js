@@ -665,7 +665,11 @@ function renderCombat(renderPotion = false) {
     const index = Number(slot.dataset.potion);
     return Number.isInteger(index) && Boolean(gameState.resources.potions[index]);
   }) || potionSlots[0];
-  const potionCount = gameState.resources.potions.filter(Boolean).length;
+  const potionCount = gameState.resources.potions.reduce((total, potion) => {
+    if (!potion) return total;
+    const quantity = Number(potion.quantity);
+    return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
+  }, 0);
   potionSlots.forEach(slot => {
     slot.classList.toggle("combat-potion-hidden", slot !== activePotionSlot);
   });
@@ -678,7 +682,6 @@ function renderCombat(renderPotion = false) {
       count.className = "combat-potion-count";
       activePotionSlot.appendChild(count);
     }
-    // Potion bar slots contain one potion each; quantity is the number of filled slots.
     count.textContent = String(potionCount);
     activePotionSlot.setAttribute("aria-label", `Mikstury: ${potionCount}`);
   }
