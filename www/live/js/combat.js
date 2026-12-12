@@ -650,9 +650,9 @@ function renderCombat(renderPotion = false) {
   const titleSlot = dlg.querySelector(".combat-location-title-slot");
   const progressContainer = battleView?.querySelector("#progress-container");
   // Once moved to the footer, the plaque is no longer a descendant of battleView.
-  const locationTitle =
-    battleView?.querySelector(".location-name-container") ||
-    titleSlot?.querySelector(".location-name-container");
+  // The plaque is moved outside #battle-view during combat, so resolve it
+  // from the document first; this keeps it discoverable on every render.
+  const locationTitle = document.querySelector(".location-name-container");
   if (gameState.world.inCombat) {
     if (locationTitle && titleSlot && !titleSlot.contains(locationTitle)) titleSlot.appendChild(locationTitle);
   } else if (locationTitle && titleSlot?.contains(locationTitle) && progressContainer) {
