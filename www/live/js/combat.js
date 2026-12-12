@@ -647,9 +647,12 @@ function renderCombat(renderPotion = false) {
   `;
 
   const battleView = document.getElementById("battle-view");
-  const locationTitle = battleView?.querySelector(".location-name-container");
   const titleSlot = dlg.querySelector(".combat-location-title-slot");
   const progressContainer = battleView?.querySelector("#progress-container");
+  // Once moved to the footer, the plaque is no longer a descendant of battleView.
+  const locationTitle =
+    battleView?.querySelector(".location-name-container") ||
+    titleSlot?.querySelector(".location-name-container");
   if (gameState.world.inCombat) {
     if (locationTitle && titleSlot && !titleSlot.contains(locationTitle)) titleSlot.appendChild(locationTitle);
   } else if (locationTitle && titleSlot?.contains(locationTitle) && progressContainer) {
