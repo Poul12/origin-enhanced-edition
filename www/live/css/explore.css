@@ -2986,6 +2986,18 @@ box-shadow:
   z-index: 3;
 }
 
+/* The action buttons now keep their outer frame/glow visible, so the
+   cooldown mask must clip itself to the circular button face. */
+#battle-view .combat-action-layout .attack-button .cooldown-overlay,
+#battle-view .combat-action-layout .attack-button .block-cooldown-overlay {
+  display: block;
+  inset: 3px;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(50% at 50% 50%);
+  transform-origin: top center;
+}
+
 /* Lock layer */
 .lock-overlay {
   position: absolute;
