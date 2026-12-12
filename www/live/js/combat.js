@@ -600,12 +600,12 @@ function renderCombat(renderPotion = false) {
         </div>
 
         <div class="combat-skills-grid" aria-label="Umiejętności">
-          <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}<span class="skill-position-number">1</span></div>
-          <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}<span class="skill-position-number">2</span></div>
-          <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}<span class="skill-position-number">3</span></div>
-          <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}<span class="skill-position-number">4</span></div>
-          <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}<span class="skill-position-number">5</span></div>
-          <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}<span class="skill-position-number">6</span></div>
+          <div class="skill skill-1">${renderSkillButtons(player.level, 1, 1)}</div>
+          <div class="skill skill-2">${renderSkillButtons(player.level, 2, 2)}</div>
+          <div class="skill skill-3">${renderSkillButtons(player.level, 3, 3)}</div>
+          <div class="skill skill-4">${renderSkillButtons(player.level, 4, 4)}</div>
+          <div class="skill skill-5">${renderSkillButtons(player.level, 5, 5)}</div>
+          <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
         </div>
 
         <div class="attack-slot action-slot-right">
@@ -663,22 +663,24 @@ function renderCombat(renderPotion = false) {
   const potionSlots = [...potionsSection.querySelectorAll(".potion-slot")];
   const activePotionSlot = potionSlots.find(slot => {
     const index = Number(slot.dataset.potion);
-    return Number.isInteger(index) && gameState.resources.potions[index];
+    return Number.isInteger(index) && Boolean(gameState.resources.potions[index]);
   }) || potionSlots[0];
+  const potionCount = gameState.resources.potions.filter(Boolean).length;
   potionSlots.forEach(slot => {
     slot.classList.toggle("combat-potion-hidden", slot !== activePotionSlot);
   });
   if (activePotionSlot) {
     activePotionSlot.classList.add("combat-primary-potion");
-    const potionIndex = Number(activePotionSlot.dataset.potion);
-    const potion = gameState.resources.potions[potionIndex];
+    activePotionSlot.classList.toggle("combat-potion-empty", potionCount === 0);
     let count = activePotionSlot.querySelector(".combat-potion-count");
     if (!count) {
       count = document.createElement("span");
       count.className = "combat-potion-count";
       activePotionSlot.appendChild(count);
     }
-    count.textContent = potion ? String(potion.quantity ?? 0) : "0";
+    // Potion bar slots contain one potion each; quantity is the number of filled slots.
+    count.textContent = String(potionCount);
+    activePotionSlot.setAttribute("aria-label", `Mikstury: ${potionCount}`);
   }
 
   if(renderPotion) return;
