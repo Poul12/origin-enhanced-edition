@@ -2974,18 +2974,12 @@ box-shadow:
     0 0 40px rgba(61,220,151,0.4);
 }*/
 
-/* Cooldown and lock masks stay inside the circular action-button face.
-   The button itself may overflow so its metal frame and outer glow remain visible. */
-#battle-view .attack-button .cooldown-overlay,
-#battle-view .attack-button .block-cooldown-overlay {
+/* Cooldown layer */
+.cooldown-overlay {
   position: absolute;
   inset: 0;
-  display: block;
-  border-radius: 50%;
-  overflow: hidden;
-  clip-path: circle(50% at 50% 50%);
   background: rgba(0, 0, 0, 0.6);
-  transform-origin: top center;
+  transform-origin: top;
   transform: scaleY(0);
   will-change: transform;
   pointer-events: none;
@@ -2993,12 +2987,9 @@ box-shadow:
 }
 
 /* Lock layer */
-#battle-view .attack-button .lock-overlay {
+.lock-overlay {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  clip-path: circle(50% at 50% 50%);
   background: rgba(80, 80, 80, 0.5);
   opacity: 0;
   pointer-events: none;
