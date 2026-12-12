@@ -3422,234 +3422,8 @@ box-shadow:
 }
 
 
+
 /* Combat lower HUD layout — portrait arrangement matching the battle mockup. */
-#battle-view .combat-action-row {
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr) 68px;
-  align-items: center;
-  justify-content: stretch;
-  gap: 4px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 4px 3px;
-}
-#battle-view .combat-action-row .attack-slot {
-  display: flex;
-  width: 68px;
-  height: 72px;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-#battle-view .combat-action-row .attack-wrapper,
-#battle-view .combat-action-row .attack-wrapper.left,
-#battle-view .combat-action-row .attack-wrapper.right {
-  position: relative;
-  inset: auto;
-  width: 68px;
-  height: 72px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#battle-view .combat-action-row .attack-button {
-  width: 68px;
-  height: 68px;
-  min-width: 68px;
-  min-height: 68px;
-  margin: 0;
-  flex: none;
-}
-#battle-view .combat-action-row .shield-icon {
-  width: 85%;
-  height: 85%;
-}
-#battle-view .combat-skills-grid {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 48px);
-  align-items: center;
-  justify-items: center;
-  column-gap: 2px;
-  row-gap: 5px;
-}
-#battle-view .combat-skills-grid .skill {
-  position: relative;
-  inset: auto;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-}
-#battle-view .combat-skills-grid .skill-wrapper {
-  width: 46px;
-  height: 46px;
-  margin: 0;
-}
-#battle-view .combat-skills-grid .skill-button {
-  width: 46px;
-  height: 46px;
-}
-#battle-view .combat-bottom-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 64px;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 3px;
-}
-#battle-view .combat-bottom-row .potions-section {
-  width: 64px;
-  min-width: 64px;
-  margin: 0;
-  padding: 0;
-}
-#battle-view .combat-bottom-row .potions-grid {
-  width: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#battle-view .combat-bottom-row .potion-slot.combat-potion-hidden {
-  display: none !important;
-}
-#battle-view .combat-bottom-row .potion-slot.combat-primary-potion {
-  position: relative;
-  display: flex;
-  width: 64px;
-  height: 64px;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid #9c7139;
-  background: radial-gradient(circle at 35% 25%, #76501d, #17100a 72%);
-  box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9);
-}
-#battle-view .combat-bottom-row .potion-slot.combat-primary-potion img {
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-}
-#battle-view .combat-potion-count {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  z-index: 8;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border: 1px solid #d5b16d;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #332719, #100d0a);
-  color: #fff0cf;
-  font: 700 12px/1 Georgia, serif;
-  text-shadow: 0 1px 2px #000;
-}
-#battle-view .combat-location-title-slot {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#battle-view .combat-location-title-slot .location-name-container {
-  width: 100%;
-  max-width: 286px;
-  height: 42px;
-  margin: 0;
-  padding: 0 5px;
-}
-#battle-view .combat-location-title-slot .ribbon-text {
-  font-size: clamp(14px, 4.5vw, 21px);
-}
-#battle-view .combat-bottom-row .attack-center {
-  position: relative;
-  inset: auto;
-  transform: none;
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#battle-view #attack-center-container .slot-button {
-  position: relative;
-  display: flex;
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
-  min-height: 64px;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border-radius: 50%;
-  border: 2px solid #8e744d;
-  background: radial-gradient(circle at 35% 25%, #4a4031, #11100e 72%);
-  box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9);
-}
-#battle-view #attack-center-container .slot-button .flee-icon {
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-}
-@media (max-width: 380px) {
-  #battle-view .combat-action-row {
-    grid-template-columns: 62px minmax(0, 1fr) 62px;
-    gap: 2px;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-  #battle-view .combat-action-row .attack-slot,
-  #battle-view .combat-action-row .attack-wrapper,
-  #battle-view .combat-action-row .attack-wrapper.left,
-  #battle-view .combat-action-row .attack-wrapper.right {
-    width: 62px;
-  }
-  #battle-view .combat-action-row .attack-button {
-    width: 62px;
-    height: 62px;
-    min-width: 62px;
-    min-height: 62px;
-  }
-  #battle-view .combat-skills-grid {
-    grid-template-rows: repeat(2, 44px);
-    column-gap: 0;
-    row-gap: 4px;
-  }
-  #battle-view .combat-skills-grid .skill,
-  #battle-view .combat-skills-grid .skill-wrapper,
-  #battle-view .combat-skills-grid .skill-button {
-    width: 42px;
-    height: 42px;
-  }
-  #battle-view .combat-bottom-row {
-    grid-template-columns: 58px minmax(0, 1fr) 58px;
-    gap: 3px;
-  }
-  #battle-view .combat-bottom-row .potions-section,
-  #battle-view .combat-bottom-row .potions-grid,
-  #battle-view .combat-bottom-row .attack-center,
-  #battle-view #attack-center-container .slot-button {
-    width: 58px;
-    min-width: 58px;
-    height: 58px;
-    min-height: 58px;
-  }
-}
-
-
-/* The combat dialog is rendered in its own container after #battle-view. */
 .attack-dialog-container .combat-action-row {
   display: grid;
   grid-template-columns: 68px minmax(0, 1fr) 68px;
@@ -3780,14 +3554,63 @@ box-shadow:
   justify-content: center;
 }
 .attack-dialog-container .combat-location-title-slot .location-name-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 100%;
   max-width: 286px;
   height: 42px;
   margin: 0;
-  padding: 0 5px;
+  padding: 0 8px;
+  color: #f2dfb5;
+  background: linear-gradient(180deg, rgba(53,45,36,.96), rgba(13,13,16,.98) 48%, rgba(35,27,22,.98));
+  border: 1px solid #9c7a46;
+  border-radius: 4px;
+  clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), 0 3px 9px rgba(0,0,0,.8);
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.75));
+}
+.attack-dialog-container .combat-location-title-slot .location-name-container::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(198,164,103,.55);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(183,145,82,.10), transparent 18%, transparent 82%, rgba(183,145,82,.10));
+  pointer-events: none;
+}
+.attack-dialog-container .combat-location-title-slot .location-name-container::after {
+  content: "✦";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c6a36a;
+  font: 10px/1 Georgia, serif;
+  pointer-events: none;
+}
+.attack-dialog-container .combat-location-title-slot .location-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 .attack-dialog-container .combat-location-title-slot .ribbon-text {
+  font-family: "Cinzel", "Georgia", serif;
+  font-weight: 700;
   font-size: clamp(14px, 4.5vw, 21px);
+  letter-spacing: .35px;
+  fill: #f3e4c4;
+  stroke: rgba(25,17,10,.85);
+  stroke-width: .7px;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px rgba(0,0,0,.95);
+  user-select: none;
 }
 .attack-dialog-container .combat-bottom-row .attack-center {
   position: relative;
@@ -3864,66 +3687,4 @@ box-shadow:
     height: 58px;
     min-height: 58px;
   }
-}
-
-
-/* The location plaque is moved outside #battle-view during combat. */
-.attack-dialog-container .combat-location-title-slot .location-name-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 286px;
-  height: 42px;
-  margin: 0;
-  padding: 0 8px;
-  color: #f2dfb5;
-  background: linear-gradient(180deg, rgba(53,45,36,.96), rgba(13,13,16,.98) 48%, rgba(35,27,22,.98));
-  border: 1px solid #9c7a46;
-  border-radius: 4px;
-  clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), 0 3px 9px rgba(0,0,0,.8);
-  filter: drop-shadow(0 4px 5px rgba(0,0,0,.75));
-}
-.attack-dialog-container .combat-location-title-slot .location-name-container::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgba(198,164,103,.55);
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(183,145,82,.10), transparent 18%, transparent 82%, rgba(183,145,82,.10));
-  pointer-events: none;
-}
-.attack-dialog-container .combat-location-title-slot .location-name-container::after {
-  content: "✦";
-  position: absolute;
-  left: 7px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #c6a36a;
-  font: 10px/1 Georgia, serif;
-  pointer-events: none;
-}
-.attack-dialog-container .combat-location-title-slot .location-svg {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.attack-dialog-container .combat-location-title-slot .ribbon-text {
-  font-family: "Cinzel", "Georgia", serif;
-  font-weight: 700;
-  font-size: clamp(14px, 4.5vw, 21px);
-  letter-spacing: .35px;
-  fill: #f3e4c4;
-  stroke: rgba(25,17,10,.85);
-  stroke-width: .7px;
-  paint-order: stroke fill;
-  text-shadow: 0 1px 3px rgba(0,0,0,.95);
-  user-select: none;
 }
