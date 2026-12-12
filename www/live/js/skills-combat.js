@@ -357,6 +357,7 @@ function renderSkillButtons(playerLevel, start = 1, end = 6) {
           title="${titleText}"
         >
           ${isUnlocked ? cooldownOverlayHTML : "🔒"}
+          <span class="skill-position-number">${i}</span>
         </button>
       </div>
     `;
