@@ -3423,31 +3423,52 @@ box-shadow:
 
 
 
-/* Combat lower HUD layout — portrait arrangement matching the battle mockup. */
+
+/* Combat layout corrections: full-width dialog, edge actions and anchored footer. */
+.attack-dialog-container {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.attack-dialog-container .attack-dialog-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 12px;
+}
 .attack-dialog-container .combat-action-row {
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr) 68px;
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) 76px !important;
   align-items: center;
   justify-content: stretch;
-  gap: 4px;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
-  padding: 4px 3px;
+  gap: 0;
+  padding: 4px 2px;
+  margin: 0;
 }
 .attack-dialog-container .combat-action-row .attack-slot {
-  display: flex;
-  width: 68px;
+  width: 76px;
+  min-width: 0;
   height: 72px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  flex: none;
 }
 .attack-dialog-container .combat-action-row .attack-wrapper,
 .attack-dialog-container .combat-action-row .attack-wrapper.left,
 .attack-dialog-container .combat-action-row .attack-wrapper.right {
-  position: relative;
-  inset: auto;
-  width: 68px;
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
+  left: auto !important;
+  width: 76px;
+  min-width: 0;
   height: 72px;
   margin: 0;
   display: flex;
@@ -3455,57 +3476,104 @@ box-shadow:
   justify-content: center;
 }
 .attack-dialog-container .combat-action-row .attack-button {
-  width: 68px;
-  height: 68px;
-  min-width: 68px;
-  min-height: 68px;
-  margin: 0;
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+  margin: 0 !important;
   flex: none;
 }
 .attack-dialog-container .combat-skills-grid {
+  display: grid !important;
+  position: relative;
+  width: 100%;
   min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 48px);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, 48px) !important;
   align-items: center;
   justify-items: center;
   column-gap: 2px;
   row-gap: 5px;
+  padding: 0 2px;
+  box-sizing: border-box;
 }
-.attack-dialog-container .combat-skills-grid .skill {
-  position: relative;
-  inset: auto;
+.attack-dialog-container .combat-skills-grid .skill,
+.attack-dialog-container .combat-skills-grid .skill.skill-1,
+.attack-dialog-container .combat-skills-grid .skill.skill-2,
+.attack-dialog-container .combat-skills-grid .skill.skill-3,
+.attack-dialog-container .combat-skills-grid .skill.skill-4,
+.attack-dialog-container .combat-skills-grid .skill.skill-5,
+.attack-dialog-container .combat-skills-grid .skill.skill-6 {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
   width: 48px;
   height: 48px;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0;
 }
-.attack-dialog-container .combat-skills-grid .skill-wrapper,
-.attack-dialog-container .combat-skills-grid .skill-button {
+.attack-dialog-container .combat-skills-grid .skill-wrapper {
+  position: relative;
   width: 46px;
   height: 46px;
   margin: 0;
 }
-.attack-dialog-container .combat-bottom-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 64px;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 3px;
+.attack-dialog-container .combat-skills-grid .skill-button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin: 0;
 }
-.attack-dialog-container .combat-bottom-row .potions-section,
-.attack-dialog-container .combat-bottom-row .potions-grid {
-  width: 64px;
-  min-width: 64px;
+.attack-dialog-container .combat-skills-grid .skill-button .skill-position-number {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #d6b77c;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #30271d, #090807);
+  color: #fff3d4;
+  font: 700 11px/1 Georgia, serif;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.attack-dialog-container .combat-bottom-row {
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) 76px !important;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 0;
+  padding: 2px;
+  margin: 0;
+}
+.attack-dialog-container .combat-bottom-row .potions-section {
+  width: 76px;
+  min-width: 0;
   margin: 0;
   padding: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+}
+.attack-dialog-container .combat-bottom-row .potions-grid {
+  display: flex;
+  width: 76px;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
 }
 .attack-dialog-container .combat-bottom-row .potion-slot.combat-potion-hidden {
   display: none !important;
@@ -3513,8 +3581,10 @@ box-shadow:
 .attack-dialog-container .combat-bottom-row .potion-slot.combat-primary-potion {
   position: relative;
   display: flex;
+  flex: none;
   width: 64px;
   height: 64px;
+  margin: 0;
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
@@ -3528,103 +3598,98 @@ box-shadow:
   height: 78%;
   object-fit: contain;
 }
-.attack-dialog-container .combat-potion-count {
+.attack-dialog-container .combat-bottom-row .potion-slot.combat-primary-potion .combat-potion-count {
   position: absolute;
-  right: -3px;
-  bottom: -3px;
-  z-index: 8;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 3px;
+  right: -4px;
+  bottom: -4px;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
   border: 1px solid #d5b16d;
   border-radius: 50%;
+  box-sizing: border-box;
   background: linear-gradient(180deg, #332719, #100d0a);
   color: #fff0cf;
   font: 700 12px/1 Georgia, serif;
   text-shadow: 0 1px 2px #000;
+  pointer-events: none;
 }
 .attack-dialog-container .combat-location-title-slot {
-  min-width: 0;
   display: flex;
+  min-width: 0;
   align-items: center;
   justify-content: center;
 }
 .attack-dialog-container .combat-location-title-slot .location-name-container {
-  position: relative;
-  display: flex;
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  width: min(100%, 286px) !important;
+  height: 42px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 5px !important;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 100%;
-  max-width: 286px;
-  height: 42px;
-  margin: 0;
-  padding: 0 8px;
-  color: #f2dfb5;
-  background: linear-gradient(180deg, rgba(53,45,36,.96), rgba(13,13,16,.98) 48%, rgba(35,27,22,.98));
-  border: 1px solid #9c7a46;
-  border-radius: 4px;
-  clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), 0 3px 9px rgba(0,0,0,.8);
-  filter: drop-shadow(0 4px 5px rgba(0,0,0,.75));
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.8));
 }
-.attack-dialog-container .combat-location-title-slot .location-name-container::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgba(198,164,103,.55);
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(183,145,82,.10), transparent 18%, transparent 82%, rgba(183,145,82,.10));
-  pointer-events: none;
-}
-.attack-dialog-container .combat-location-title-slot .location-name-container::after {
-  content: "✦";
-  position: absolute;
-  left: 7px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #c6a36a;
-  font: 10px/1 Georgia, serif;
+.attack-dialog-container .combat-location-title-slot .location-name-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill;
+  z-index: 1;
   pointer-events: none;
 }
 .attack-dialog-container .combat-location-title-slot .location-svg {
-  position: relative;
+  position: relative !important;
   z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: auto !important;
   overflow: visible;
   pointer-events: none;
 }
 .attack-dialog-container .combat-location-title-slot .ribbon-text {
-  font-family: "Cinzel", "Georgia", serif;
+  font-family: "Cinzel", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(14px, 4.5vw, 21px);
-  letter-spacing: .35px;
+  font-size: 18px !important;
+  letter-spacing: .2px;
   fill: #f3e4c4;
   stroke: rgba(25,17,10,.85);
   stroke-width: .7px;
   paint-order: stroke fill;
   text-shadow: 0 1px 3px rgba(0,0,0,.95);
-  user-select: none;
 }
 .attack-dialog-container .combat-bottom-row .attack-center {
-  position: relative;
-  inset: auto;
-  transform: none;
-  width: 64px;
-  height: 64px;
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 76px;
+  height: 68px;
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 }
 .attack-dialog-container #attack-center-container .slot-button {
   position: relative;
-  display: flex;
+  display: flex !important;
+  flex: none;
   width: 64px;
   height: 64px;
   min-width: 64px;
@@ -3639,34 +3704,33 @@ box-shadow:
   background: radial-gradient(circle at 35% 25%, #4a4031, #11100e 72%);
   box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9);
 }
+.attack-dialog-container #attack-center-container .slot-button.hidden {
+  display: none !important;
+}
 .attack-dialog-container #attack-center-container .slot-button .flee-icon {
+  display: block;
   width: 78%;
   height: 78%;
   object-fit: contain;
 }
 @media (max-width: 380px) {
   .attack-dialog-container .combat-action-row {
-    grid-template-columns: 62px minmax(0, 1fr) 62px;
-    gap: 2px;
-    padding-left: 2px;
-    padding-right: 2px;
+    grid-template-columns: 66px minmax(0, 1fr) 66px !important;
   }
   .attack-dialog-container .combat-action-row .attack-slot,
   .attack-dialog-container .combat-action-row .attack-wrapper,
   .attack-dialog-container .combat-action-row .attack-wrapper.left,
   .attack-dialog-container .combat-action-row .attack-wrapper.right {
-    width: 62px;
+    width: 66px;
   }
   .attack-dialog-container .combat-action-row .attack-button {
-    width: 62px;
-    height: 62px;
-    min-width: 62px;
-    min-height: 62px;
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
   }
   .attack-dialog-container .combat-skills-grid {
-    grid-template-rows: repeat(2, 44px);
-    column-gap: 0;
-    row-gap: 4px;
+    grid-template-rows: repeat(2, 44px) !important;
   }
   .attack-dialog-container .combat-skills-grid .skill,
   .attack-dialog-container .combat-skills-grid .skill-wrapper,
@@ -3675,16 +3739,17 @@ box-shadow:
     height: 42px;
   }
   .attack-dialog-container .combat-bottom-row {
-    grid-template-columns: 58px minmax(0, 1fr) 58px;
-    gap: 3px;
+    grid-template-columns: 66px minmax(0, 1fr) 66px !important;
   }
   .attack-dialog-container .combat-bottom-row .potions-section,
   .attack-dialog-container .combat-bottom-row .potions-grid,
-  .attack-dialog-container .combat-bottom-row .attack-center,
+  .attack-dialog-container .combat-bottom-row .attack-center {
+    width: 66px;
+  }
   .attack-dialog-container #attack-center-container .slot-button {
     width: 58px;
-    min-width: 58px;
     height: 58px;
+    min-width: 58px;
     min-height: 58px;
   }
 }
