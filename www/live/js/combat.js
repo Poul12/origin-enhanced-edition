@@ -647,6 +647,14 @@ function renderCombat(renderPotion = false) {
   `;
 
   const battleView = document.getElementById("battle-view");
+  const footerRow = dlg.querySelector(".combat-bottom-row");
+  // The combat footer belongs to the battle viewport, not the dialog flow.
+  // This keeps potion, location plaque and the shared start/flee control anchored together.
+  if (gameState.world.inCombat && footerRow && battleView && footerRow.parentElement !== battleView) {
+    battleView.appendChild(footerRow);
+  } else if (!gameState.world.inCombat && footerRow && footerRow.parentElement !== dlg) {
+    dlg.appendChild(footerRow);
+  }
   const titleSlot = dlg.querySelector(".combat-location-title-slot");
   const progressContainer = battleView?.querySelector("#progress-container");
   // Once moved to the footer, the plaque is no longer a descendant of battleView.
