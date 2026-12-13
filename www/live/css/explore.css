@@ -4008,3 +4008,224 @@ box-shadow:
     flex-basis: 190px !important;
   }
 }
+
+
+/* Device screenshot correction: target the actual dialog class hierarchy. */
+.attack-dialog-container .attack-dialog-box .combat-action-row {
+  grid-template-columns: 82px minmax(0, 1fr) 82px !important;
+  column-gap: 0 !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-slot,
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper,
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper.left,
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper.right {
+  width: 82px !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-button {
+  width: 75px !important;
+  height: 75px !important;
+  min-width: 75px !important;
+  min-height: 75px !important;
+}
+.attack-dialog-container .attack-dialog-box .attack-wrapper.right .guard-ring {
+  top: -10px !important;
+  left: -8px !important;
+  width: 92px !important;
+  height: 92px !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-skills-grid {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 216px !important;
+  margin: 0 auto !important;
+  grid-template-columns: repeat(3, 56px) !important;
+  grid-template-rows: repeat(2, 56px) !important;
+  justify-content: center !important;
+  justify-items: center !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 8px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-1,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-2,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-3,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-4,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-5,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill.skill-6 {
+  position: relative !important;
+  inset: auto !important;
+  width: 56px !important;
+  height: 56px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-wrapper,
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-button {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  flex: none !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-button {
+  overflow: visible !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-button .skill-position-number {
+  right: -7px !important;
+  bottom: -7px !important;
+  z-index: 100 !important;
+}
+
+/* Footer: potion, plaque and the shared start/flee button must share one row. */
+.attack-dialog-container .attack-dialog-box .combat-bottom-row {
+  display: grid !important;
+  position: relative !important;
+  grid-template-columns: 68px minmax(0, 1fr) 68px !important;
+  grid-template-rows: 68px !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .potions-section {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-self: center !important;
+  justify-self: start !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .potions-section .potions-grid {
+  display: flex !important;
+  width: 64px !important;
+  height: 64px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .combat-location-title-slot {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-self: center !important;
+  justify-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  overflow: visible !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-name-container {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: min(100%, 190px) !important;
+  max-width: 190px !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  transform: none !important;
+  flex: 0 1 190px !important;
+  box-sizing: border-box !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-name-frame,
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+.attack-dialog-container .attack-dialog-box .combat-bottom-row > #attack-center-container {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-self: center !important;
+  justify-self: end !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-height: 0 !important;
+  max-height: 64px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  overflow: visible !important;
+  z-index: 100 !important;
+}
+.attack-dialog-container .attack-dialog-box #attack-center-container .slot-button {
+  position: relative !important;
+  inset: auto !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 380px) {
+  .attack-dialog-container .attack-dialog-box .combat-action-row {
+    grid-template-columns: 76px minmax(0, 1fr) 76px !important;
+  }
+  .attack-dialog-container .attack-dialog-box .combat-action-row .attack-slot,
+  .attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper,
+  .attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper.left,
+  .attack-dialog-container .attack-dialog-box .combat-action-row .attack-wrapper.right {
+    width: 76px !important;
+  }
+  .attack-dialog-container .attack-dialog-box .combat-action-row .attack-button {
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+    min-height: 70px !important;
+  }
+  .attack-dialog-container .attack-dialog-box .combat-skills-grid {
+    grid-template-columns: repeat(3, 50px) !important;
+    grid-template-rows: repeat(2, 50px) !important;
+    column-gap: 9px !important;
+    row-gap: 7px !important;
+  }
+  .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill,
+  .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-wrapper,
+  .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-button {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+}
