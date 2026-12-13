@@ -192,6 +192,9 @@ async function startCombat(i) {
   }
 
   world.inCombat = true;
+  // Switch the shared combat footer and location plaque immediately; do not wait
+  // for a later potion-triggered render to move them into the battle layout.
+  renderCombat(true);
   world.selectedSlotIndex = i;
   world.exploreOptions[i].isAttacked = true;
   const enemy = world.exploreOptions[world.selectedSlotIndex].enemyData;
