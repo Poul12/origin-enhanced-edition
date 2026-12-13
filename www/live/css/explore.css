@@ -3900,3 +3900,111 @@ box-shadow:
     width: 76px !important;
   }
 }
+
+
+/* Keep potion, location plaque and shared start/flee control on one fixed footer row. */
+#attack-dialog-box .combat-bottom-row {
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) 68px !important;
+  grid-template-rows: 68px !important;
+  grid-auto-rows: 68px !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 0 !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#attack-dialog-box .combat-bottom-row > .potions-section {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  justify-self: start !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-height: 0 !important;
+}
+#attack-dialog-box .combat-bottom-row > .combat-location-title-slot {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  justify-self: stretch !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 40px !important;
+  min-height: 0 !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+#attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-name-container {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  width: min(100%, 220px) !important;
+  max-width: 220px !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  transform: none !important;
+  flex: 0 1 220px !important;
+  box-sizing: border-box !important;
+}
+#attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-name-frame,
+#attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+#attack-dialog-box .combat-bottom-row > #attack-center-container {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  justify-self: end !important;
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-height: 0 !important;
+  max-height: 64px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  overflow: visible !important;
+}
+#attack-dialog-box #attack-center-container .slot-button {
+  position: relative !important;
+  inset: auto !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 380px) {
+  #attack-dialog-box .combat-bottom-row {
+    grid-template-columns: 64px minmax(0, 1fr) 64px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  #attack-dialog-box .combat-bottom-row > .combat-location-title-slot .location-name-container {
+    width: min(100%, 190px) !important;
+    max-width: 190px !important;
+    flex-basis: 190px !important;
+  }
+}
