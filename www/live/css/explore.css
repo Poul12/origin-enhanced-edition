@@ -4377,3 +4377,71 @@ box-shadow:
     max-width: 176px !important;
   }
 }
+
+
+/* Combat potion: one circular button, with no inherited rectangular slot chrome. */
+#battle-view > .combat-bottom-row > .potions-section {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: relative !important;
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 2px solid #9c7139 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  background: radial-gradient(circle at 35% 25%, #76501d, #17100a 72%) !important;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9) !important;
+  cursor: pointer;
+}
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button::before,
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button::after {
+  content: none !important;
+  display: none !important;
+}
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button img {
+  display: block !important;
+  width: 78% !important;
+  height: 78% !important;
+  object-fit: contain !important;
+}
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button .combat-potion-count {
+  position: absolute !important;
+  right: -4px !important;
+  bottom: -4px !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 4px !important;
+  border: 1px solid #d5b16d !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, #332719, #100d0a) !important;
+  color: #fff0cf !important;
+  font: 700 12px/1 Georgia, serif !important;
+  text-shadow: 0 1px 2px #000 !important;
+  pointer-events: none !important;
+}

@@ -545,6 +545,58 @@ function restoreEnemyStatsLayout() {
   stats.style.opacity = `1`;
 }
 
+function renderCombatPotionButton() {
+  const potions = Array.isArray(gameState.resources.potions)
+    ? gameState.resources.potions
+    : [];
+  const firstIndex = potions.findIndex(Boolean);
+  const potionCount = potions.reduce((total, potion) => {
+    if (!potion) return total;
+    const quantity = Number(potion.quantity);
+    return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
+  }, 0);
+  const hasPotion = firstIndex >= 0;
+  const imagePath = hasPotion
+    ? "img/items/medium-heal-potion.png"
+    : "img/items/medium-empty-potion.png";
+  const imageUrl = assetManager.getResolvedAsset(imagePath);
+  const potion = hasPotion ? potions[firstIndex] : null;
+  const title = hasPotion ? (potion.id || "heal_potion") : "Brak mikstury";
+  const action = hasPotion ? `onclick="usePotion(${firstIndex})"` : "disabled";
+
+  return `
+    <button
+      type="button"
+      class="potion-slot ${hasPotion ? "potion-full rare-slot" : "potion-empty common-slot"} combat-primary-potion combat-potion-button"
+      data-potion="${hasPotion ? firstIndex : ""}"
+      title="${title}"
+      aria-label="Mikstury: ${potionCount}"
+      ${action}
+    >
+      <img src="${imageUrl}" alt="Mikstura" />
+      <span class="combat-potion-count">${potionCount}</span>
+    </button>
+  `;
+}
+
+function restoreCombatFooterToExploration() {
+  const dlg = document.getElementById("attack-dialog-box");
+  const battleView = document.getElementById("battle-view");
+  const footerRow = document.querySelector("#battle-view > .combat-bottom-row, #attack-dialog-box .combat-bottom-row");
+  if (!dlg || !battleView || !footerRow) return;
+
+  const titleSlot = footerRow.querySelector(".combat-location-title-slot");
+  const locationTitle = document.querySelector(".location-name-container");
+  const progressContainer = battleView.querySelector("#progress-container");
+
+  if (locationTitle && titleSlot?.contains(locationTitle)) {
+    if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
+    else battleView.appendChild(locationTitle);
+  }
+  if (footerRow.parentElement !== dlg) dlg.appendChild(footerRow);
+  battleView.classList.remove("combat-layout-active");
+}
+
 function renderCombat(renderPotion = false) {
   const dlg = document.getElementById("attack-dialog-box");
   const player = getPlayerStats();
@@ -629,7 +681,7 @@ function renderCombat(renderPotion = false) {
 
       <div class="combat-bottom-row">
         <div class="potions-section wide common" data-action="potion">
-          <div class="potions-grid">${renderPotions()}</div>
+          ${renderCombatPotionButton()}
         </div>
         <div class="combat-location-title-slot"></div>
         <div class="attack-center" id="attack-center-container" data-action="flee"></div>
@@ -639,62 +691,32 @@ function renderCombat(renderPotion = false) {
     dlg.dataset.initialized = "true";
   }
 
-  const potionsSection = document.querySelector(".potions-section");
-  potionsSection.innerHTML = `
-    <div class="potions-grid">
-       ${renderPotions()}
-    </div>
-  `;
-
   const battleView = document.getElementById("battle-view");
-  const footerRow = dlg.querySelector(".combat-bottom-row");
-  // The combat footer belongs to the battle viewport, not the dialog flow.
-  // This keeps potion, location plaque and the shared start/flee control anchored together.
+  const footerRow = document.querySelector("#battle-view > .combat-bottom-row, #attack-dialog-box .combat-bottom-row");
+  const potionsSection = footerRow?.querySelector(".potions-section");
+  if (!potionsSection) return;
+  potionsSection.innerHTML = renderCombatPotionButton();
+
+  // The footer is reparented during combat. Resolve it from the document,
+  // not from dlg, because it may already be a direct child of #battle-view.
   if (gameState.world.inCombat && footerRow && battleView && footerRow.parentElement !== battleView) {
     battleView.appendChild(footerRow);
-  } else if (!gameState.world.inCombat && footerRow && footerRow.parentElement !== dlg) {
-    dlg.appendChild(footerRow);
   }
-  const titleSlot = dlg.querySelector(".combat-location-title-slot");
+  const titleSlot = footerRow?.querySelector(".combat-location-title-slot");
   const progressContainer = battleView?.querySelector("#progress-container");
-  // Once moved to the footer, the plaque is no longer a descendant of battleView.
-  // The plaque is moved outside #battle-view during combat, so resolve it
-  // from the document first; this keeps it discoverable on every render.
   const locationTitle = document.querySelector(".location-name-container");
   if (gameState.world.inCombat) {
     if (locationTitle && titleSlot && !titleSlot.contains(locationTitle)) titleSlot.appendChild(locationTitle);
-  } else if (locationTitle && titleSlot?.contains(locationTitle) && progressContainer) {
-    battleView.insertBefore(locationTitle, progressContainer);
+  } else {
+    if (locationTitle && titleSlot?.contains(locationTitle)) {
+      if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
+      else battleView?.appendChild(locationTitle);
+    }
+    if (footerRow && footerRow.parentElement !== dlg) dlg.appendChild(footerRow);
   }
   battleView?.classList.toggle("combat-layout-active", gameState.world.inCombat === true);
 
-  const potionSlots = [...potionsSection.querySelectorAll(".potion-slot")];
-  const activePotionSlot = potionSlots.find(slot => {
-    const index = Number(slot.dataset.potion);
-    return Number.isInteger(index) && Boolean(gameState.resources.potions[index]);
-  }) || potionSlots[0];
-  const potionCount = gameState.resources.potions.reduce((total, potion) => {
-    if (!potion) return total;
-    const quantity = Number(potion.quantity);
-    return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
-  }, 0);
-  potionSlots.forEach(slot => {
-    slot.classList.toggle("combat-potion-hidden", slot !== activePotionSlot);
-  });
-  if (activePotionSlot) {
-    activePotionSlot.classList.add("combat-primary-potion");
-    activePotionSlot.classList.toggle("combat-potion-empty", potionCount === 0);
-    let count = activePotionSlot.querySelector(".combat-potion-count");
-    if (!count) {
-      count = document.createElement("span");
-      count.className = "combat-potion-count";
-      activePotionSlot.appendChild(count);
-    }
-    count.textContent = String(potionCount);
-    activePotionSlot.setAttribute("aria-label", `Mikstury: ${potionCount}`);
-  }
-
-  if(renderPotion) return;
+  if (renderPotion) return;
   
   applyImageFallback(dlg);
   

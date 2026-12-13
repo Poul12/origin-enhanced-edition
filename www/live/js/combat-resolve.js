@@ -966,6 +966,7 @@ async function winCombat() {
   
   world.exploreOptions[world.selectedSlotIndex].used = true;
   world.inCombat = false;
+  restoreCombatFooterToExploration();
 
   await wait(950);
   
@@ -1196,6 +1197,7 @@ async function loseCombat() {
   exitCombat();
   
   world.inCombat = false;
+  restoreCombatFooterToExploration();
   world.selectedSlotIndex = null;
 
   await wait(550);
@@ -1499,6 +1501,7 @@ async function onFleeSuccess(player, enemy, slotIndex, msg = false, options = {}
   
   // Zamknij sekwencję walki
   world.inCombat = false;
+  restoreCombatFooterToExploration();
   world.selectedSlotIndex = null;
 
   // Zatrzymaj koszt blokowania od razu, ale pozostaw pełne sprzątanie
@@ -1692,6 +1695,7 @@ async function flee(i) {
   combat.flags.previewStats = false;
   
   world.inCombat = false;
+  restoreCombatFooterToExploration();
   world.selectedSlotIndex = null;
   
   spendEnergy(`flee`);
