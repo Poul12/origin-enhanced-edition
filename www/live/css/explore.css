@@ -4231,6 +4231,13 @@ box-shadow:
 }
 
 
+/* Keep the skill/action row clear of the lower location footer. */
+#battle-view .attack-dialog-box .combat-action-row {
+  position: relative !important;
+  top: -42px !important;
+  transform: none !important;
+}
+
 /* Final viewport anchoring: keep the combat footer inside the battle scene. */
 #battle-view {
   position: relative !important;
@@ -4239,7 +4246,7 @@ box-shadow:
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
-  bottom: 96px !important;
+  bottom: 46px !important;
   display: grid !important;
   grid-template-columns: 82px minmax(0, 1fr) 82px !important;
   grid-template-rows: 68px !important;
