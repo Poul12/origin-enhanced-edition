@@ -4244,6 +4244,8 @@ box-shadow:
   left: auto !important;
   right: auto !important;
   bottom: auto !important;
+  /* The action/skill row is visually lifted by 42px; compensate its reserved flow space. */
+  margin-top: -42px !important;
   display: grid !important;
   grid-template-columns: 72px minmax(0, 1fr) 72px !important;
   grid-template-rows: 68px !important;
@@ -4328,7 +4330,7 @@ box-shadow:
   z-index: 2 !important;
 }
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .ribbon-text {
-  font-size: 25px !important;
+  font-size: 30px !important;
   dominant-baseline: middle !important;
   alignment-baseline: middle !important;
   text-anchor: middle !important;
