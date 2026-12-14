@@ -4243,13 +4243,12 @@ box-shadow:
   position: relative !important;
 }
 #battle-view > .combat-bottom-row {
-  position: absolute !important;
+  position: fixed !important;
   left: 0 !important;
   right: 0 !important;
-  position: fixed !important;
   bottom: calc(50px + env(safe-area-inset-bottom) + 8px) !important;
   display: grid !important;
-  grid-template-columns: 82px minmax(0, 1fr) 82px !important;
+  grid-template-columns: 72px minmax(0, 1fr) 72px !important;
   grid-template-rows: 68px !important;
   align-items: center !important;
   justify-items: stretch !important;
