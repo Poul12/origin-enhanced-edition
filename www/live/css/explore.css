@@ -4331,10 +4331,11 @@ box-shadow:
   z-index: 2 !important;
 }
 #battle-view > .combat-bottom-row > .combat-location-title-slot .ribbon-text {
-  font-size: 18px !important;
-  dominant-baseline: middle !important;
+  font-size: 22px !important;
+  dominant-baseline: central !important;
+  alignment-baseline: central !important;
   text-anchor: middle !important;
-  transform: translateY(-2px);
+  transform: none !important;
 }
 #battle-view > .combat-bottom-row > #attack-center-container {
   grid-column: 3 !important;

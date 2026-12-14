@@ -717,7 +717,8 @@ function renderCombat(renderPotion = false) {
       if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
       else battleView?.appendChild(locationTitle);
     }
-    if (footerRow && footerRow.parentElement !== dlg) dlg.appendChild(footerRow);
+    // Footer remains a direct child of #battle-view in exploration and combat.
+    // Do not move it back into #attack-dialog-box: that bypasses shared footer positioning.
   }
   battleView?.classList.toggle("combat-layout-active", gameState.world.inCombat === true);
 
