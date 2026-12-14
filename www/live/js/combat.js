@@ -585,7 +585,7 @@ function renderCombatPotionButton() {
 function restoreCombatFooterToExploration() {
   const dlg = document.getElementById("attack-dialog-box");
   const battleView = document.getElementById("battle-view");
-  const footerRow = document.querySelector("#battle-view > .combat-bottom-row, #attack-dialog-box .combat-bottom-row");
+  const footerRow = document.querySelector("#attack-dialog-box > .combat-bottom-row");
   if (!dlg || !battleView || !footerRow) return;
 
   const titleSlot = footerRow.querySelector(".combat-location-title-slot");
@@ -596,9 +596,8 @@ function restoreCombatFooterToExploration() {
     if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
     else battleView.appendChild(locationTitle);
   }
-  // Keep the shared potion/start-combat footer anchored in the battle view
-  // in exploration too, so its position and sizing match the in-combat footer.
-  if (footerRow.parentElement !== battleView) battleView.appendChild(footerRow);
+  // Keep the footer inside #attack-dialog-box with the action buttons and skills.
+  // It must participate in the same scrolling/layout context, not overlay the battle HUD.
   battleView.classList.remove("combat-layout-active");
 }
 
@@ -697,16 +696,13 @@ function renderCombat(renderPotion = false) {
   }
 
   const battleView = document.getElementById("battle-view");
-  const footerRow = document.querySelector("#battle-view > .combat-bottom-row, #attack-dialog-box .combat-bottom-row");
+  const footerRow = document.querySelector("#attack-dialog-box > .combat-bottom-row");
   const potionsSection = footerRow?.querySelector(".potions-section");
   if (!potionsSection) return;
   potionsSection.innerHTML = renderCombatPotionButton();
 
-  // Keep the shared footer in #battle-view in both exploration and combat.
-  // This gives potion and the shared start/flee button one consistent anchor.
-  if (footerRow && battleView && footerRow.parentElement !== battleView) {
-    battleView.appendChild(footerRow);
-  }
+  // The footer remains a child of #attack-dialog-box, beside the action row.
+  // Do not move it to #battle-view: it must scroll with the combat controls.
   const titleSlot = footerRow?.querySelector(".combat-location-title-slot");
   const progressContainer = battleView?.querySelector("#progress-container");
   const locationTitle = document.querySelector(".location-name-container");
@@ -717,8 +713,7 @@ function renderCombat(renderPotion = false) {
       if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
       else battleView?.appendChild(locationTitle);
     }
-    // Footer remains a direct child of #battle-view in exploration and combat.
-    // Do not move it back into #attack-dialog-box: that bypasses shared footer positioning.
+    // Footer remains inside #attack-dialog-box in both exploration and combat.
   }
   battleView?.classList.toggle("combat-layout-active", gameState.world.inCombat === true);
 

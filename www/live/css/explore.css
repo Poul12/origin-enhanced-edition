@@ -4238,15 +4238,12 @@ box-shadow:
   transform: none !important;
 }
 
-/* Final viewport anchoring: keep the combat footer inside the battle scene. */
-#battle-view {
+/* Keep the footer in normal dialog flow, nested with action buttons and skills. */
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row {
   position: relative !important;
-}
-#battle-view > .combat-bottom-row {
-  position: fixed !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: calc(50px + env(safe-area-inset-bottom) + 8px) !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
   display: grid !important;
   grid-template-columns: 72px minmax(0, 1fr) 72px !important;
   grid-template-rows: 68px !important;
@@ -4263,7 +4260,7 @@ box-shadow:
   z-index: 120 !important;
   overflow: visible !important;
 }
-#battle-view > .combat-bottom-row > .potions-section {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section {
   grid-column: 1 !important;
   grid-row: 1 !important;
   width: 60px !important;
@@ -4276,7 +4273,7 @@ box-shadow:
   border: 0 !important;
   box-shadow: none !important;
 }
-#battle-view > .combat-bottom-row > .potions-section .potions-grid {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .potions-grid {
   width: 60px !important;
   height: 60px !important;
   justify-content: center !important;
@@ -4285,7 +4282,7 @@ box-shadow:
   border: 0 !important;
   box-shadow: none !important;
 }
-#battle-view > .combat-bottom-row > .combat-location-title-slot {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot {
   grid-column: 2 !important;
   grid-row: 1 !important;
   display: flex !important;
@@ -4298,7 +4295,7 @@ box-shadow:
   padding: 0 4px !important;
   overflow: visible !important;
 }
-#battle-view > .combat-bottom-row > .combat-location-title-slot .location-name-container {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .location-name-container {
   position: relative !important;
   inset: auto !important;
   display: flex !important;
@@ -4314,7 +4311,7 @@ box-shadow:
   transform: none !important;
   box-sizing: border-box !important;
 }
-#battle-view > .combat-bottom-row > .combat-location-title-slot .location-name-frame {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .location-name-frame {
   position: absolute !important;
   inset: 0 !important;
   display: block !important;
@@ -4323,21 +4320,21 @@ box-shadow:
   object-fit: fill !important;
   z-index: 1 !important;
 }
-#battle-view > .combat-bottom-row > .combat-location-title-slot .location-svg {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .location-svg {
   position: relative !important;
   display: block !important;
   width: 100% !important;
   height: 100% !important;
   z-index: 2 !important;
 }
-#battle-view > .combat-bottom-row > .combat-location-title-slot .ribbon-text {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .ribbon-text {
   font-size: 25px !important;
   dominant-baseline: middle !important;
   alignment-baseline: middle !important;
   text-anchor: middle !important;
   transform: none !important;
 }
-#battle-view > .combat-bottom-row > #attack-center-container {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > #attack-center-container {
   grid-column: 3 !important;
   grid-row: 1 !important;
   position: relative !important;
@@ -4353,7 +4350,7 @@ box-shadow:
   transform: none !important;
   overflow: visible !important;
 }
-#battle-view > .combat-bottom-row #attack-center-container .slot-button {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
   position: relative !important;
   inset: auto !important;
   width: 60px !important;
@@ -4375,15 +4372,15 @@ box-shadow:
   transform: translate(-50%, -50%) scale(.8) !important;
 }
 @media (max-width: 380px) {
-  #battle-view > .combat-bottom-row {
+  .attack-dialog-container .attack-dialog-box > .combat-bottom-row {
     grid-template-columns: 78px minmax(0, 1fr) 78px !important;
     padding-left: 8px !important;
     padding-right: 8px !important;
   }
-  #battle-view > .combat-bottom-row > .potions-section {
+  .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section {
     margin-left: 7px !important;
   }
-  #battle-view > .combat-bottom-row > .combat-location-title-slot .location-name-container {
+  .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .combat-location-title-slot .location-name-container {
     width: min(100%, 176px) !important;
     max-width: 176px !important;
   }
@@ -4391,7 +4388,7 @@ box-shadow:
 
 
 /* Shared footer dimensions: potion and start/flee buttons use the same 60px face. */
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
   width: 60px !important;
   height: 60px !important;
   min-width: 60px !important;
@@ -4399,7 +4396,7 @@ box-shadow:
   max-width: 60px !important;
   max-height: 60px !important;
 }
-#battle-view > .combat-bottom-row #attack-center-container .slot-button {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
   width: 60px !important;
   height: 60px !important;
   min-width: 60px !important;
@@ -4408,13 +4405,13 @@ box-shadow:
   max-height: 60px !important;
 }
 /* Combat potion: one circular button, with no inherited rectangular slot chrome. */
-#battle-view > .combat-bottom-row > .potions-section {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
 }
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
   appearance: none !important;
   -webkit-appearance: none !important;
   position: relative !important;
@@ -4441,22 +4438,22 @@ box-shadow:
   box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9) !important;
   cursor: pointer;
 }
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button:disabled {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button:disabled {
   cursor: default;
   opacity: .65;
 }
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button::before,
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button::after {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button::before,
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button::after {
   content: none !important;
   display: none !important;
 }
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button img {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
   display: block !important;
   width: 78% !important;
   height: 78% !important;
   object-fit: contain !important;
 }
-#battle-view > .combat-bottom-row > .potions-section .combat-potion-button .combat-potion-count {
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button .combat-potion-count {
   position: absolute !important;
   right: -4px !important;
   bottom: -4px !important;
