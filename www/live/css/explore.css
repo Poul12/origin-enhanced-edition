@@ -4012,7 +4012,7 @@ box-shadow:
 
 /* Device screenshot correction: target the actual dialog class hierarchy. */
 .attack-dialog-container .attack-dialog-box .combat-action-row {
-  grid-template-columns: 82px minmax(0, 1fr) 82px !important;
+  grid-template-columns: 72px minmax(0, 1fr) 72px !important;
   column-gap: 0 !important;
   padding-left: 4px !important;
   padding-right: 4px !important;
@@ -4246,7 +4246,8 @@ box-shadow:
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
-  bottom: 46px !important;
+  position: fixed !important;
+  bottom: calc(50px + env(safe-area-inset-bottom) + 8px) !important;
   display: grid !important;
   grid-template-columns: 82px minmax(0, 1fr) 82px !important;
   grid-template-rows: 68px !important;
@@ -4266,9 +4267,9 @@ box-shadow:
 #battle-view > .combat-bottom-row > .potions-section {
   grid-column: 1 !important;
   grid-row: 1 !important;
-  width: 68px !important;
-  height: 68px !important;
-  margin-left: 8px !important;
+  width: 60px !important;
+  height: 60px !important;
+  margin-left: 0 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -4277,8 +4278,8 @@ box-shadow:
   box-shadow: none !important;
 }
 #battle-view > .combat-bottom-row > .potions-section .potions-grid {
-  width: 68px !important;
-  height: 68px !important;
+  width: 60px !important;
+  height: 60px !important;
   justify-content: center !important;
   align-items: center !important;
   background: transparent !important;
@@ -4331,9 +4332,9 @@ box-shadow:
   z-index: 2 !important;
 }
 #battle-view > .combat-bottom-row > .combat-location-title-slot .ribbon-text {
-  font-size: 22px !important;
-  dominant-baseline: central !important;
-  alignment-baseline: central !important;
+  font-size: 25px !important;
+  dominant-baseline: middle !important;
+  alignment-baseline: middle !important;
   text-anchor: middle !important;
   transform: none !important;
 }
@@ -4356,10 +4357,10 @@ box-shadow:
 #battle-view > .combat-bottom-row #attack-center-container .slot-button {
   position: relative !important;
   inset: auto !important;
-  width: 64px !important;
-  height: 64px !important;
-  min-width: 64px !important;
-  min-height: 64px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
   margin: 0 !important;
   transform: none !important;
 }
@@ -4390,6 +4391,23 @@ box-shadow:
 }
 
 
+/* Shared footer dimensions: potion and start/flee buttons use the same 60px face. */
+#battle-view > .combat-bottom-row > .potions-section .combat-potion-button {
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+}
+#battle-view > .combat-bottom-row #attack-center-container .slot-button {
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+}
 /* Combat potion: one circular button, with no inherited rectangular slot chrome. */
 #battle-view > .combat-bottom-row > .potions-section {
   background: transparent !important;
@@ -4405,13 +4423,13 @@ box-shadow:
   flex: none !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 64px !important;
-  height: 64px !important;
-  min-width: 64px !important;
-  min-height: 64px !important;
-  max-width: 64px !important;
-  max-height: 64px !important;
-  flex: 0 0 64px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  flex: 0 0 60px !important;
   transform: none !important;
   margin: 0 !important;
   padding: 0 !important;
