@@ -596,7 +596,9 @@ function restoreCombatFooterToExploration() {
     if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
     else battleView.appendChild(locationTitle);
   }
-  if (footerRow.parentElement !== dlg) dlg.appendChild(footerRow);
+  // Keep the shared potion/start-combat footer anchored in the battle view
+  // in exploration too, so its position and sizing match the in-combat footer.
+  if (footerRow.parentElement !== battleView) battleView.appendChild(footerRow);
   battleView.classList.remove("combat-layout-active");
 }
 
@@ -700,9 +702,9 @@ function renderCombat(renderPotion = false) {
   if (!potionsSection) return;
   potionsSection.innerHTML = renderCombatPotionButton();
 
-  // The footer is reparented during combat. Resolve it from the document,
-  // not from dlg, because it may already be a direct child of #battle-view.
-  if (gameState.world.inCombat && footerRow && battleView && footerRow.parentElement !== battleView) {
+  // Keep the shared footer in #battle-view in both exploration and combat.
+  // This gives potion and the shared start/flee button one consistent anchor.
+  if (footerRow && battleView && footerRow.parentElement !== battleView) {
     battleView.appendChild(footerRow);
   }
   const titleSlot = footerRow?.querySelector(".combat-location-title-slot");
