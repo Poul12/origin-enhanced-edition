@@ -175,6 +175,7 @@ const COMBAT_ASSETS = [
   "img/icons/reward-separator-icon-en.png",
 
 
+  "img/skill-frame-gold.png",
   "img/ui/exploration/location-title-frame.png",
   "img/ui/exploration/progress-frame.png",
   "img/ui/exploration/markers/marker-fire.png",
