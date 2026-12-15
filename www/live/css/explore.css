@@ -4515,3 +4515,60 @@ box-shadow:
   z-index: 120 !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .95) !important;
 }
+
+
+/* Inactive skill buttons keep the frame fully opaque; only their icon art is muted. */
+#attack-dialog-box .combat-skills-grid .skill-button {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url("../img/skill-frame-gold.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  overflow: visible !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button.empty {
+  border: 0 !important;
+  opacity: 1 !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button.disabled-skill {
+  opacity: 1 !important;
+  filter: none !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button .icon-wrapper {
+  position: absolute !important;
+  inset: 17% !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  background: rgba(5, 6, 8, .88) !important;
+  z-index: 1 !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button .skill-icon,
+#attack-dialog-box .combat-skills-grid .skill-button .skill-icon-img {
+  width: 100% !important;
+  height: 100% !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button .skill-icon-img {
+  object-fit: cover !important;
+  border-radius: 4px !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button.disabled-skill .icon-wrapper {
+  opacity: .42 !important;
+  filter: grayscale(100%) brightness(.72) !important;
+}
+#attack-dialog-box .combat-skills-grid .skill-button .skill-position-number {
+  right: -5px !important;
+  bottom: -5px !important;
+  z-index: 120 !important;
+}
