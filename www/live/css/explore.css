@@ -4329,11 +4329,11 @@ box-shadow:
   z-index: 2 !important;
 }
 #attack-dialog-box .combat-bottom-row .combat-location-title-slot .ribbon-text {
-  font-size: 24px !important;
+  font-size: 22px !important;
   dominant-baseline: middle !important;
   alignment-baseline: middle !important;
   text-anchor: middle !important;
-  transform: translateY(-2px) !important;
+  transform: translateY(-4px) !important;
 }
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > #attack-center-container {
   grid-column: 3 !important;
@@ -4476,17 +4476,42 @@ box-shadow:
 }
 
 
-/* Final visual sizing: potion button should match the flee control's apparent size. */
+/* Potion control matches the flee button; keep the bottle artwork visually smaller. */
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
-  width: 54px !important;
-  height: 54px !important;
-  min-width: 54px !important;
-  min-height: 54px !important;
-  max-width: 54px !important;
-  max-height: 54px !important;
-  flex-basis: 54px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
+  flex: 0 0 60px !important;
 }
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
-  width: 76% !important;
-  height: 76% !important;
+  width: 60% !important;
+  height: 60% !important;
+}
+
+
+/* Improve inactive skill readability without changing active skill artwork. */
+.attack-dialog-container .combat-skills-grid .skill-button.empty,
+.attack-dialog-container .combat-skills-grid .skill-button.disabled-skill {
+  opacity: 1 !important;
+  background: radial-gradient(circle at 35% 28%, rgba(68, 66, 59, .92), rgba(8, 9, 11, .96) 74%) !important;
+  border: 2px solid rgba(164, 145, 111, .88) !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, .88),
+    inset 0 3px 7px rgba(255, 255, 255, .10),
+    0 2px 7px rgba(0, 0, 0, .95) !important;
+  filter: grayscale(82%) brightness(.78) !important;
+}
+.attack-dialog-container .combat-skills-grid .skill-button.empty .icon-wrapper,
+.attack-dialog-container .combat-skills-grid .skill-button.disabled-skill .icon-wrapper {
+  opacity: .78 !important;
+}
+.attack-dialog-container .combat-skills-grid .skill-button.empty .skill-position-number,
+.attack-dialog-container .combat-skills-grid .skill-button.disabled-skill .skill-position-number {
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 120 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .95) !important;
 }
