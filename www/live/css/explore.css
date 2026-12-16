@@ -4476,19 +4476,24 @@ box-shadow:
 }
 
 
-/* Potion control matches the flee button; keep the bottle artwork visually smaller. */
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
+/* Potion and flee controls share the same 60px outer button dimensions. */
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  box-sizing: border-box !important;
   width: 60px !important;
   height: 60px !important;
   min-width: 60px !important;
   min-height: 60px !important;
   max-width: 60px !important;
   max-height: 60px !important;
+}
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
   flex: 0 0 60px !important;
 }
+/* The potion artwork fills the button face while retaining a little breathing room. */
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
-  width: 54% !important;
-  height: 54% !important;
+  width: 78% !important;
+  height: 78% !important;
 }
 
 
