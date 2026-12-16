@@ -4215,18 +4215,18 @@ box-shadow:
     min-height: 70px !important;
   }
   .attack-dialog-container .attack-dialog-box .combat-skills-grid {
-    grid-template-columns: repeat(3, 50px) !important;
-    grid-template-rows: repeat(2, 50px) !important;
+    grid-template-columns: repeat(3, 54px) !important;
+    grid-template-rows: repeat(2, 54px) !important;
     column-gap: 9px !important;
     row-gap: 7px !important;
   }
   .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill,
   .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-wrapper,
   .attack-dialog-container .attack-dialog-box .combat-skills-grid .skill-button {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
   }
 }
 
@@ -4487,8 +4487,8 @@ box-shadow:
   flex: 0 0 60px !important;
 }
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
-  width: 60% !important;
-  height: 60% !important;
+  width: 54% !important;
+  height: 54% !important;
 }
 
 
@@ -4568,7 +4568,7 @@ box-shadow:
   filter: grayscale(100%) brightness(.72) !important;
 }
 #attack-dialog-box .combat-skills-grid .skill-button .skill-position-number {
-  right: -5px !important;
-  bottom: -5px !important;
+  right: -2px !important;
+  bottom: -2px !important;
   z-index: 120 !important;
 }
