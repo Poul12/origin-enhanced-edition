@@ -4577,3 +4577,39 @@ box-shadow:
   bottom: -2px !important;
   z-index: 120 !important;
 }
+
+
+/* Shared ornate circular frame for round combat controls. */
+:root {
+  --combat-round-frame: url("https://Poul12.github.io/rpglooter-assets/img/frames/round-icon-frame.png");
+}
+
+/* Weapon and shield action buttons. Keep their current dimensions and icon/cooldown layers. */
+#battle-view .attack-button {
+  background-color: transparent !important;
+  background-image: var(--combat-round-frame) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Potion and flee use the same decorative frame as the skill buttons. */
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  background-color: transparent !important;
+  background-image: var(--combat-round-frame) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Keep foreground artwork above the opaque stone center of the frame. */
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img,
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
+  position: relative !important;
+  z-index: 2 !important;
+}
