@@ -576,6 +576,7 @@ function renderCombatPotionButton() {
       aria-label="Mikstury: ${potionCount}"
       ${action}
     >
+      <img class="round-control-frame utility-control-frame" src="${assetManager.getResolvedAsset("img/frames/round-icon-frame.png")}" alt="" aria-hidden="true" />
       <img src="${imageUrl}" alt="Mikstura" />
       <span class="combat-potion-count">${potionCount}</span>
     </button>
@@ -616,8 +617,20 @@ function setCombatActionRarity(button, item, disabled = false) {
     return;
   }
 
-  const itemRarity = item?.klasa || item?.rarity;
-  const rarity = rarities.includes(itemRarity) ? itemRarity : "common";
+  // Item data may use display labels (e.g. "Rare") or slot-style keys.
+  // Normalize both forms so the combat control always receives its real item tier.
+  const rawRarity = item?.klasa ?? item?.rarity ?? item?.class ?? "common";
+  const normalizedRarity = String(rawRarity).trim().toLowerCase()
+    .replace(/[_\s]+/g, "-")
+    .replace(/-slot$/, "");
+  const rarityAliases = {
+    normal: "common",
+    magic: "rare",
+    uncommon: "rare",
+    set: "set"
+  };
+  const candidate = rarityAliases[normalizedRarity] || normalizedRarity;
+  const rarity = rarities.includes(candidate) ? candidate : "common";
   button.classList.add(`rarity-${rarity}`);
 }
 
@@ -650,6 +663,7 @@ function renderCombat(renderPotion = false) {
   
   const shieldUrl = assetManager.getResolvedAsset(shieldSprite);
   const weaponUrl = assetManager.getResolvedAsset(weaponSprite);
+  const roundFrameUrl = assetManager.getResolvedAsset("img/frames/round-icon-frame.png");
   
     // 🧱 Layout główny renderowany tylko raz
   if (!dlg.dataset.initialized) {
@@ -667,6 +681,7 @@ function renderCombat(renderPotion = false) {
       <div class="attack-row combat-action-row">
         <div class="attack-slot action-slot-left">
           <div class="attack-wrapper left" id="left-hand" data-action="block">
+            <img class="round-control-frame action-control-frame" src="${roundFrameUrl}" alt="" aria-hidden="true" />
             <button class="attack-button" id="attack-left">
               <img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Atak Lewa Ręka" />
               <span class="block-cooldown-overlay"></span>
@@ -694,6 +709,7 @@ function renderCombat(renderPotion = false) {
                 <circle class="guard-segment seg-3" cx="50" cy="50" r="46" fill="none" stroke-width="6" transform="rotate(-90 50 50)" />
               </svg>
             </div>
+            <img class="round-control-frame action-control-frame" src="${roundFrameUrl}" alt="" aria-hidden="true" />
             <button class="attack-button" id="attack-button">
               <img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Atak Prawa Ręka" />
               <div class="cooldown-overlay"></div>
@@ -1345,13 +1361,21 @@ function setupFleeButton() {
   if (!fleeBtn) return;// console.warn("Brak przycisku flee w HTML!");
 
   // ustaw ikonę
-  if (!fleeBtn.querySelector("img")) {
+  if (!fleeBtn.querySelector(".flee-icon")) {
     const fleeIconUrl = assetManager.getResolvedAsset("img/buttons/flee-icon.png");
-
     const fleeIcon = document.createElement("img");
     fleeIcon.className = "flee-icon";
     fleeIcon.src = `${fleeIconUrl}`;
     fleeBtn.appendChild(fleeIcon);
+  }
+
+  if (!fleeBtn.querySelector(".round-control-frame")) {
+    const frame = document.createElement("img");
+    frame.className = "round-control-frame utility-control-frame";
+    frame.src = assetManager.getResolvedAsset("img/frames/round-icon-frame.png");
+    frame.alt = "";
+    frame.setAttribute("aria-hidden", "true");
+    fleeBtn.appendChild(frame);
   }
   
     // przypisz zachowanie po kliknięciu
