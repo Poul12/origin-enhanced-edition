@@ -708,11 +708,24 @@ function applyImageFallback(root){
   const placeholderUrl = assetManager.getResolvedAsset(`img/items/placeholder.png`);
 
   root.querySelectorAll("img").forEach(img => {
+    // Capture the requested asset before the fallback replaces its src.
+    const requestedSrc = img.getAttribute("src") || img.getAttribute("data-src") || "";
     img.onerror = () => {
       img.onerror = null;
-      //img.src = `${ASSET_BASE}img/items/placeholder.png`;
+
+      console.warn("[Image fallback] Failed to load image; replacing with placeholder.", {
+        requestedSrc,
+        failedSrc: img.currentSrc || img.src || "",
+        alt: img.alt || "",
+        imageId: img.id || "",
+        imageClass: typeof img.className === "string" ? img.className : "",
+        parentId: img.parentElement?.id || "",
+        parentClass: typeof img.parentElement?.className === "string" ? img.parentElement.className : "",
+        rootId: root.id || "",
+        rootClass: typeof root.className === "string" ? root.className : ""
+      });
+
       img.src = placeholderUrl;
-      //img.parentElement?.classList.add("placeholder");
     };
   });
 }
