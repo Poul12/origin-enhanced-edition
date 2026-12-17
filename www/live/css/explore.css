@@ -3149,6 +3149,91 @@ box-shadow:
   box-shadow: 0 0 12px rgba(255,59,59,0.7);
 }
 
+
+/* Combat control rarity fills: use the equipped item's tier, not the frame tint. */
+#battle-view .attack-button.rarity-common {
+  background: radial-gradient(circle at 50% 32%, rgba(255,255,255,.18), transparent 62%),
+              linear-gradient(145deg, #71685b 0%, #39332c 52%, #171411 100%) !important;
+  border-color: #9a8b76;
+}
+#battle-view .attack-button.rarity-rare {
+  background: radial-gradient(circle at 50% 32%, rgba(120,195,255,.34), transparent 62%),
+              linear-gradient(145deg, #2676a8 0%, #10405f 54%, #071b2b 100%) !important;
+  border-color: #62b9f4;
+}
+#battle-view .attack-button.rarity-unique {
+  background: radial-gradient(circle at 50% 32%, rgba(255,220,125,.36), transparent 62%),
+              linear-gradient(145deg, #b27b18 0%, #67430b 54%, #241705 100%) !important;
+  border-color: #f0c45b;
+}
+#battle-view .attack-button.rarity-epic {
+  background: radial-gradient(circle at 50% 32%, rgba(224,145,255,.34), transparent 62%),
+              linear-gradient(145deg, #91439a 0%, #4d2058 54%, #1c1025 100%) !important;
+  border-color: #d78aef;
+}
+#battle-view .attack-button.rarity-legendary {
+  background: radial-gradient(circle at 50% 32%, rgba(255,190,95,.4), transparent 62%),
+              linear-gradient(145deg, #c16a16 0%, #71330a 54%, #281204 100%) !important;
+  border-color: #ffc16a;
+}
+#battle-view .attack-button.rarity-set {
+  background: radial-gradient(circle at 50% 32%, rgba(130,255,160,.32), transparent 62%),
+              linear-gradient(145deg, #23844a 0%, #104b2b 54%, #071d12 100%) !important;
+  border-color: #70dc91;
+}
+#battle-view .attack-button.rarity-special {
+  background: radial-gradient(circle at 50% 32%, rgba(255,130,130,.34), transparent 62%),
+              linear-gradient(145deg, #b52e32 0%, #65171d 54%, #24090c 100%) !important;
+  border-color: #ff7777;
+}
+
+/* The PNG is a separate overlay: it must sit above the button face, not behind it. */
+#battle-view .attack-wrapper {
+  overflow: visible;
+}
+#battle-view .round-control-frame {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+#battle-view .action-control-frame {
+  width: 86px;
+  height: 86px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-50% + 7px));
+  z-index: 4;
+}
+#battle-view .attack-button {
+  z-index: 2;
+}
+
+/* Potion and flee use the same larger ornamental frame, floating above the button face. */
+#battle-view .combat-bottom-row .potion-slot.combat-primary-potion,
+#battle-view #attack-center-container .slot-button {
+  overflow: visible;
+  isolation: isolate;
+}
+#battle-view .combat-bottom-row .potion-slot.combat-primary-potion .utility-control-frame,
+#battle-view #attack-center-container .slot-button .utility-control-frame {
+  width: 82px;
+  height: 82px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+#battle-view .combat-bottom-row .potion-slot.combat-primary-potion > img:not(.round-control-frame),
+#battle-view #attack-center-container .slot-button .flee-icon {
+  position: relative;
+  z-index: 2;
+}
+#battle-view .combat-bottom-row .potion-slot.combat-primary-potion .combat-potion-count {
+  z-index: 8;
+}
+
 .attack-section {
   /*border: 2px solid #555;*/
   /*border-radius: 6px;*/
