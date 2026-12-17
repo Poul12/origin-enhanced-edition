@@ -601,6 +601,26 @@ function restoreCombatFooterToExploration() {
   battleView.classList.remove("combat-layout-active");
 }
 
+function setCombatActionRarity(button, item, disabled = false) {
+  if (!button) return;
+
+  const rarities = ["common", "rare", "unique", "epic", "legendary", "set", "special"];
+  button.classList.remove(
+    "shield-disabled",
+    ...rarities,
+    ...rarities.map(rarity => `rarity-${rarity}`)
+  );
+
+  if (disabled) {
+    button.classList.add("shield-disabled", "rarity-common");
+    return;
+  }
+
+  const itemRarity = item?.klasa || item?.rarity;
+  const rarity = rarities.includes(itemRarity) ? itemRarity : "common";
+  button.classList.add(`rarity-${rarity}`);
+}
+
 function renderCombat(renderPotion = false) {
   const dlg = document.getElementById("attack-dialog-box");
   const player = getPlayerStats();
@@ -647,7 +667,7 @@ function renderCombat(renderPotion = false) {
       <div class="attack-row combat-action-row">
         <div class="attack-slot action-slot-left">
           <div class="attack-wrapper left" id="left-hand" data-action="block">
-            <button class="attack-button common" id="attack-left">
+            <button class="attack-button" id="attack-left">
               <img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Atak Lewa Ręka" />
               <span class="block-cooldown-overlay"></span>
               <div class="lock-overlay"></div>
@@ -674,7 +694,7 @@ function renderCombat(renderPotion = false) {
                 <circle class="guard-segment seg-3" cx="50" cy="50" r="46" fill="none" stroke-width="6" transform="rotate(-90 50 50)" />
               </svg>
             </div>
-            <button class="attack-button common" id="attack-button">
+            <button class="attack-button" id="attack-button">
               <img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Atak Prawa Ręka" />
               <div class="cooldown-overlay"></div>
               <div class="lock-overlay"></div>
@@ -724,17 +744,11 @@ function renderCombat(renderPotion = false) {
   updateGuardUI(guardStacks);
   
   const shieldIcon = document.getElementById("attack-left");
-  if(!playerHasShieldEquipped()) {
-   // console.error("shield disabled");
-    shieldIcon.classList.add(`shield-disabled`);
-  } else {
-    shieldIcon.classList.add(shield.klasa);
-  }    
-  
+  const shieldVisualItem = weapon?.twoHanded ? weapon : shield;
+  setCombatActionRarity(shieldIcon, shieldVisualItem, !shield || !!weapon?.twoHanded);
+
   const weaponIcon = document.getElementById("attack-button");
-  if(weapon) {
-    weaponIcon.classList.add(weapon.klasa);
-  }
+  setCombatActionRarity(weaponIcon, weapon);
   
   // 🧠 Dane przeciwnika
   let enemy = null;
