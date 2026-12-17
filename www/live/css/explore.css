@@ -4579,50 +4579,12 @@ box-shadow:
 }
 
 
-/* Shared ornate circular frame for round combat controls. */
+/* === Unified ornate frames for round combat controls === */
 :root {
   --combat-round-frame: url("https://Poul12.github.io/rpglooter-assets/img/frames/round-icon-frame.png");
 }
 
-/* Weapon and shield action buttons. Keep their current dimensions and icon/cooldown layers. */
-#battle-view .attack-button {
-  background-color: transparent !important;
-  background-image: var(--combat-round-frame) !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 100% !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Potion and flee use the same decorative frame as the skill buttons. */
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  background-color: transparent !important;
-  background-image: var(--combat-round-frame) !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 100% !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Keep foreground artwork above the opaque stone center of the frame. */
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img,
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-
-/* === Combat round-control frame alignment ===
-   Keep the ornate PNG outside the button face so its transparent center
-   does not replace the rarity-colored button backing or clip the frame. */
-:root {
-  --combat-round-frame: url("https://Poul12.github.io/rpglooter-assets/img/frames/round-icon-frame.png");
-}
-
-/* Weapon and shield: 68px button, 76px frame, guard indicator outside both. */
+/* The frame is a separate layer outside the clipped button face. */
 #battle-view .attack-dialog-box .combat-action-row .attack-wrapper {
   position: relative !important;
   isolation: isolate !important;
@@ -4632,39 +4594,44 @@ box-shadow:
   position: absolute !important;
   left: 50% !important;
   top: 50% !important;
-  width: 76px !important;
-  height: 76px !important;
+  width: 72px !important;
+  height: 72px !important;
   transform: translate(-50%, -50%) !important;
   background: var(--combat-round-frame) center / 100% 100% no-repeat !important;
   pointer-events: none !important;
   z-index: 1 !important;
 }
+
+/* Weapon and shield: 58px colored face inside a 72px ornate frame. */
 #battle-view .attack-dialog-box .combat-action-row .attack-button {
   position: relative !important;
   z-index: 2 !important;
-  width: 68px !important;
-  height: 68px !important;
-  min-width: 68px !important;
-  min-height: 68px !important;
-  max-width: 68px !important;
-  max-height: 68px !important;
-  margin-top: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
+  margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
   border: 0 !important;
   border-radius: 50% !important;
-  background-color: transparent !important;
+  background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 #battle-view .attack-dialog-box .combat-action-row .attack-button::before {
   content: "" !important;
   position: absolute !important;
-  inset: 12% !important;
+  inset: 8% !important;
   border-radius: 50% !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  background: radial-gradient(circle at 35% 28%, #51483a, #171411 76%) !important;
+  background: radial-gradient(circle at 35% 28%, #71695d, #28231d 76%) !important;
 }
 #battle-view .attack-dialog-box .combat-action-row .attack-button.rarity-common::before {
   background: radial-gradient(circle at 35% 28%, #71695d, #28231d 76%) !important;
@@ -4693,28 +4660,30 @@ box-shadow:
 #battle-view .attack-dialog-box .combat-action-row .attack-button .shield-icon {
   position: relative !important;
   z-index: 2 !important;
-  width: 66% !important;
-  height: 66% !important;
-  max-width: 66% !important;
-  max-height: 66% !important;
+  display: block !important;
+  width: 70% !important;
+  height: 70% !important;
+  max-width: 70% !important;
+  max-height: 70% !important;
   object-fit: contain !important;
 }
 
-/* Guard ring stays just outside the frame; it no longer dwarfs the button. */
+/* The guard ring is the outermost layer, but stays close to the frame. */
 #battle-view .attack-dialog-box .combat-action-row .attack-wrapper.right .guard-ring {
-  top: 50% !important;
-  left: 50% !important;
-  width: 88px !important;
-  height: 88px !important;
+  top: calc(50% - 39px) !important;
+  left: calc(50% - 39px) !important;
+  width: 78px !important;
+  height: 78px !important;
   margin: 0 !important;
-  transform: translate(-50%, -50%) scale(1) !important;
+  transform: scale(1) !important;
+  transform-origin: center !important;
   z-index: 3 !important;
 }
 #battle-view .attack-dialog-box .combat-action-row .attack-wrapper.right .guard-ring.hidden {
-  transform: translate(-50%, -50%) scale(.8) !important;
+  transform: scale(.8) !important;
 }
 
-/* Potion and flee: same 60px button face, with a slightly larger 70px frame. */
+/* Potion and flee use the same 58px face and 72px frame. */
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section,
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container {
   position: relative !important;
@@ -4727,8 +4696,8 @@ box-shadow:
   position: absolute !important;
   left: 50% !important;
   top: 50% !important;
-  width: 70px !important;
-  height: 70px !important;
+  width: 72px !important;
+  height: 72px !important;
   transform: translate(-50%, -50%) !important;
   background: var(--combat-round-frame) center / 100% 100% no-repeat !important;
   pointer-events: none !important;
@@ -4738,27 +4707,37 @@ box-shadow:
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
   position: relative !important;
   z-index: 2 !important;
-  width: 60px !important;
-  height: 60px !important;
-  min-width: 60px !important;
-  min-height: 60px !important;
-  max-width: 60px !important;
-  max-height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
   box-sizing: border-box !important;
+  padding: 0 !important;
   border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 28%, #76501d, #17100a 76%) !important;
   background-image: none !important;
+  box-shadow: none !important;
 }
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
-  flex: 0 0 60px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 35% 28%, #76501d, #17100a 76%) !important;
+  flex: 0 0 58px !important;
 }
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 35% 28%, #76501d, #17100a 76%) !important;
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 78% !important;
+  height: 78% !important;
+  object-fit: contain !important;
 }
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img,
 .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
   position: relative !important;
   z-index: 3 !important;
+  max-width: 76% !important;
+  max-height: 76% !important;
+  object-fit: contain !important;
 }
