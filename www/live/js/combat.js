@@ -411,10 +411,13 @@ function renderPlayerAvatar() {
     ? "body-for-2h.png"
     : "body-for-1h.png";
   
-  const armorType = armor?.sprite ?? "chestplate.png";
+  // Combat avatar layers use the base equipment appearance, not the
+  // rarity-specific inventory icon (legendary items have img/items/ assets).
+  const armorAvatarSprite = getAvatarLayerSprite(armor) || "chestplate.png";
+  const armorType = armorAvatarSprite.replace(/\.png$/i, "");
   
   const handsFile =
-    `hands-for-${is2H ? "2h" : "1h"}-${armorType}`;
+    `hands-for-${is2H ? "2h" : "1h"}-${armorType}.png`;
   
   const playerBody = document.getElementById("player-body");
   const playerHead = document.getElementById("player-head");
@@ -439,22 +442,47 @@ function renderPlayerAvatar() {
   
 }
 
+function getAvatarLayerSprite(item) {
+  if (!item) return null;
+
+  // baseName is the equipment subtype (e.g. plate_armor); assignSprite()
+  // maps it to the shared avatar layer (e.g. plate-armor.png).
+  const baseName = item.baseName || item.nameData?.base;
+  if (baseName && typeof assignSprite === "function") {
+    return assignSprite(baseName);
+  }
+
+  // Compatibility fallback for older non-legendary saves.
+  if (item.klasa !== "legendary" && item.sprite) {
+    return item.sprite;
+  }
+
+  return null;
+}
+
 function renderLayer(id, item){
-    const img = document.getElementById(id);
+  const img = document.getElementById(id);
+  if (!img) return;
 
-    if(!item){
-        img.style.display="none";
-      //  console.log(`return renderLayer`, item);
-        return;
-    }
-    
-   const basePath = `img/avatar/`;
+  if (!item) {
+    img.style.display = "none";
+    return;
+  }
 
-    //console.log(`renderLayer`, item.sprite);
-  
-    img.style.display="";
+  const avatarSprite = getAvatarLayerSprite(item);
+  const resolvedUrl = avatarSprite
+    ? assetManager.getResolvedAsset(`img/avatar/${avatarSprite}`)
+    : null;
 
-    img.src = assetManager.getResolvedAsset(basePath + item.sprite);
+  // Never assign an unresolved asset (which becomes a request to /undefined).
+  if (!resolvedUrl) {
+    img.removeAttribute("src");
+    img.style.display = "none";
+    return;
+  }
+
+  img.style.display = "";
+  img.src = resolvedUrl;
 }
 
 
