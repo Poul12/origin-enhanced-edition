@@ -1170,7 +1170,8 @@ function getLegendaryId(subtype) {
 const spriteMap = {
   'short_sword': 'short-sword',
   'long_sword': 'long-sword',
- // 'great_sword': 'great-sword',
+  'great_sword': 'great-sword',
+  'hammer': 'hammer',
   'double_axe': 'double-axe',
   'spear': 'spear',
   'axe': 'axe',
