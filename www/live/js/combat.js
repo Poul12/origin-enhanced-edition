@@ -369,8 +369,9 @@ function renderPlayerCombatSlot(enemy){
   
     const bg = document.getElementById("player-slot-bg");
 
-    bg.src = assetManager.getResolvedAsset(
-        `img/backgrounds/${backgroundMap[gameState.world.currentLocation]}`
+    setResolvedCombatImage(
+      bg,
+      `img/backgrounds/${backgroundMap[gameState.world.currentLocation]}`
     );
     bg.style.marginTop = "15px";
   
@@ -383,12 +384,23 @@ function renderPlayerCombatSlot(enemy){
     const playerFrame = document.getElementById("player-frame");
 
     playerFrame.alt = `Player Frame`;
-    playerFrame.src = assetManager.getResolvedAsset(`img/frames/explore-frame.png`);
+    setResolvedCombatImage(playerFrame, "img/frames/explore-frame.png");
   
     renderPlayerHealth();
     //renderPlayerCooldown();
   
     renderPlayerAvatar();
+}
+
+function setResolvedCombatImage(img, path) {
+  if (!img) return false;
+  const resolvedUrl = path ? assetManager.getResolvedAsset(path) : null;
+  if (!resolvedUrl) {
+    img.removeAttribute("src");
+    return false;
+  }
+  img.src = resolvedUrl;
+  return true;
 }
 
 function renderPlayerAvatar() {
@@ -423,9 +435,9 @@ function renderPlayerAvatar() {
   const playerHead = document.getElementById("player-head");
   const playerHands = document.getElementById("player-hands");
 
-  playerBody.src = assetManager.getResolvedAsset(basePath + bodyFile);
-  playerHead.src = assetManager.getResolvedAsset("img/avatar/head.png");
-  playerHands.src = assetManager.getResolvedAsset(basePath + handsFile);
+  setResolvedCombatImage(playerBody, basePath + bodyFile);
+  setResolvedCombatImage(playerHead, "img/avatar/head.png");
+  setResolvedCombatImage(playerHands, basePath + handsFile);
 
   playerHead.style.display = helmet ? "none" : "";
 
@@ -489,7 +501,7 @@ function renderLayer(id, item){
 function vsSymbolAnimationShow() {
     const vsSymbol = document.getElementById("vs-symbol");
 
-    vsSymbol.src = assetManager.getResolvedAsset("img/exploring-slots/vs-symbol-combat.png");
+    setResolvedCombatImage(vsSymbol, "img/exploring-slots/vs-symbol-combat.png");
   
     //vsSymbol.classList.remove("vs-enter");
     void vsSymbol.offsetWidth;
@@ -591,6 +603,9 @@ function renderCombatPotionButton() {
     ? "img/items/medium-heal-potion.png"
     : "img/items/medium-empty-potion.png";
   const imageUrl = assetManager.getResolvedAsset(imagePath);
+  const imageMarkup = imageUrl
+    ? `<img src="${imageUrl}" alt="Mikstura" />`
+    : "";
   const potion = hasPotion ? potions[firstIndex] : null;
   const title = hasPotion ? (potion.id || "heal_potion") : "Brak mikstury";
   const action = hasPotion ? `onclick="usePotion(${firstIndex})"` : "disabled";
@@ -605,7 +620,7 @@ function renderCombatPotionButton() {
       ${action}
     >
       <img class="round-control-frame utility-control-frame" src="${assetManager.getResolvedAsset("img/frames/round-icon-frame.png")}" alt="" aria-hidden="true" />
-      <img src="${imageUrl}" alt="Mikstura" />
+      ${imageMarkup}
       <span class="combat-potion-count">${potionCount}</span>
     </button>
   `;
@@ -709,9 +724,9 @@ function renderCombat(renderPotion = false) {
       <div class="attack-row combat-action-row">
         <div class="attack-slot action-slot-left">
           <div class="attack-wrapper left" id="left-hand" data-action="block">
-            <img class="round-control-frame action-control-frame" src="${roundFrameUrl}" alt="" aria-hidden="true" />
+${roundFrameUrl ? `<img class="round-control-frame action-control-frame" src="${roundFrameUrl}" alt="" aria-hidden="true" />` : ""}
             <button class="attack-button" id="attack-left">
-              <img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Atak Lewa Ręka" />
+${shieldUrl ? `<img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt="Atak Lewa Ręka" />` : ""}
               <span class="block-cooldown-overlay"></span>
               <div class="lock-overlay"></div>
             </button>
@@ -739,7 +754,7 @@ function renderCombat(renderPotion = false) {
             </div>
             <img class="round-control-frame action-control-frame" src="${roundFrameUrl}" alt="" aria-hidden="true" />
             <button class="attack-button" id="attack-button">
-              <img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Atak Prawa Ręka" />
+${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt="Atak Prawa Ręka" />` : ""}
               <div class="cooldown-overlay"></div>
               <div class="lock-overlay"></div>
             </button>
@@ -837,13 +852,13 @@ function renderCombat(renderPotion = false) {
       <div class="enemy-stat-group">
         <div class="enemy-stat-block" data-stat="enemy-hpstat">
           <div class="enemy-stat-icon">
-            <img src="${hpIconUrl}" alt="HP" class="stat-img" />
+            ${hpIconUrl ? `<img src="${hpIconUrl}" alt="HP" class="stat-img" />` : ""}
           </div>
           <div class="enemy-stat-main">${formatStat(enemy.maxHp)}</div>
         </div>
         <div class="enemy-stat-block" data-stat="enemy-dmgstat">
           <div class="enemy-stat-icon">
-            <img src="${dmgIconUrl}" alt="DMG" class="stat-img" />
+            ${dmgIconUrl ? `<img src="${dmgIconUrl}" alt="DMG" class="stat-img" />` : ""}
           </div>
           <div class="enemy-stat-main">${formatStat(enemy.dmg)}</div>
         </div>
@@ -1393,14 +1408,14 @@ function setupFleeButton() {
     const fleeIconUrl = assetManager.getResolvedAsset("img/buttons/flee-icon.png");
     const fleeIcon = document.createElement("img");
     fleeIcon.className = "flee-icon";
-    fleeIcon.src = `${fleeIconUrl}`;
+    if (fleeIconUrl) fleeIcon.src = fleeIconUrl;
     fleeBtn.appendChild(fleeIcon);
   }
 
   if (!fleeBtn.querySelector(".round-control-frame")) {
     const frame = document.createElement("img");
     frame.className = "round-control-frame utility-control-frame";
-    frame.src = assetManager.getResolvedAsset("img/frames/round-icon-frame.png");
+    setResolvedCombatImage(frame, "img/frames/round-icon-frame.png");
     frame.alt = "";
     frame.setAttribute("aria-hidden", "true");
     fleeBtn.appendChild(frame);
