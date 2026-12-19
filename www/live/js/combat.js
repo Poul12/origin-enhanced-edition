@@ -619,7 +619,9 @@ function renderCombatPotionButton() {
       aria-label="Mikstury: ${potionCount}"
       ${action}
     >
-      <img class="round-control-frame utility-control-frame" src="${assetManager.getResolvedAsset("img/frames/round-icon-frame.png")}" alt="" aria-hidden="true" />
+      ${assetManager.getResolvedAsset("img/frames/round-icon-frame.png")
+        ? `<img class="round-control-frame utility-control-frame" src="${assetManager.getResolvedAsset("img/frames/round-icon-frame.png")}" alt="" aria-hidden="true" />`
+        : ""}
       ${imageMarkup}
       <span class="combat-potion-count">${potionCount}</span>
     </button>
