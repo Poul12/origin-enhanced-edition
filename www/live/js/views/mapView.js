@@ -507,7 +507,14 @@ async function renderMapView(options = {}) {
       //await assetManager.preloadAssets(ITEMS_ASSETS);
     }
 
-    //await assetManager.preloadAssets(MAP_ASSETS);
+    const mapViewAssetPaths = [...MAP_ASSETS];
+    app.querySelectorAll("[data-src]").forEach(img => {
+      const path = img.getAttribute("data-src");
+      if (!path) return;
+      if (gameState.world.mode !== "expedition" && path.startsWith("img/icons/expedition-")) return;
+      mapViewAssetPaths.push(path);
+    });
+    await assetManager.preloadAssets([...new Set(mapViewAssetPaths)]);
 
     if (gameState.world.mode === "expedition") {
       await assetManager.preloadAssets(EXPEDITION_ASSETS);
@@ -693,11 +700,22 @@ function handleMapResize() {
   });
 }*/
 
-function loadMapAssets() {
-  document.querySelectorAll("[data-src]").forEach(img => {
+function loadMapAssets(root = document) {
+  root.querySelectorAll("[data-src]").forEach(img => {
     const path = img.getAttribute("data-src");
-    //img.src = img.dataset.resolvedSrc;
-    img.src = assetManager.getResolvedAsset(path);
+    if (!path) return;
+    if (gameState.world.mode !== "expedition" && path.startsWith("img/icons/expedition-")) {
+      img.removeAttribute("src");
+      return;
+    }
+
+    const resolvedUrl = assetManager.getResolvedAsset(path);
+    if (!resolvedUrl) {
+      img.removeAttribute("src");
+      return;
+    }
+
+    img.src = resolvedUrl;
   });
 }
 
