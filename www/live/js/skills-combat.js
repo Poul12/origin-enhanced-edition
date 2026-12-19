@@ -304,18 +304,21 @@ function renderSkillButtons(playerLevel, start = 1, end = 6) {
     `;*/
     
     const skillIconUrl = assetManager.getResolvedAsset(skill.icon);
-    
+    const skillIconMarkup = skillIconUrl
+      ? `<img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />`
+      : "";
+
     const cooldownOverlayHTML = `
       <div class="icon-wrapper">
         <div class="skill-icon top" id="top-${skillId}">
-           <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+          ${skillIconMarkup}
         </div>
         <div class="skill-icon base">
-           <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+          ${skillIconMarkup}
         </div>
         <div class="skill-icon fill" id="cd-fill-${skillId}">
           <div class="fill-mask">
-            <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+            ${skillIconMarkup}
           </div>
         </div>
       </div>
@@ -393,20 +396,23 @@ function renderFocusSkillButton(playerLevel) {
   const titleText = `${skill.name} (poziom ${skillLevel})`;
 
   const skillIconUrl = assetManager.getResolvedAsset(skill.icon);
-  
+  const skillIconMarkup = skillIconUrl
+    ? `<img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />`
+    : "";
+
   const cooldownOverlayHTML = `
     <div class="icon-wrapper">
       <div class="skill-icon top" id="top-${skillId}">
-        <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+        ${skillIconMarkup}
       </div>
 
       <div class="skill-icon base">
-        <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+        ${skillIconMarkup}
       </div>
 
       <div class="skill-icon fill" id="cd-fill-${skillId}">
         <div class="fill-mask">
-          <img src="${skillIconUrl}" alt="${skill.name}" class="skill-icon-img" />
+          ${skillIconMarkup}
         </div>
       </div>
     </div>
