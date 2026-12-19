@@ -4879,3 +4879,53 @@ box-shadow:
   position: relative !important;
   z-index: 2 !important;
 }
+
+
+/* Combat control follow-up: isolate rarity effects and unify footer control sizing. */
+/* Epic/Legendary item-label effects must not turn round action buttons into
+   absolutely positioned rarity labels or add vertical beam pseudo-elements. */
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic,
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary {
+  position: relative !important;
+  z-index: 1 !important;
+  font-weight: normal !important;
+  text-shadow: none !important;
+}
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic::before,
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic::after,
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary::before,
+#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Footer frame is visible behind a transparent button face; both controls
+   share the same 58px hit area and 72px decorative frame. */
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section::before,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
+  z-index: 1 !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  z-index: 2 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button > img:not(.round-control-frame) {
+  width: 84% !important;
+  height: 84% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
+  display: block !important;
+  width: 84% !important;
+  height: 84% !important;
+  max-width: 84% !important;
+  max-height: 84% !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
