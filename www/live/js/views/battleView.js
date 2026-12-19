@@ -556,6 +556,60 @@ function getCurrentCombatSkillIconPaths() {
   return [...new Set(paths)];
 }
 
+function getCurrentCombatVisualAssetPaths() {
+  const equipment = gameState.char?.equipment || {};
+  const paths = [];
+
+  for (const item of [equipment.weapon, equipment.shield]) {
+    if (typeof item?.sprite === "string" && item.sprite.trim()) {
+      paths.push(`img/items/${item.sprite}`);
+    }
+  }
+
+  const weapon = equipment.weapon;
+  const armorAvatarSprite = getAvatarLayerSprite(equipment.armor) || "chestplate.png";
+  const armorType = armorAvatarSprite.replace(/\\.png$/i, "");
+  const is2H = !!weapon?.twoHanded;
+
+  paths.push(
+    `img/avatar/${is2H ? "body-for-2h.png" : "body-for-1h.png"}`,
+    "img/avatar/head.png",
+    `img/avatar/hands-for-${is2H ? "2h" : "1h"}-${armorType}.png`
+  );
+
+  for (const item of [
+    equipment.helmet,
+    equipment.armor,
+    equipment.boots,
+    equipment.pants,
+    equipment.gloves,
+    equipment.bracers,
+    equipment.shoulder
+  ]) {
+    const sprite = getAvatarLayerSprite(item);
+    if (sprite) paths.push(`img/avatar/${sprite}`);
+  }
+
+  const background = backgroundMap?.[gameState.world.currentLocation];
+  if (typeof background === "string" && background.trim()) {
+    paths.push(`img/backgrounds/${background}`);
+  }
+
+  return [...new Set(paths)];
+}
+
+function getBattleViewDataSrcPaths(root) {
+  return [...new Set(
+    [...root.querySelectorAll("[data-src]")]
+      .map(img => img.getAttribute("data-src"))
+      .filter(path =>
+        typeof path === "string" &&
+        path.trim() &&
+        !path.startsWith("img/icons/expedition-")
+      )
+  )];
+}
+
 async function renderFirstBattleView() {
     
   return (async () => {
@@ -569,7 +623,12 @@ async function renderFirstBattleView() {
     await assetManager.preloadAssets(COMBAT_ASSETS);
     await assetManager.preloadAssets(ENEMY_ASSETS);
     await assetManager.preloadAssets(STORY_ASSETS);
+    await assetManager.preloadAssets(HUD_ASSETS);
     await assetManager.preloadAssets(getCurrentCombatSkillIconPaths());
+    await assetManager.preloadAssets([
+      ...getBattleViewDataSrcPaths(app),
+      ...getCurrentCombatVisualAssetPaths()
+    ]);
 
     //loadPlayerSkills();
     
@@ -628,7 +687,12 @@ async function renderBattleView() {
       await traceBattleStage("combat-assets", () => assetManager.preloadAssets(COMBAT_ASSETS));
       await traceBattleStage("enemy-assets", () => assetManager.preloadAssets(ENEMY_ASSETS));
       await traceBattleStage("story-assets", () => assetManager.preloadAssets(STORY_ASSETS));
+      await traceBattleStage("hud-assets", () => assetManager.preloadAssets(HUD_ASSETS));
       await traceBattleStage("combat-skill-icons", () => assetManager.preloadAssets(getCurrentCombatSkillIconPaths()));
+      await traceBattleStage("combat-visual-assets", () => assetManager.preloadAssets([
+        ...getBattleViewDataSrcPaths(app),
+        ...getCurrentCombatVisualAssetPaths()
+      ]));
 
       await traceBattleStage("init-battle-view", () => initBattleView());
       await traceBattleStage("wait-for-images", () => waitForImages(app));
@@ -753,10 +817,21 @@ function initBattleView() {
   checkIsStepBeforeMiniboss();
 }
 
-function loadCombatAssets() {
-  document.querySelectorAll("[data-src]").forEach(img => {
+function loadCombatAssets(root = document) {
+  root.querySelectorAll("[data-src]").forEach(img => {
     const path = img.getAttribute("data-src");
-    img.src = assetManager.getResolvedAsset(path);
+    if (!path || path.startsWith("img/icons/expedition-")) {
+      img.removeAttribute("src");
+      return;
+    }
+
+    const resolvedUrl = assetManager.getResolvedAsset(path);
+    if (!resolvedUrl) {
+      img.removeAttribute("src");
+      return;
+    }
+
+    img.src = resolvedUrl;
   });
 }
 
