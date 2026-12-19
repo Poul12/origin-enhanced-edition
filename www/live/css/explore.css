@@ -4830,3 +4830,52 @@ box-shadow:
   max-height: 76% !important;
   object-fit: contain !important;
 }
+
+
+/* Fix: use the CSS pseudo-element frames only. The legacy <img> frame
+   elements were painted above the button faces and obscured their icons. */
+#battle-view .attack-dialog-box .round-control-frame {
+  display: none !important;
+}
+
+/* Keep the button face and its artwork above the decorative frame. */
+#battle-view .attack-dialog-box .combat-action-row .attack-wrapper {
+  isolation: isolate !important;
+}
+#battle-view .attack-dialog-box .combat-action-row .attack-wrapper::before {
+  z-index: 0 !important;
+}
+#battle-view .attack-dialog-box .combat-action-row .attack-button {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#battle-view .attack-dialog-box .combat-action-row .attack-button .shield-icon {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Footer controls: the pseudo-element frame stays behind the button face. */
+#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section,
+#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container {
+  isolation: isolate !important;
+}
+#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section::before,
+#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
+  z-index: 0 !important;
+}
+#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
+#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img:not(.round-control-frame) {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 86% !important;
+  height: 86% !important;
+  object-fit: contain !important;
+}
+#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
+  position: relative !important;
+  z-index: 2 !important;
+}
