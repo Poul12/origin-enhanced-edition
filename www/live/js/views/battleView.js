@@ -605,7 +605,7 @@ function getBattleViewDataSrcPaths(root) {
       .filter(path =>
         typeof path === "string" &&
         path.trim() &&
-        !path.startsWith("img/icons/expedition-")
+        (gameState.world.mode === "expedition" || !path.startsWith("img/icons/expedition-"))
       )
   )];
 }
@@ -820,7 +820,7 @@ function initBattleView() {
 function loadCombatAssets(root = document) {
   root.querySelectorAll("[data-src]").forEach(img => {
     const path = img.getAttribute("data-src");
-    if (!path || path.startsWith("img/icons/expedition-")) {
+    if (!path || (gameState.world.mode !== "expedition" && path.startsWith("img/icons/expedition-"))) {
       img.removeAttribute("src");
       return;
     }
