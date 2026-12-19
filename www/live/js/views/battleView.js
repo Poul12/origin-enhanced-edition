@@ -541,6 +541,21 @@ function getBattleTemplate() {
   app.classList.remove("view-hidden");
 }*/
 
+function getCurrentCombatSkillIconPaths() {
+  const weaponStyle = getCurrentWeaponStyle();
+  const assignedSkills = gameState.combat.skills?.assignedSkills?.[weaponStyle] || {};
+  const paths = Object.values(assignedSkills)
+    .map(skillId => SKILLS_DATABASE[skillId]?.icon)
+    .filter(path => typeof path === "string" && path.trim());
+
+  const focusIcon = SKILLS_DATABASE.focus?.icon;
+  if (typeof focusIcon === "string" && focusIcon.trim()) {
+    paths.push(focusIcon);
+  }
+
+  return [...new Set(paths)];
+}
+
 async function renderFirstBattleView() {
     
   return (async () => {
@@ -554,6 +569,7 @@ async function renderFirstBattleView() {
     await assetManager.preloadAssets(COMBAT_ASSETS);
     await assetManager.preloadAssets(ENEMY_ASSETS);
     await assetManager.preloadAssets(STORY_ASSETS);
+    await assetManager.preloadAssets(getCurrentCombatSkillIconPaths());
 
     //loadPlayerSkills();
     
@@ -612,6 +628,7 @@ async function renderBattleView() {
       await traceBattleStage("combat-assets", () => assetManager.preloadAssets(COMBAT_ASSETS));
       await traceBattleStage("enemy-assets", () => assetManager.preloadAssets(ENEMY_ASSETS));
       await traceBattleStage("story-assets", () => assetManager.preloadAssets(STORY_ASSETS));
+      await traceBattleStage("combat-skill-icons", () => assetManager.preloadAssets(getCurrentCombatSkillIconPaths()));
 
       await traceBattleStage("init-battle-view", () => initBattleView());
       await traceBattleStage("wait-for-images", () => waitForImages(app));
