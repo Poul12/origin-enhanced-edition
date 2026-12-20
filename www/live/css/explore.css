@@ -4929,3 +4929,77 @@ box-shadow:
   object-fit: contain !important;
   object-position: center center !important;
 }
+
+
+/* Combat UI refinement: explicit rarity fills and centered inner artwork. */
+/* Target the actual combat dialog IDs: epic/legendary also have global
+   item-label effects, so explicitly restore button layout and face fills. */
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-epic,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-epic {
+  position: relative !important;
+  background: radial-gradient(circle at 50% 32%, rgba(224,145,255,.34), transparent 62%),
+              linear-gradient(145deg, #91439a 0%, #4d2058 54%, #1c1025 100%) !important;
+  border: 1px solid #d78aef !important;
+  box-shadow: inset 0 0 8px rgba(20,5,25,.75), 0 0 10px rgba(166,76,166,.45) !important;
+}
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-legendary,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-legendary {
+  position: relative !important;
+  background: radial-gradient(circle at 50% 32%, rgba(255,190,95,.4), transparent 62%),
+              linear-gradient(145deg, #c16a16 0%, #71330a 54%, #281204 100%) !important;
+  border: 1px solid #ffc16a !important;
+  box-shadow: inset 0 0 8px rgba(35,12,0,.75), 0 0 11px rgba(255,157,47,.5) !important;
+}
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-epic::before,
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-epic::after,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-epic::before,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-epic::after,
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-legendary::before,
+#battle-view #attack-dialog-box #attack-left.attack-button.rarity-legendary::after,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-legendary::before,
+#battle-view #attack-dialog-box #attack-button.attack-button.rarity-legendary::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Weapon/shield artwork contains its own decorative edge. Reduce it slightly
+   so it sits inside the round-control frame without competing with it. */
+#battle-view #attack-dialog-box .combat-action-row .attack-button .shield-icon {
+  display: block !important;
+  width: 68% !important;
+  height: 68% !important;
+  max-width: 68% !important;
+  max-height: 68% !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Footer artwork: smaller potion, and centered flee/shrine symbols. */
+#battle-view #attack-dialog-box .combat-potion-button > img:not(.round-control-frame) {
+  width: 64% !important;
+  height: 64% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+#battle-view #attack-dialog-box #attack-center-container .slot-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#battle-view #attack-dialog-box #attack-center-container .slot-button .flee-icon,
+#battle-view #attack-dialog-box #attack-center-container .slot-button > img:not(.round-control-frame) {
+  display: block !important;
+  width: 68% !important;
+  height: 68% !important;
+  max-width: 68% !important;
+  max-height: 68% !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+#battle-view #attack-dialog-box #attack-center-container .slot-button {
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 68% 68% !important;
+}
