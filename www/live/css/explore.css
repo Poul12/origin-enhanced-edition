@@ -4772,74 +4772,20 @@ box-shadow:
   transform: scale(.8) !important;
 }
 
-/* Potion and flee use the same 58px face and 72px frame. */
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section,
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: visible !important;
-}
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section::before,
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 50% !important;
-  top: 50% !important;
-  width: 72px !important;
-  height: 72px !important;
-  transform: translate(-50%, -50%) !important;
-  background: var(--combat-round-frame) center / 100% 100% no-repeat !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-}
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  position: relative !important;
-  z-index: 2 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 58px !important;
-  height: 58px !important;
-  min-width: 58px !important;
-  min-height: 58px !important;
-  max-width: 58px !important;
-  max-height: 58px !important;
-  box-sizing: border-box !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 35% 28%, #76501d, #17100a 76%) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button {
-  flex: 0 0 58px !important;
-}
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img {
-  position: relative !important;
-  z-index: 3 !important;
-  width: 78% !important;
-  height: 78% !important;
-  object-fit: contain !important;
-}
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
-  position: relative !important;
-  z-index: 3 !important;
-  max-width: 76% !important;
-  max-height: 76% !important;
-  object-fit: contain !important;
-}
 
+/* Consolidated combat control styling.
+   One decorative frame layer, one button face layer, and one artwork layer.
+   Keep the hit areas and layout dimensions unchanged. */
 
-/* Fix: use the CSS pseudo-element frames only. The legacy <img> frame
-   elements were painted above the button faces and obscured their icons. */
+/* Legacy frame images are not used: the CSS frame is the only outer frame. */
 #battle-view .attack-dialog-box .round-control-frame {
   display: none !important;
 }
 
-/* Keep the button face and its artwork above the decorative frame. */
+/* Weapon and shield controls: rarity background stays on the button face.
+   The icon artwork is clipped to remove its own square decorative tile edge. */
 #battle-view .attack-dialog-box .combat-action-row .attack-wrapper {
+  position: relative !important;
   isolation: isolate !important;
 }
 #battle-view .attack-dialog-box .combat-action-row .attack-wrapper::before {
@@ -4852,88 +4798,20 @@ box-shadow:
 #battle-view .attack-dialog-box .combat-action-row .attack-button .shield-icon {
   position: relative !important;
   z-index: 2 !important;
-}
-
-/* Footer controls: the pseudo-element frame stays behind the button face. */
-#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section,
-#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container {
-  isolation: isolate !important;
-}
-#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section::before,
-#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
-  z-index: 0 !important;
-}
-#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button,
-#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  position: relative !important;
-  z-index: 1 !important;
-}
-#battle-view .attack-dialog-box > .combat-bottom-row > .potions-section .combat-potion-button img:not(.round-control-frame) {
-  position: relative !important;
-  z-index: 2 !important;
-  width: 86% !important;
-  height: 86% !important;
-  object-fit: contain !important;
-}
-#battle-view .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-
-/* Combat control follow-up: isolate rarity effects and unify footer control sizing. */
-/* Epic/Legendary item-label effects must not turn round action buttons into
-   absolutely positioned rarity labels or add vertical beam pseudo-elements. */
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic,
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary {
-  position: relative !important;
-  z-index: 1 !important;
-  font-weight: normal !important;
-  text-shadow: none !important;
-}
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic::before,
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-epic::after,
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary::before,
-#battle-view .attack-dialog-container .combat-action-row .attack-button.rarity-legendary::after {
-  content: none !important;
-  display: none !important;
-}
-
-/* Footer frame is visible behind a transparent button face; both controls
-   share the same 58px hit area and 72px decorative frame. */
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section::before,
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
-  z-index: 1 !important;
-}
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button,
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  z-index: 2 !important;
-  background: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button > img:not(.round-control-frame) {
-  width: 84% !important;
-  height: 84% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-}
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
   display: block !important;
-  width: 84% !important;
-  height: 84% !important;
-  max-width: 84% !important;
-  max-height: 84% !important;
+  width: 76% !important;
+  height: 76% !important;
+  max-width: 76% !important;
+  max-height: 76% !important;
   margin: 0 auto !important;
   object-fit: contain !important;
   object-position: center center !important;
+  clip-path: circle(43% at 50% 50%) !important;
+  transform: none !important;
 }
 
-
-/* Combat UI refinement: explicit rarity fills and centered inner artwork. */
-/* Target the actual combat dialog IDs: epic/legendary also have global
-   item-label effects, so explicitly restore button layout and face fills. */
+/* Epic and Legendary fills: explicitly restore the button face and suppress
+   global rarity pseudo-elements that otherwise cover or replace the artwork. */
 #battle-view #attack-dialog-box #attack-left.attack-button.rarity-epic,
 #battle-view #attack-dialog-box #attack-button.attack-button.rarity-epic {
   position: relative !important;
@@ -4962,113 +4840,82 @@ box-shadow:
   display: none !important;
 }
 
-/* Weapon/shield artwork contains its own decorative edge. Reduce it slightly
-   so it sits inside the round-control frame without competing with it. */
-#battle-view #attack-dialog-box .combat-action-row .attack-button .shield-icon {
-  display: block !important;
-  width: 68% !important;
-  height: 68% !important;
-  max-width: 68% !important;
-  max-height: 68% !important;
-  margin: 0 auto !important;
-  object-fit: contain !important;
-  object-position: center center !important;
+/* Footer controls share a 58px face and a 72px ornamental frame.
+   The frame sits behind the button; artwork and count sit above it. */
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
 }
-
-/* Footer artwork: smaller potion, and centered flee/shrine symbols. */
-#battle-view #attack-dialog-box .combat-potion-button > img:not(.round-control-frame) {
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row > .potions-section::before,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 72px !important;
+  height: 72px !important;
+  transform: translate(-50%, -50%) !important;
+  background: var(--combat-round-frame) center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button {
+  flex: 0 0 58px !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button > img:not(.round-control-frame) {
+  position: relative !important;
+  z-index: 2 !important;
   width: 64% !important;
   height: 64% !important;
   object-fit: contain !important;
   object-position: center center !important;
 }
-#battle-view #attack-dialog-box #attack-center-container .slot-button {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-#battle-view #attack-dialog-box #attack-center-container .slot-button .flee-icon,
-#battle-view #attack-dialog-box #attack-center-container .slot-button > img:not(.round-control-frame) {
-  display: block !important;
-  width: 68% !important;
-  height: 68% !important;
-  max-width: 68% !important;
-  max-height: 68% !important;
-  margin: 0 !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-}
-#battle-view #attack-dialog-box #attack-center-container .slot-button {
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-size: 68% 68% !important;
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row .combat-potion-button .combat-potion-count {
+  z-index: 3 !important;
 }
 
-
-/* Final icon fit: remove embedded item tile edges and enlarge utility artwork. */
-/* Item sprites include their own square/tile edging. Clip that outer tile so
-   the rarity-colored action-button face remains the only visible background. */
-#battle-view #attack-dialog-box .combat-action-row .attack-button .shield-icon {
-  width: 76% !important;
-  height: 76% !important;
-  max-width: 76% !important;
-  max-height: 76% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  clip-path: circle(43% at 50% 50%) !important;
-}
-
-/* Flee artwork: slightly larger, centered within the round frame. */
-#battle-view #attack-dialog-box #attack-center-container .slot-button .flee-icon {
-  width: 82% !important;
-  height: 82% !important;
-  max-width: 82% !important;
-  max-height: 82% !important;
-  object-fit: contain !important;
-  object-position: 50% 50% !important;
-  transform: translate(0, 0) !important;
-}
-
-/* Shrine/start-combat is painted as the slot button background, not an img.
-   Increase it and center it independently of the circular frame. */
-#battle-view #attack-dialog-box #attack-center-container .slot-button:not(:has(.flee-icon)) {
-  background-position: 50% 50% !important;
-  background-size: 84% 84% !important;
-}
-
-
-/* Override transparent-padding in utility icon assets: scale the artwork, not just its box. */
-/* These controls are rendered as a .slot-button inside #attack-center-container.
-   The source PNGs contain substantial transparent margins, so 82%/84% element
-   sizing still leaves the visible artwork undersized. */
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-size: 132% 132% !important;
+/* Flee is a real image element; center it in the face without enlarging past
+   the circular boundary. Start-combat/Shrine is the slot's background image. */
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
   overflow: hidden !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 76% 76% !important;
 }
-.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
   position: absolute !important;
   left: 50% !important;
   top: 50% !important;
-  width: 116% !important;
-  height: 116% !important;
-  max-width: none !important;
-  max-height: none !important;
+  display: block !important;
+  width: 78% !important;
+  height: 78% !important;
+  max-width: 78% !important;
+  max-height: 78% !important;
   margin: 0 !important;
   transform: translate(-50%, -50%) !important;
   object-fit: contain !important;
   object-position: center center !important;
-}
-
-/* Item-action artwork: trim the built-in tile edge while retaining the item
-   silhouette; keep the clipping independent from the button's rarity fill. */
-.attack-dialog-container .attack-dialog-box .combat-action-row .attack-button .shield-icon {
-  clip-path: inset(13% round 50%) !important;
-  transform: scale(1.12) !important;
-  transform-origin: center center !important;
 }
