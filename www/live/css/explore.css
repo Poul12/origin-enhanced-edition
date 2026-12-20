@@ -5003,3 +5003,35 @@ box-shadow:
   background-repeat: no-repeat !important;
   background-size: 68% 68% !important;
 }
+
+
+/* Final icon fit: remove embedded item tile edges and enlarge utility artwork. */
+/* Item sprites include their own square/tile edging. Clip that outer tile so
+   the rarity-colored action-button face remains the only visible background. */
+#battle-view #attack-dialog-box .combat-action-row .attack-button .shield-icon {
+  width: 76% !important;
+  height: 76% !important;
+  max-width: 76% !important;
+  max-height: 76% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  clip-path: circle(43% at 50% 50%) !important;
+}
+
+/* Flee artwork: slightly larger, centered within the round frame. */
+#battle-view #attack-dialog-box #attack-center-container .slot-button .flee-icon {
+  width: 82% !important;
+  height: 82% !important;
+  max-width: 82% !important;
+  max-height: 82% !important;
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+  transform: translate(0, 0) !important;
+}
+
+/* Shrine/start-combat is painted as the slot button background, not an img.
+   Increase it and center it independently of the circular frame. */
+#battle-view #attack-dialog-box #attack-center-container .slot-button:not(:has(.flee-icon)) {
+  background-position: 50% 50% !important;
+  background-size: 84% 84% !important;
+}
