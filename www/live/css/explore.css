@@ -5035,3 +5035,40 @@ box-shadow:
   background-position: 50% 50% !important;
   background-size: 84% 84% !important;
 }
+
+
+/* Override transparent-padding in utility icon assets: scale the artwork, not just its box. */
+/* These controls are rendered as a .slot-button inside #attack-center-container.
+   The source PNGs contain substantial transparent margins, so 82%/84% element
+   sizing still leaves the visible artwork undersized. */
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 132% 132% !important;
+  overflow: hidden !important;
+}
+.attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button .flee-icon {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 116% !important;
+  height: 116% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Item-action artwork: trim the built-in tile edge while retaining the item
+   silhouette; keep the clipping independent from the button's rarity fill. */
+.attack-dialog-container .attack-dialog-box .combat-action-row .attack-button .shield-icon {
+  clip-path: inset(13% round 50%) !important;
+  transform: scale(1.12) !important;
+  transform-origin: center center !important;
+}
