@@ -1407,7 +1407,7 @@ function setupFleeButton() {
 
   // ustaw ikonę
   if (!fleeBtn.querySelector(".flee-icon")) {
-    const fleeIconUrl = assetManager.getResolvedAsset("img/buttons/flee-icon.png");
+    const fleeIconUrl = assetManager.getResolvedAsset("img/icons/flee.png");
     const fleeIcon = document.createElement("img");
     fleeIcon.className = "flee-icon";
     if (fleeIconUrl) fleeIcon.src = fleeIconUrl;
