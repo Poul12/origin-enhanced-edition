@@ -224,10 +224,10 @@ const COMBAT_ASSETS = [
   "img/frames/explore-chest-frame.png",
   "img/frames/explore-shrine-frame.png",
 
-  "img/buttons/start-battle-icon.png",
-  "img/buttons/use-shrine-icon.png",
-  "img/buttons/open-chest-icon.png",
-  "img/buttons/flee-icon.png",
+  "img/icons/flee.png",
+  "img/icons/start-combat.png",
+  "img/icons/chest.png",
+  "img/icons/shrine.png",
   "img/buttons/firecamp-icon.png",
   
   "img/exploring-slots/vs-symbol-combat.png",
