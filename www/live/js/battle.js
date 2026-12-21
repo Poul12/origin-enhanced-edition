@@ -1269,11 +1269,11 @@ if (enemySlot) {
     
      debuffStatsPreview(opt.type, i);
     
-     const startIconUrl = assetManager.getResolvedAsset(`img/buttons/start-battle-icon.png`);
+     const startIconUrl = assetManager.getResolvedAsset(`img/icons/start-combat.png`);
   
      startIcon.className = "start-attack-icon";
      startIcon.id = `action-btn-icon`;
-     //startIcon.src = `${ASSET_BASE}img/buttons/start-battle-icon.png`;
+     //startIcon.src = `${ASSET_BASE}img/icons/start-combat.png`;
      startIcon.src = startIconUrl;
      attackBtn.onclick = (e) => { e.stopPropagation(); startCombat(i); };
      attackBtn.appendChild(startIcon);
@@ -1298,10 +1298,10 @@ if (enemySlot) {
      const shrineIcon = document.createElement("img");
      prayBtn.classList.remove("hidden");
 
-     const shrineIconUrl = assetManager.getResolvedAsset(`img/buttons/use-shrine-icon.png`);
+     const shrineIconUrl = assetManager.getResolvedAsset(`img/icons/shrine.png`);
   
      shrineIcon.className = "use-shrine-icon";
-     //shrineIcon.src = `${ASSET_BASE}img/buttons/use-shrine-icon.png`;
+     //shrineIcon.src = `${ASSET_BASE}img/icons/shrine.png`;
      shrineIcon.src = shrineIconUrl;
      prayBtn.appendChild(shrineIcon);
          
@@ -1318,10 +1318,10 @@ if (enemySlot) {
      const chestIcon = document.createElement("img");
      openBtn.classList.remove("hidden");
        
-     const chestIconUrl = assetManager.getResolvedAsset(`img/buttons/open-chest-icon.png`);
+     const chestIconUrl = assetManager.getResolvedAsset(`img/icons/chest.png`);
   
      chestIcon.className = "open-chest-icon";
-     //chestIcon.src = `${ASSET_BASE}img/buttons/open-chest-icon.png`;
+     //chestIcon.src = `${ASSET_BASE}img/icons/chest.png`;
      chestIcon.src = chestIconUrl;
      openBtn.appendChild(chestIcon);
        
