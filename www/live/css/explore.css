@@ -5365,3 +5365,37 @@ box-shadow:
   z-index: 2 !important;
   pointer-events: none !important;
 }
+
+/* Final utility-icon positioning: center each sprite by equal auto margins.
+   This replaces the earlier translate-based rules, including legacy Y offsets. */
+#battle-view #attack-center-container .slot-button[id^="slot-attack-button-"] {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+#battle-view #attack-center-container .slot-button[id^="slot-attack-button-"] > img.flee-icon,
+#battle-view #attack-center-container .slot-button[id^="slot-attack-button-"] > img.start-attack-icon,
+#battle-view #attack-center-container .slot-button[id^="slot-attack-button-"] > img.open-chest-icon,
+#battle-view #attack-center-container .slot-button[id^="slot-attack-button-"] > img.use-shrine-icon {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 68% !important;
+  height: 68% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 68% !important;
+  max-height: 68% !important;
+  margin: auto !important;
+  padding: 0 !important;
+  transform: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
