@@ -5282,9 +5282,8 @@ box-shadow:
   max-height: 56% !important;
 }
 
-/* Authoritative utility artwork sizing and optical centering.
-   The 58px button face and 72px ornamental frame remain unchanged.
-   A small left correction compensates for the visual weight of the sprite artwork. */
+/* Final utility artwork sizing.
+   Keep the button faces and ornamental frames unchanged; adjust only the sprites. */
 #battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button {
   position: relative !important;
   overflow: hidden !important;
@@ -5301,10 +5300,10 @@ box-shadow:
   top: 50% !important;
   right: auto !important;
   bottom: auto !important;
-  width: 64% !important;
-  height: 64% !important;
-  max-width: 64% !important;
-  max-height: 64% !important;
+  width: 68% !important;
+  height: 68% !important;
+  max-width: 68% !important;
+  max-height: 68% !important;
   min-width: 0 !important;
   min-height: 0 !important;
   margin: 0 !important;
@@ -5320,10 +5319,16 @@ box-shadow:
   z-index: 2 !important;
   pointer-events: none !important;
 }
-#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.start-attack-icon,
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.start-attack-icon {
+  width: 64% !important;
+  height: 64% !important;
+  max-width: 64% !important;
+  max-height: 64% !important;
+}
 #battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.use-shrine-icon {
-  width: 56% !important;
-  height: 56% !important;
-  max-width: 56% !important;
-  max-height: 56% !important;
+  left: 50% !important;
+  width: 64% !important;
+  height: 64% !important;
+  max-width: 64% !important;
+  max-height: 64% !important;
 }
