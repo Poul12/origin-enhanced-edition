@@ -5329,3 +5329,39 @@ box-shadow:
   background-size: 66% 66% !important;
   background-position: center center !important;
 }
+
+
+/* SLOT ACTION ICONS — center artwork in every generated slot action button */
+#battle-view .slot-button[id^="slot-attack-button-"] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+#battle-view .slot-button[id^="slot-attack-button-"] > img.flee-icon,
+#battle-view .slot-button[id^="slot-attack-button-"] > img.start-attack-icon,
+#battle-view .slot-button[id^="slot-attack-button-"] > img.use-shrine-icon,
+#battle-view .slot-button[id^="slot-attack-button-"] > img.open-chest-icon {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  display: block !important;
+  width: 68% !important;
+  height: 68% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 68% !important;
+  max-height: 68% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
