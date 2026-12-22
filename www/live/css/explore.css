@@ -5399,3 +5399,48 @@ box-shadow:
   z-index: 2 !important;
   pointer-events: none !important;
 }
+
+/* Utility icon optical alignment — target the dialog directly (not #battle-view),
+   because the attack controls are mounted in the dialog subtree. */
+#attack-dialog-box #attack-center-container .slot-button {
+  position: relative !important;
+}
+#attack-dialog-box #attack-center-container .slot-button > img.flee-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.start-attack-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.start-combat-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.open-chest-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.chest-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.use-shrine-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.shrine-icon {
+  position: absolute !important;
+  left: calc(50% - 3px) !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 64% !important;
+  height: 64% !important;
+  max-width: 64% !important;
+  max-height: 64% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  pointer-events: none !important;
+}
+#attack-dialog-box #attack-center-container .slot-button > img.start-attack-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.start-combat-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.use-shrine-icon,
+#attack-dialog-box #attack-center-container .slot-button > img.shrine-icon {
+  width: 58% !important;
+  height: 58% !important;
+  max-width: 58% !important;
+  max-height: 58% !important;
+}
