@@ -1151,7 +1151,7 @@ function renderOptions() {
   
   if (!world.inCombat && world.selectedSlotIndex !== null) {
     updateExplorationTargetPanel(world.selectedSlotIndex);
-  } else if (!world.inCombat) {
+  } else {
     document.getElementById("exploration-target-panel")?.classList.add("hidden");
   }
 
