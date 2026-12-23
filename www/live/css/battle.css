@@ -4374,3 +4374,97 @@ box-shadow:
     font-size: 9px !important;
   }
 }
+
+
+/* World-scene visual correction pass: remove the legacy card surface,
+   bring sprites closer to the navigation rail, and ground their feet. */
+#combat-slots.world-scene-layout {
+  margin-top: -34px !important;
+}
+
+#combat-slots.world-scene-layout #player-combat-slot {
+  left: -5% !important;
+  width: 32% !important;
+  height: 68% !important;
+}
+
+#combat-slots.world-scene-layout #player-combat-slot .player-shadow {
+  bottom: 0 !important;
+  width: 88% !important;
+  height: 25px !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.98) 0%, rgba(0,0,0,.78) 42%, rgba(0,0,0,0) 82%) !important;
+  filter: blur(6px) !important;
+  opacity: 1 !important;
+}
+
+#combat-slots.world-scene-layout .explore-slot {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#combat-slots.world-scene-layout .explore-slot.world-selected {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#combat-slots.world-scene-layout .slot-bg,
+#combat-slots.world-scene-layout .slot-chest-bg,
+#combat-slots.world-scene-layout .slot-frame {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+#combat-slots.world-scene-layout .enemy-slot,
+#combat-slots.world-scene-layout .npc-slot {
+  bottom: -4% !important;
+  height: 100% !important;
+  max-width: 132% !important;
+  max-height: 108% !important;
+  filter:
+    drop-shadow(0 8px 5px rgba(0,0,0,.68))
+    drop-shadow(0 2px 2px rgba(0,0,0,.82)) !important;
+}
+
+#combat-slots.world-scene-layout .enemy-shadow,
+#combat-slots.world-scene-layout .miniboss-shadow {
+  position: absolute !important;
+  display: block !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 84% !important;
+  height: 24px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.98) 0%, rgba(0,0,0,.78) 38%, rgba(0,0,0,.24) 66%, transparent 84%) !important;
+  filter: blur(5px) !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+#combat-slots.world-scene-layout .explore-slot.world-selected::after {
+  bottom: 5% !important;
+  height: 16px !important;
+}
+
+@media (max-width: 390px) {
+  #combat-slots.world-scene-layout {
+    margin-top: -34px !important;
+  }
+  #combat-slots.world-scene-layout #player-combat-slot {
+    left: -5% !important;
+    width: 32% !important;
+    height: 68% !important;
+  }
+  #combat-slots.world-scene-layout .enemy-shadow,
+  #combat-slots.world-scene-layout .miniboss-shadow {
+    height: 22px !important;
+  }
+}
