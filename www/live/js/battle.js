@@ -509,7 +509,12 @@ function renderOptions() {
 
   const step = world.locationSteps[world.currentStepIndex];
   const root = document.getElementById("explore-options");
+  const sceneRoot = document.getElementById("combat-slots");
   const resources = gameState.resources;
+
+  sceneRoot?.classList.toggle("world-scene-layout", !world.inCombat);
+  root?.classList.toggle("world-scene-options", !world.inCombat);
+  if (!world.inCombat && typeof renderPlayerAvatar === "function") renderPlayerAvatar();
 
   let slotToKeep = null;
   if (world.inCombat && world.selectedSlotIndex !== null) {
@@ -558,10 +563,12 @@ function renderOptions() {
     }
     
     const div = document.createElement("div");
-    div.className = "explore-slot" +
+    div.className = "explore-slot" + (!world.inCombat ? " world-scene-object" : "") +
       (opt.used ? " used" : "") +
       (world.inCombat && i !== world.selectedSlotIndex ? " disabled faded " : "");
     div.dataset.index = i;
+    div.dataset.objectType = opt.type;
+    if (!world.inCombat && world.selectedSlotIndex === i) div.classList.add("world-selected");
 
     div.onclick = () => slotClicked(i);
     
@@ -800,31 +807,13 @@ function renderOptions() {
         img.style.margin = "0 auto";
         div.appendChild(img);
       
-    }  else if (opt.type === "story_event" && opt.storyEvent){
-        const storyEventUrl = assetManager.getResolvedAsset(`img/exploring-slots/` + opt.storyEvent.sprite);
-
-        const img = document.createElement("img");
-        //img.src = `${ASSET_BASE}img/exploring-slots/` + opt.storyEvent.sprite;
-        img.src = storyEventUrl;
-        img.alt = opt.storyEvent.id;
-        img.className = "enemy-slot";
-        img.id = opt.storyEvent.id;
-      if(opt.storyEvent.boss) {
-          img.style.width = "320px";
-          img.style.height = "150px";
-        } else if (opt.storyEvent.miniboss){
-          img.style.width = "180px";
-          img.style.height = "135px";
-          document.querySelector(`.slot-row`).style.alignItems = `center`;
-          document.querySelector(`.slot-row`).style.justifyContent = `center`;
-          div.style.width = "200px";
-        } else {
-          img.style.width = "80px";
-          img.style.height = "147px";
-        }
-        img.style.display = "block";
-        img.style.margin = "0 auto";
-        div.appendChild(img);
+    } else if (opt.type === "story_event" && opt.storyEvent) {
+      // Story events are intentionally represented by the existing Coming Soon
+      // placeholder until their dedicated world-scene presentation is designed.
+      const placeholder = document.createElement("div");
+      placeholder.className = "world-scene-placeholder";
+      placeholder.textContent = "Coming soon";
+      div.appendChild(placeholder);
     } else if ((opt.type === "mini_boss" || opt.type === `elite`) && opt.enemyData) {
      // console.warn("MINIBOSS");
       const slotBg = document.createElement("img");
@@ -1024,6 +1013,13 @@ function renderOptions() {
       div.appendChild(title);
     }
       
+      if (!world.inCombat && opt.enemyData) {
+        const levelBadge = document.createElement("div");
+        levelBadge.className = "world-scene-level";
+        levelBadge.textContent = "Lv. " + (opt.enemyData.level ?? "—");
+        div.appendChild(levelBadge);
+      }
+
       // Ramka jako osobny element nad slotem
     const frame = document.createElement("img");
     frame.alt = "slot frame";
@@ -1153,10 +1149,83 @@ function renderOptions() {
     root.appendChild(div);
   });
   
+  if (!world.inCombat && world.selectedSlotIndex !== null) {
+    updateExplorationTargetPanel(world.selectedSlotIndex);
+  } else {
+    document.getElementById("exploration-target-panel")?.classList.add("hidden");
+  }
+
   isExploring = true;
   startEnemyUiRegenTick();
 }
 
+
+
+function updateExplorationTargetPanel(index) {
+  const panel = document.getElementById("exploration-target-panel");
+  const option = gameState.world.exploreOptions?.[index];
+  if (!panel || !option) {
+    panel?.classList.add("hidden");
+    return;
+  }
+
+  panel.replaceChildren();
+  panel.classList.remove("hidden");
+
+  const title = document.createElement("div");
+  title.className = "exploration-target-title";
+  const level = document.createElement("span");
+  level.className = "exploration-target-level";
+  const stats = document.createElement("div");
+  stats.className = "exploration-target-stats";
+  const detail = document.createElement("div");
+  detail.className = "exploration-target-detail";
+
+  const addStat = (label, value, className) => {
+    const item = document.createElement("span");
+    item.className = "exploration-target-stat " + className;
+    const caption = document.createElement("small");
+    caption.textContent = label;
+    const amount = document.createElement("strong");
+    amount.textContent = String(value);
+    item.append(caption, amount);
+    stats.appendChild(item);
+  };
+
+  if (option.enemyData) {
+    const enemy = option.enemyData;
+    title.textContent = t(enemy.name);
+    level.textContent = "Lv. " + (enemy.level ?? "—");
+    addStat("HP", formatNumber(Math.max(0, enemy.currentHp)) + " / " + formatNumber(enemy.maxHp), "hp");
+    addStat("DMG", formatNumber(enemy.dmg ?? 0), "dmg");
+    addStat("DEF", formatNumber(enemy.def ?? 0), "def");
+    detail.textContent = enemy.description ? t(enemy.description) : "";
+  } else if (option.chestData) {
+    title.textContent = t(option.chestData.name || "Skrzynia");
+    level.textContent = "OBIEKT";
+    detail.textContent = option.used ? "Skrzynia została już otwarta." : "Możesz otworzyć skrzynię.";
+  } else if (option.shrineData) {
+    title.textContent = t(option.shrineData.name || "Kapliczka");
+    level.textContent = "OBIEKT";
+    detail.textContent = option.used ? "Kapliczka została już użyta." : "Możesz aktywować kapliczkę.";
+  } else if (option.storyEvent) {
+    title.textContent = "Coming soon";
+    level.textContent = "WYDARZENIE";
+    detail.textContent = "Wydarzenie fabularne będzie dostępne później.";
+  } else if (option.npcData) {
+    title.textContent = t(option.npcData.name || "Postać");
+    level.textContent = "NPC";
+  } else {
+    title.textContent = "Nieznany obiekt";
+  }
+
+  const heading = document.createElement("div");
+  heading.className = "exploration-target-heading";
+  heading.append(title, level);
+  panel.append(heading);
+  if (stats.childElementCount) panel.append(stats);
+  if (detail.textContent) panel.append(detail);
+}
 
 // ——— SLOT CLICK ———
 
@@ -1246,6 +1315,10 @@ if (enemySlot) {
   //console.log("sprawdzam opt", i);
     
   world.selectedSlotIndex = i;
+  document.querySelectorAll("#explore-options .explore-slot").forEach((item, index) => {
+    item.classList.toggle("world-selected", index === i);
+  });
+  updateExplorationTargetPanel(i);
   renderCombat();
     
   const attackBtn = document.getElementById(`slot-attack-button-${i}`);

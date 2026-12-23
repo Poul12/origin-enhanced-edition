@@ -296,6 +296,7 @@ function getBattleTemplate() {
   <img id="vs-symbol" class="vs-symbol">
   
   <div id="explore-options" class="slot-row"></div>
+  <div id="exploration-target-panel" class="exploration-target-panel hidden" aria-live="polite"></div>
   
 </div>  
   
