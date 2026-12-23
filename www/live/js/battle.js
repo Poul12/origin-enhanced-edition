@@ -1181,14 +1181,23 @@ function updateExplorationTargetPanel(index) {
   const detail = document.createElement("div");
   detail.className = "exploration-target-detail";
 
-  const addStat = (label, value, className) => {
-    const item = document.createElement("span");
-    item.className = "exploration-target-stat " + className;
-    const caption = document.createElement("small");
-    caption.textContent = label;
-    const amount = document.createElement("strong");
+  const addStat = (statKey, iconName, alt, value) => {
+    const item = document.createElement("div");
+    item.className = "stat-block";
+    item.dataset.stat = statKey;
+
+    const icon = document.createElement("div");
+    icon.className = "stat-icon";
+    const image = document.createElement("img");
+    image.className = "stat-img";
+    image.alt = alt;
+    image.src = assetManager.getResolvedAsset("img/icons/" + iconName + ".png");
+    icon.appendChild(image);
+
+    const amount = document.createElement("span");
+    amount.className = "stat-main";
     amount.textContent = String(value);
-    item.append(caption, amount);
+    item.append(icon, amount);
     stats.appendChild(item);
   };
 
@@ -1196,9 +1205,14 @@ function updateExplorationTargetPanel(index) {
     const enemy = option.enemyData;
     title.textContent = t(enemy.name);
     level.textContent = "Lv. " + (enemy.level ?? "—");
-    addStat("HP", formatNumber(Math.max(0, enemy.currentHp)) + " / " + formatNumber(enemy.maxHp), "hp");
-    addStat("DMG", formatNumber(enemy.dmg ?? 0), "dmg");
-    addStat("DEF", formatNumber(enemy.def ?? 0), "def");
+    addStat(
+      "hpstat",
+      "menu-hp-icon",
+      "HP",
+      formatNumber(Math.max(0, enemy.currentHp)) + " / " + formatNumber(enemy.maxHp)
+    );
+    addStat("dmgstat", "menu-dmg-icon", "DMG", formatNumber(enemy.dmg ?? 0));
+    addStat("defstat", "menu-def-icon", "DEF", formatNumber(enemy.def ?? 0));
     detail.textContent = enemy.description ? t(enemy.description) : "";
   } else if (option.chestData) {
     title.textContent = t(option.chestData.name || "Skrzynia");
