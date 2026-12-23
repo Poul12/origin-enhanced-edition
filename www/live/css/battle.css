@@ -3979,12 +3979,13 @@ box-shadow:
   position: absolute;
   left: 50%;
   bottom: 1%;
-  width: 76%;
-  height: 13px;
+  width: 78%;
+  height: 16px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: rgba(0,0,0,.72);
-  filter: blur(7px);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.92) 0%, rgba(0,0,0,.68) 42%, rgba(0,0,0,0) 78%);
+  filter: blur(5px);
+  opacity: .95;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-avatar {
@@ -4098,12 +4099,18 @@ box-shadow:
   transform: translateX(-50%);
 }
 
-#combat-slots.world-scene-layout .enemy-shadow {
-  bottom: 1%;
-  width: 70%;
-  height: 11px;
+#combat-slots.world-scene-layout .enemy-shadow,
+#combat-slots.world-scene-layout .miniboss-shadow {
+  left: 50%;
+  bottom: 0%;
+  width: 76%;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
   z-index: 2;
-  background: radial-gradient(ellipse, rgba(0,0,0,.75), rgba(0,0,0,0) 72%);
+  opacity: .95;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,0) 80%);
+  filter: blur(5px);
 }
 
 #combat-slots.world-scene-layout .enemy-health-bar,
