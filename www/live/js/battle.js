@@ -1177,7 +1177,7 @@ function updateExplorationTargetPanel(index) {
   const level = document.createElement("span");
   level.className = "exploration-target-level";
   const stats = document.createElement("div");
-  stats.className = "exploration-target-stats";
+  stats.className = "exploration-target-stats top-hud-combat-stats";
   const detail = document.createElement("div");
   detail.className = "exploration-target-detail";
 
