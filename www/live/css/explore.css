@@ -5326,13 +5326,20 @@ box-shadow:
   max-height: 72% !important;
 }
 #battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.start-attack-icon {
-  width: 70% !important;
-  height: 70% !important;
-  max-width: 70% !important;
-  max-height: 70% !important;
+  width: 76% !important;
+  height: 76% !important;
+  max-width: 76% !important;
+  max-height: 76% !important;
+}
+#battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.open-chest-icon {
+  width: 74% !important;
+  height: 74% !important;
+  max-width: 74% !important;
+  max-height: 74% !important;
 }
 #battle-view .attack-dialog-container .attack-dialog-box > .combat-bottom-row #attack-center-container .slot-button > img.use-shrine-icon {
   left: calc(50% - 4px) !important;
+  top: calc(50% - 3px) !important;
   width: 72% !important;
   height: 72% !important;
   max-width: 72% !important;
