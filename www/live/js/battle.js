@@ -810,10 +810,9 @@ function renderOptions() {
     } else if (opt.type === "story_event" && opt.storyEvent) {
       // Story events are intentionally represented by the existing Coming Soon
       // placeholder until their dedicated world-scene presentation is designed.
-      const placeholder = document.createElement("img");
-      placeholder.src = assetManager.getResolvedAsset("img/items/placeholder.png");
-      placeholder.alt = "Coming soon";
+      const placeholder = document.createElement("div");
       placeholder.className = "world-scene-placeholder";
+      placeholder.textContent = "Coming soon";
       div.appendChild(placeholder);
     } else if ((opt.type === "mini_boss" || opt.type === `elite`) && opt.enemyData) {
      // console.warn("MINIBOSS");
