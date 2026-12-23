@@ -4470,93 +4470,123 @@ box-shadow:
 }
 
 
-/* Exploration scene alignment pass: lift the cast, widen the player silhouette,
-   and anchor both shadows to the visible feet. */
+/* Exploration scene refinement: composition, perspective and grounded shadows. */
 #combat-slots.world-scene-layout {
-  margin-top: -52px !important;
+  margin-top: -67px !important;
 }
 
+/* Player: move inward, reduce the oversized silhouette and keep a readable contact shadow. */
 #combat-slots.world-scene-layout #player-combat-slot {
-  left: -5% !important;
+  left: 0% !important;
   bottom: 3% !important;
-  width: 39% !important;
-  height: 78% !important;
+  width: 34% !important;
+  height: 74% !important;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot::after {
-  content: "";
-  position: absolute;
-  left: 55%;
-  bottom: 0;
-  width: 92%;
-  height: 25px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.96) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,0) 82%);
-  filter: blur(6px);
-  opacity: 1;
-  z-index: 1;
-  pointer-events: none;
+  content: none !important;
+  display: none !important;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-shadow {
   display: block !important;
-  left: 55% !important;
+  left: 56% !important;
   bottom: 0 !important;
-  width: 92% !important;
-  height: 25px !important;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.96) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,0) 82%) !important;
-  filter: blur(6px) !important;
-  opacity: 1 !important;
+  width: 78% !important;
+  height: 18px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.86) 0%, rgba(0,0,0,.52) 42%, rgba(0,0,0,0) 82%) !important;
+  filter: blur(4px) !important;
+  opacity: .95 !important;
   z-index: 2 !important;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-avatar {
-  width: 108% !important;
+  width: 100% !important;
   height: 100% !important;
-  z-index: 3;
+  z-index: 3 !important;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-layer {
-  filter: drop-shadow(0 6px 6px rgba(0,0,0,.62)) brightness(1.04) contrast(1.04) !important;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.48)) brightness(1.04) contrast(1.04) !important;
 }
 
+/* Depth order: the second figure is farther away than the first one. */
 #combat-slots.world-scene-layout .explore-slot:nth-child(1) {
-  top: 45% !important;
+  transform: translate(-50%, -50%) scale(.76) !important;
 }
 #combat-slots.world-scene-layout .explore-slot:nth-child(2) {
-  top: 28% !important;
+  transform: translate(-50%, -50%) scale(.66) !important;
 }
 #combat-slots.world-scene-layout .explore-slot:nth-child(3) {
-  top: 46% !important;
+  transform: translate(-50%, -50%) scale(.98) !important;
 }
 #combat-slots.world-scene-layout .explore-slot:nth-child(4) {
-  top: 32% !important;
+  transform: translate(-50%, -50%) scale(.84) !important;
+}
+
+#combat-slots.world-scene-layout .explore-slot:nth-child(1).world-selected {
+  transform: translate(-50%, -50%) scale(.82) !important;
+}
+#combat-slots.world-scene-layout .explore-slot:nth-child(2).world-selected {
+  transform: translate(-50%, -50%) scale(.72) !important;
+}
+#combat-slots.world-scene-layout .explore-slot:nth-child(3).world-selected {
+  transform: translate(-50%, -50%) scale(1.07) !important;
+}
+#combat-slots.world-scene-layout .explore-slot:nth-child(4).world-selected {
+  transform: translate(-50%, -50%) scale(.92) !important;
+}
+
+/* Reduce the broad cast shadow on the sprite; retain a softer contact shadow at the feet. */
+#combat-slots.world-scene-layout .enemy-slot,
+#combat-slots.world-scene-layout .npc-slot {
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.42)) !important;
 }
 
 #combat-slots.world-scene-layout .enemy-shadow,
 #combat-slots.world-scene-layout .miniboss-shadow {
-  bottom: 5% !important;
-  width: 82% !important;
-  height: 20px !important;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.98) 0%, rgba(0,0,0,.76) 42%, rgba(0,0,0,0) 82%) !important;
-  filter: blur(5px) !important;
-  opacity: 1 !important;
+  position: absolute !important;
+  display: block !important;
+  left: 50% !important;
+  bottom: 1% !important;
+  width: 72% !important;
+  height: 15px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 43%, rgba(0,0,0,0) 82%) !important;
+  filter: blur(4px) !important;
+  opacity: .92 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
 }
 
+/* Raise the selection ring toward the visible feet. */
 #combat-slots.world-scene-layout .explore-slot.world-selected::after {
-  bottom: 1% !important;
+  bottom: 5% !important;
+  height: 16px !important;
+}
+
+/* Keep the information panel in the lower player-foot zone, not at the bottom edge. */
+#combat-slots.world-scene-layout .exploration-target-panel {
+  bottom: 18% !important;
 }
 
 @media (max-width: 390px) {
+  #combat-slots.world-scene-layout {
+    margin-top: -67px !important;
+  }
   #combat-slots.world-scene-layout #player-combat-slot {
-    left: -5% !important;
-    width: 39% !important;
-    height: 78% !important;
+    left: 0% !important;
+    width: 34% !important;
+    height: 74% !important;
   }
   #combat-slots.world-scene-layout .enemy-shadow,
   #combat-slots.world-scene-layout .miniboss-shadow {
-    bottom: 5% !important;
-    height: 19px !important;
+    height: 14px !important;
+  }
+  #combat-slots.world-scene-layout .exploration-target-panel {
+    bottom: 18% !important;
   }
 }
