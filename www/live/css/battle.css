@@ -4297,3 +4297,80 @@ box-shadow:
   object-fit: contain;
   pointer-events: none;
 }
+
+
+/* Exploration target stats reuse the exact HUD stat components and palettes. */
+#combat-slots.world-scene-layout .exploration-target-stats.top-hud-combat-stats {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 2px 0 0 !important;
+}
+#combat-slots.world-scene-layout .exploration-target-stats .stat-block {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 22px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#combat-slots.world-scene-layout .exploration-target-stats .stat-icon {
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 21px !important;
+  width: 21px !important;
+  height: 21px !important;
+  margin: 0 -3px 0 0 !important;
+}
+#combat-slots.world-scene-layout .exploration-target-stats .stat-img {
+  width: 120% !important;
+  height: 120% !important;
+  object-fit: contain !important;
+}
+#combat-slots.world-scene-layout .exploration-target-stats .stat-main {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 17px !important;
+  margin: 0 !important;
+  padding: 0 3px 0 5px !important;
+  box-sizing: border-box !important;
+  font: 700 10px/17px Georgia, serif !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  border-radius: 0 9px 9px 0 !important;
+}
+#combat-slots.world-scene-layout .exploration-target-detail {
+  margin-top: 4px;
+  color: #d9cdb7;
+  font: 10px/1.15 Georgia, serif;
+}
+@media (max-width: 390px) {
+  #combat-slots.world-scene-layout .exploration-target-stats.top-hud-combat-stats {
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+    gap: 3px !important;
+  }
+  #combat-slots.world-scene-layout .exploration-target-stats .stat-icon {
+    flex-basis: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+  #combat-slots.world-scene-layout .exploration-target-stats .stat-main {
+    font-size: 9px !important;
+  }
+}
