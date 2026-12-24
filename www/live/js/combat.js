@@ -802,7 +802,10 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
     }
     // Footer remains inside #attack-dialog-box in both exploration and combat.
   }
-  battleView?.classList.toggle("combat-layout-active", gameState.world.inCombat === true);
+  const explorationMode = gameState.world.inCombat !== true;
+  battleView?.classList.toggle("combat-layout-active", !explorationMode);
+  battleView?.classList.toggle("exploration-ui-active", explorationMode);
+  dlg.classList.toggle("exploration-ui-active", explorationMode);
 
   if (renderPotion) return;
   
