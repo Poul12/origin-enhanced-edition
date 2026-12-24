@@ -744,12 +744,6 @@ ${shieldUrl ? `<img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt
           <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
         </div>
 
-        <div id="exploration-action-row" aria-label="Akcje eksploracji">
-          <div class="exploration-action-slot shrine" id="exploration-shrine-action"></div>
-          <div class="exploration-action-slot start" id="exploration-start-action"></div>
-          <div class="exploration-action-slot chest" id="exploration-chest-action"></div>
-        </div>
-
         <div class="attack-slot action-slot-right">
           <div class="attack-wrapper right" id="right-hand" data-action="attack">
             <div class="guard-ring hidden" id="guard-ring">
@@ -768,6 +762,12 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
             </button>
           </div>
         </div>
+      </div>
+
+      <div id="exploration-action-row" aria-label="Akcje eksploracji">
+        <div class="exploration-action-slot shrine" id="exploration-shrine-action"></div>
+        <div class="exploration-action-slot start" id="exploration-start-action"></div>
+        <div class="exploration-action-slot chest" id="exploration-chest-action"></div>
       </div>
 
       <div class="combat-bottom-row">
