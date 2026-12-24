@@ -744,6 +744,12 @@ ${shieldUrl ? `<img class="shield-icon" id="defense-icon" src="${shieldUrl}" alt
           <div class="skill skill-6">${renderSkillButtons(player.level, 6, 6)}</div>
         </div>
 
+        <div id="exploration-action-row" aria-label="Akcje eksploracji">
+          <div class="exploration-action-slot shrine" id="exploration-shrine-action"></div>
+          <div class="exploration-action-slot start" id="exploration-start-action"></div>
+          <div class="exploration-action-slot chest" id="exploration-chest-action"></div>
+        </div>
+
         <div class="attack-slot action-slot-right">
           <div class="attack-wrapper right" id="right-hand" data-action="attack">
             <div class="guard-ring hidden" id="guard-ring">
@@ -903,21 +909,47 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   
   if(renderPotion) return;*/
   
-  // 🧩 Dynamiczny przycisk w sekcji attack-center
+  // One shared action button is routed to the exploration action rail or combat footer.
   const attackCenter = document.getElementById("attack-center-container");
-  attackCenter.innerHTML = ""; // czyścimy stare
+  const explorationActionSlots = {
+    shrine: document.getElementById("exploration-shrine-action"),
+    start: document.getElementById("exploration-start-action"),
+    chest: document.getElementById("exploration-chest-action")
+  };
+  attackCenter.innerHTML = "";
+  Object.values(explorationActionSlots).forEach((slot) => {
+    if (!slot) return;
+    slot.innerHTML = "";
+    slot.classList.remove("has-action");
+  });
 
   if (gameState.world.selectedSlotIndex !== null) {
+    const selectedIndex = gameState.world.selectedSlotIndex;
     const button = document.createElement("button");
     button.className = "slot-button hidden";
-    button.id = `slot-attack-button-${gameState.world.selectedSlotIndex}`;
+    button.id = `slot-attack-button-${selectedIndex}`;
 
     if (gameState.world.inCombat) {
       button.classList.remove("hidden");
-      button.onclick = () => handleAttack(gameState.world.selectedSlotIndex);
-    }
+      button.onclick = () => handleAttack(selectedIndex);
+      attackCenter.appendChild(button);
+    } else {
+      const selectedOption = gameState.world.exploreOptions[selectedIndex];
+      let actionSlot = null;
+      if (selectedOption && ["enemy", "mini_boss", "boss", "story_enemy", "elite"].includes(selectedOption.type)) {
+        actionSlot = explorationActionSlots.start;
+      } else if (selectedOption?.type === "shrine" && !selectedOption.used) {
+        actionSlot = explorationActionSlots.shrine;
+      } else if (selectedOption?.type === "chest" && !selectedOption.used && !selectedOption.chestOpened) {
+        actionSlot = explorationActionSlots.chest;
+      }
 
-    attackCenter.appendChild(button);
+      if (actionSlot) {
+        button.classList.remove("hidden");
+        actionSlot.classList.add("has-action");
+        actionSlot.appendChild(button);
+      }
+    }
   }
 
   // 🔄 Pasek życia
