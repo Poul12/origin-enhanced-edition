@@ -848,7 +848,8 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   const dmgIconUrl = assetManager.getResolvedAsset("img/icons/menu-dmg-icon.png");
   const defIconUrl = assetManager.getResolvedAsset("img/icons/menu-def-icon.png");
   
-  enemySection.innerHTML = `
+  if (gameState.world.inCombat) {
+    enemySection.innerHTML = `
    <div class="enemy-section">
       <div class="enemy-info"><strong>${t(enemy.name)} (${t("enemy_lvl_info")} ${enemy.level})</strong></div>
       <div class="enemy-stat-group">
@@ -880,7 +881,11 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   
   
     </div>
-  `;
+    `;
+  } else {
+    // Exploration uses the dedicated floating target panel; do not render the legacy footer stats.
+    enemySection.replaceChildren();
+  }
   
   const focusHolder = document.getElementById("focus-holder");
 
