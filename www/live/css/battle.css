@@ -4484,7 +4484,7 @@ box-shadow:
 
 @media (max-width: 390px) {
   #combat-slots.world-scene-layout {
-    margin-top: -94px !important;
+    margin-top: -114px !important;
   }
 }
 
@@ -4538,8 +4538,8 @@ box-shadow:
  
 /* Final player placement and grounding pass for the world-scene layout. */
 #combat-slots.world-scene-layout #player-combat-slot {
-  left: calc(-3% + 30px) !important;
-  bottom: -30px !important;
+  left: calc(-3% + 25px) !important;
+  bottom: -25px !important;
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-shadow {
