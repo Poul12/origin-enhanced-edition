@@ -4470,92 +4470,42 @@ box-shadow:
 }
 
 
-/* Exploration scene composition pass — mobile world layout.
-   Keep the scene logic and option order unchanged; adjust only presentation. */
+/* Interaction and grounding fix after the exploration scene lift. */
 #combat-slots.world-scene-layout {
-  margin-top: -94px !important;
-}
-
-/* Player stays on the left, slightly smaller and more naturally proportioned. */
-#combat-slots.world-scene-layout #player-combat-slot {
-  left: 2% !important;
-  bottom: 3% !important;
-  width: 31% !important;
-  height: 70% !important;
-}
-
-#combat-slots.world-scene-layout #player-combat-slot .player-shadow {
-  display: block !important;
-  left: 57% !important;
-  bottom: -1% !important;
-  width: 86% !important;
-  height: 19px !important;
-  transform: translateX(-50%) !important;
-  border-radius: 50% !important;
-  background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.92) 0%,
-    rgba(0,0,0,.62) 42%,
-    rgba(0,0,0,0) 82%) !important;
-  filter: blur(4px) !important;
-  opacity: .98 !important;
-  z-index: 2 !important;
+  margin-top: -49px !important;
   pointer-events: none !important;
 }
 
-#combat-slots.world-scene-layout #player-combat-slot .player-avatar {
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 3 !important;
+@media (max-width: 390px) {
+  #combat-slots.world-scene-layout {
+    margin-top: -49px !important;
+  }
 }
 
-#combat-slots.world-scene-layout #player-combat-slot .player-layer {
-  filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)) brightness(1.04) contrast(1.04) !important;
+/* The scene is a visual layer only: empty areas must never intercept HUD controls.
+   Individual exploration targets remain clickable. */
+#combat-slots.world-scene-layout #explore-options {
+  pointer-events: none !important;
 }
 
-/* Depth composition:
-   1 = set back, 2 = farthest, 3 = foreground, 4 = similar depth to 1. */
-#combat-slots.world-scene-layout .explore-slot:nth-child(1) {
-  left: 39% !important;
-  top: 45% !important;
-  z-index: 3 !important;
-  transform: translate(-50%, -50%) scale(.76) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(2) {
-  left: 56% !important;
-  top: 34% !important;
-  z-index: 2 !important;
-  transform: translate(-50%, -50%) scale(.63) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(3) {
-  left: 73% !important;
-  top: 57% !important;
-  z-index: 5 !important;
-  transform: translate(-50%, -50%) scale(1.00) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(4) {
-  left: 89% !important;
-  top: 44% !important;
-  z-index: 4 !important;
-  transform: translate(-50%, -50%) scale(.77) !important;
+#combat-slots.world-scene-layout .explore-slot {
+  pointer-events: auto !important;
 }
 
-#combat-slots.world-scene-layout .explore-slot:nth-child(1).world-selected {
-  transform: translate(-50%, -50%) scale(.81) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(2).world-selected {
-  transform: translate(-50%, -50%) scale(.68) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(3).world-selected {
-  transform: translate(-50%, -50%) scale(1.05) !important;
-}
-#combat-slots.world-scene-layout .explore-slot:nth-child(4).world-selected {
-  transform: translate(-50%, -50%) scale(.82) !important;
+#combat-slots.world-scene-layout #player-combat-slot,
+#combat-slots.world-scene-layout .player-shadow,
+#combat-slots.world-scene-layout .exploration-target-panel,
+#combat-slots.world-scene-layout .enemy-shadow,
+#combat-slots.world-scene-layout .miniboss-shadow {
+  pointer-events: none !important;
 }
 
-/* Contact shadows sit directly below the feet; keep the sprite cast shadow subtle. */
+/* Align sprite bottoms with their contact shadows. The previous -4% sprite
+   offset put the feet below the shadow plane and hid most of the contact oval. */
 #combat-slots.world-scene-layout .enemy-slot,
 #combat-slots.world-scene-layout .npc-slot {
-  filter: drop-shadow(0 3px 3px rgba(0,0,0,.38)) !important;
+  bottom: 0 !important;
+  height: 100% !important;
 }
 
 #combat-slots.world-scene-layout .enemy-shadow,
@@ -4563,46 +4513,18 @@ box-shadow:
   position: absolute !important;
   display: block !important;
   left: 50% !important;
-  bottom: -1% !important;
-  width: 68% !important;
-  height: 13px !important;
+  bottom: 1% !important;
+  width: 82% !important;
+  height: 18px !important;
   transform: translateX(-50%) !important;
   border-radius: 50% !important;
   background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.88) 0%,
-    rgba(0,0,0,.50) 43%,
-    rgba(0,0,0,0) 82%) !important;
-  filter: blur(3px) !important;
-  opacity: .96 !important;
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,.86) 36%,
+    rgba(0,0,0,.48) 64%,
+    rgba(0,0,0,0) 88%) !important;
+  filter: blur(2.5px) !important;
+  opacity: 1 !important;
   z-index: 2 !important;
   pointer-events: none !important;
-}
-
-/* The selection ring marks the same ground plane as the contact shadow. */
-#combat-slots.world-scene-layout .explore-slot.world-selected::after {
-  bottom: 0% !important;
-  height: 14px !important;
-}
-
-/* Keep the info panel below the figures instead of covering their bodies. */
-#combat-slots.world-scene-layout .exploration-target-panel {
-  bottom: 0 !important;
-}
-
-@media (max-width: 390px) {
-  #combat-slots.world-scene-layout {
-    margin-top: -94px !important;
-  }
-  #combat-slots.world-scene-layout #player-combat-slot {
-    left: 2% !important;
-    width: 31% !important;
-    height: 70% !important;
-  }
-  #combat-slots.world-scene-layout .enemy-shadow,
-  #combat-slots.world-scene-layout .miniboss-shadow {
-    height: 12px !important;
-  }
-  #combat-slots.world-scene-layout .exploration-target-panel {
-    bottom: 0 !important;
-  }
 }
