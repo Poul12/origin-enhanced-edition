@@ -4389,12 +4389,18 @@ box-shadow:
 }
 
 #combat-slots.world-scene-layout #player-combat-slot .player-shadow {
+  position: absolute !important;
+  left: 50% !important;
   bottom: 0 !important;
-  width: 88% !important;
-  height: 25px !important;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.98) 0%, rgba(0,0,0,.78) 42%, rgba(0,0,0,0) 82%) !important;
-  filter: blur(6px) !important;
-  opacity: 1 !important;
+  z-index: 2 !important;
+  width: 92% !important;
+  height: 22px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.18) 72%, transparent 88%) !important;
+  filter: blur(3.5px) !important;
+  opacity: .98 !important;
+  pointer-events: none !important;
 }
 
 #combat-slots.world-scene-layout .explore-slot {
@@ -4450,7 +4456,7 @@ box-shadow:
 }
 
 #combat-slots.world-scene-layout .explore-slot.world-selected::after {
-  bottom: 5% !important;
+  bottom: 7% !important;
   height: 16px !important;
 }
 
@@ -4472,13 +4478,13 @@ box-shadow:
 
 /* Interaction and grounding fix after the exploration scene lift. */
 #combat-slots.world-scene-layout {
-  margin-top: -49px !important;
+  margin-top: -64px !important;
   pointer-events: none !important;
 }
 
 @media (max-width: 390px) {
   #combat-slots.world-scene-layout {
-    margin-top: -49px !important;
+    margin-top: -64px !important;
   }
 }
 
@@ -4513,7 +4519,7 @@ box-shadow:
   position: absolute !important;
   display: block !important;
   left: 50% !important;
-  bottom: 1% !important;
+  bottom: 7% !important;
   width: 82% !important;
   height: 18px !important;
   transform: translateX(-50%) !important;
