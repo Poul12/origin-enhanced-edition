@@ -5345,3 +5345,153 @@ box-shadow:
   max-width: 72% !important;
   max-height: 72% !important;
 }
+
+
+/* Exploration has its own compact action rail; combat-only controls stay mounted
+   but are hidden so the battle layout and handlers remain intact. */
+#attack-dialog-box.exploration-ui-active {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  z-index: 35 !important;
+}
+#attack-dialog-box.exploration-ui-active > #combat-enemy-section,
+#attack-dialog-box.exploration-ui-active > #focus-holder,
+#attack-dialog-box.exploration-ui-active > .combat-action-row,
+#attack-dialog-box.exploration-ui-active > .combat-skills-grid,
+#attack-dialog-box.exploration-ui-active > .combat-bottom-row {
+  display: none !important;
+}
+#attack-dialog-box.exploration-ui-active > #test-holder {
+  display: none !important;
+}
+#attack-dialog-box #exploration-action-row {
+  display: none;
+}
+#attack-dialog-box.exploration-ui-active #exploration-action-row {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 128px !important;
+  transform: translateX(-50%) !important;
+  display: grid !important;
+  grid-template-columns: 64px 76px 64px !important;
+  align-items: center !important;
+  justify-items: center !important;
+  column-gap: 16px !important;
+  width: max-content !important;
+  max-width: calc(100% - 24px) !important;
+  height: 82px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 50 !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  pointer-events: none !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot.start {
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 76px !important;
+  min-height: 76px !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot.has-action {
+  pointer-events: auto !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot.has-action::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -5px !important;
+  background: var(--combat-round-frame) center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 25%, #4a4031, #11100e 72%) !important;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.8), 0 2px 7px rgba(0,0,0,.9) !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot.start .slot-button {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button.hidden {
+  display: none !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button > img {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  display: block !important;
+  width: 74% !important;
+  height: 74% !important;
+  max-width: 74% !important;
+  max-height: 74% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  pointer-events: none !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot.start .slot-button > img {
+  width: 78% !important;
+  height: 78% !important;
+  max-width: 78% !important;
+  max-height: 78% !important;
+}
+@media (max-width: 390px) {
+  #attack-dialog-box.exploration-ui-active #exploration-action-row {
+    bottom: 120px !important;
+    grid-template-columns: 58px 70px 58px !important;
+    column-gap: 13px !important;
+  }
+  #attack-dialog-box.exploration-ui-active .exploration-action-slot {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+  }
+  #attack-dialog-box.exploration-ui-active .exploration-action-slot.start {
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+    min-height: 70px !important;
+  }
+}
