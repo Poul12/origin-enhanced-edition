@@ -4476,15 +4476,15 @@ box-shadow:
 }
 
 
-/* Interaction and grounding fix after the exploration scene lift. */
+/* Keep the exploration scene closer to the navigation controls without covering them. */
 #combat-slots.world-scene-layout {
-  margin-top: -64px !important;
+  margin-top: -94px !important;
   pointer-events: none !important;
 }
 
 @media (max-width: 390px) {
   #combat-slots.world-scene-layout {
-    margin-top: -64px !important;
+    margin-top: -94px !important;
   }
 }
 
@@ -4506,11 +4506,11 @@ box-shadow:
   pointer-events: none !important;
 }
 
-/* Align sprite bottoms with their contact shadows. The previous -4% sprite
-   offset put the feet below the shadow plane and hid most of the contact oval. */
+/* Lower the visible artwork so feet meet the contact-shadow / selection-marker plane.
+   The PNGs contain transparent padding below the feet. */
 #combat-slots.world-scene-layout .enemy-slot,
 #combat-slots.world-scene-layout .npc-slot {
-  bottom: 0 !important;
+  bottom: -4% !important;
   height: 100% !important;
 }
 
