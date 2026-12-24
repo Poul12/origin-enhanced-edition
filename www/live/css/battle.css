@@ -4478,7 +4478,7 @@ box-shadow:
 
 /* Keep the exploration scene closer to the navigation controls without covering them. */
 #combat-slots.world-scene-layout {
-  margin-top: -94px !important;
+  margin-top: -114px !important;
   pointer-events: none !important;
 }
 
@@ -4532,5 +4532,30 @@ box-shadow:
   filter: blur(2.5px) !important;
   opacity: 1 !important;
   z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+ 
+/* Final player placement and grounding pass for the world-scene layout. */
+#combat-slots.world-scene-layout #player-combat-slot {
+  left: calc(-3% + 30px) !important;
+  bottom: -30px !important;
+}
+
+#combat-slots.world-scene-layout #player-combat-slot .player-shadow {
+  display: block !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 82% !important;
+  height: 24px !important;
+  transform: translateX(-50%) !important;
+  z-index: 9 !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0,0,0,.98) 0%,
+    rgba(0,0,0,.78) 38%,
+    rgba(0,0,0,.38) 66%,
+    rgba(0,0,0,0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: 1 !important;
   pointer-events: none !important;
 }
