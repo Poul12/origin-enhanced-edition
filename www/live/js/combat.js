@@ -764,10 +764,8 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
         </div>
       </div>
 
-      <div id="exploration-action-row" aria-label="Akcje eksploracji">
-        <div class="exploration-action-slot shrine" id="exploration-shrine-action"></div>
-        <div class="exploration-action-slot start" id="exploration-start-action"></div>
-        <div class="exploration-action-slot chest" id="exploration-chest-action"></div>
+      <div id="exploration-action-row" aria-label="Akcja zaznaczonego obiektu">
+        <div class="exploration-action-slot center" id="exploration-primary-action"></div>
       </div>
 
       <div class="combat-bottom-row">
@@ -915,17 +913,14 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   
   // One shared action button is routed to the exploration action rail or combat footer.
   const attackCenter = document.getElementById("attack-center-container");
-  const explorationActionSlots = {
-    shrine: document.getElementById("exploration-shrine-action"),
-    start: document.getElementById("exploration-start-action"),
-    chest: document.getElementById("exploration-chest-action")
-  };
+  const explorationActionRow = document.getElementById("exploration-action-row");
+  const explorationActionSlot = document.getElementById("exploration-primary-action");
   attackCenter.innerHTML = "";
-  Object.values(explorationActionSlots).forEach((slot) => {
-    if (!slot) return;
-    slot.innerHTML = "";
-    slot.classList.remove("has-action");
-  });
+  if (explorationActionRow) explorationActionRow.classList.remove("has-action");
+  if (explorationActionSlot) {
+    explorationActionSlot.innerHTML = "";
+    explorationActionSlot.classList.remove("has-action");
+  }
 
   if (gameState.world.selectedSlotIndex !== null) {
     const selectedIndex = gameState.world.selectedSlotIndex;
@@ -939,19 +934,16 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
       attackCenter.appendChild(button);
     } else {
       const selectedOption = gameState.world.exploreOptions[selectedIndex];
-      let actionSlot = null;
-      if (selectedOption && ["enemy", "mini_boss", "boss", "story_enemy", "elite"].includes(selectedOption.type)) {
-        actionSlot = explorationActionSlots.start;
-      } else if (selectedOption?.type === "shrine" && !selectedOption.used) {
-        actionSlot = explorationActionSlots.shrine;
-      } else if (selectedOption?.type === "chest" && !selectedOption.used && !selectedOption.chestOpened) {
-        actionSlot = explorationActionSlots.chest;
-      }
+      const canStartCombat = selectedOption &&
+        ["enemy", "mini_boss", "boss", "story_enemy", "elite"].includes(selectedOption.type);
+      const canUseShrine = selectedOption?.type === "shrine" && !selectedOption.used;
+      const canOpenChest = selectedOption?.type === "chest" && !selectedOption.used && !selectedOption.chestOpened;
 
-      if (actionSlot) {
+      if (canStartCombat || canUseShrine || canOpenChest) {
         button.classList.remove("hidden");
-        actionSlot.classList.add("has-action");
-        actionSlot.appendChild(button);
+        explorationActionRow?.classList.add("has-action");
+        explorationActionSlot?.classList.add("has-action");
+        explorationActionSlot?.appendChild(button);
       }
     }
   }
