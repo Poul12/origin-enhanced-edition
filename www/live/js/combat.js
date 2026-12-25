@@ -1461,6 +1461,15 @@ function setupFleeButton() {
     return;
   }
 
+  // The exploration action button can survive the transition into combat:
+  // renderCombat(true) intentionally returns before rebuilding the shared action
+  // slot. Move that existing node into the combat footer before binding Flee,
+  // otherwise it remains inside the exploration-only action row.
+  const attackCenter = document.getElementById("attack-center-container");
+  if (attackCenter && fleeBtn.parentElement !== attackCenter) {
+    attackCenter.replaceChildren(fleeBtn);
+  }
+
   fleeBtn.type = "button";
   let fleeIcon = fleeBtn.querySelector(".flee-icon");
   if (!fleeIcon) {
