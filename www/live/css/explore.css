@@ -5495,3 +5495,22 @@ box-shadow:
     min-height: 70px !important;
   }
 }
+
+.attack-dialog-container.exploration-ui-active {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  z-index: 35 !important;
+}
+.attack-dialog-container.exploration-ui-active > #attack-dialog-box {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
