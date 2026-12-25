@@ -758,6 +758,7 @@ function initBattleView() {
   if(container) {
     container.addEventListener("click", handleBattleOptionClick);
   }
+  document.getElementById("combat-slots")?.addEventListener("click", handleExplorationBackgroundClick);
   
   /*document.querySelectorAll("[data-src]").forEach(img => {
     img.src = `${ASSET_BASE}${img.getAttribute("data-src")}`;
@@ -961,6 +962,7 @@ function destroyBattleView() {
     
   const container = document.getElementById("explore-options");
   container?.removeEventListener("click", handleBattleOptionClick);
+  document.getElementById("combat-slots")?.removeEventListener("click", handleExplorationBackgroundClick);
 
   document.removeEventListener("click", handleBattleClick);
   document.removeEventListener("click", handleSkillClick);
