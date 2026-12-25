@@ -5492,3 +5492,27 @@ box-shadow:
   width: 100% !important;
   height: 100% !important;
 }
+
+
+/* Exploration shared action artwork: fill the button face while keeping clear space
+   around the decorative outer frame. Shrine artwork is optically nudged up/left. */
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button > img.open-chest-icon {
+  width: 82% !important;
+  height: 82% !important;
+  max-width: 82% !important;
+  max-height: 82% !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button > img.start-attack-icon {
+  width: 84% !important;
+  height: 84% !important;
+  max-width: 84% !important;
+  max-height: 84% !important;
+}
+#attack-dialog-box.exploration-ui-active .exploration-action-slot .slot-button > img.use-shrine-icon {
+  left: calc(50% - 2px) !important;
+  top: calc(50% - 2px) !important;
+  width: 82% !important;
+  height: 82% !important;
+  max-width: 82% !important;
+  max-height: 82% !important;
+}
