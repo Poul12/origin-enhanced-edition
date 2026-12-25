@@ -930,8 +930,16 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
 
     if (gameState.world.inCombat) {
       button.classList.remove("hidden");
-      button.onclick = () => handleAttack(selectedIndex);
       attackCenter.appendChild(button);
+
+      // renderCombat rebuilds this shared button. Rebind the flee action and its
+      // artwork to the newly-created node instead of leaving a blank, stale button.
+      setupFleeButton();
+      if (gameState.combat?.flags?.isCritical) {
+        hideFleeButton();
+      } else {
+        showFleeButton();
+      }
     } else {
       const selectedOption = gameState.world.exploreOptions[selectedIndex];
       const canStartCombat = selectedOption &&
