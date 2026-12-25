@@ -1153,6 +1153,7 @@ function renderOptions() {
     updateExplorationTargetPanel(world.selectedSlotIndex);
   } else {
     document.getElementById("exploration-target-panel")?.classList.add("hidden");
+    if (!world.inCombat && typeof renderCombat === "function") renderCombat();
   }
 
   isExploring = true;
@@ -1160,6 +1161,33 @@ function renderOptions() {
 }
 
 
+
+function handleExplorationBackgroundClick(event) {
+  const world = gameState.world;
+  if (!world || world.inCombat || world.selectedSlotIndex === null) return;
+
+  // Clicking an object selects it; only empty scene space clears the selection.
+  if (event.target.closest("#explore-options .explore-slot")) return;
+  if (event.target.closest("#exploration-target-panel")) return;
+
+  world.selectedSlotIndex = null;
+  document.querySelectorAll("#explore-options .explore-slot").forEach((slot) => {
+    slot.classList.remove(
+      "world-selected",
+      "enemy-glow",
+      "enemy-glow-normal",
+      "enemy-glow-chest",
+      "enemy-glow-shrine",
+      "enemy-glow-miniboss",
+      "enemy-glow-boss",
+      "enemy-glow-elite",
+      "enemy-glow-npc"
+    );
+  });
+
+  document.getElementById("exploration-target-panel")?.classList.add("hidden");
+  if (typeof renderCombat === "function") renderCombat();
+}
 
 function updateExplorationTargetPanel(index) {
   const panel = document.getElementById("exploration-target-panel");
