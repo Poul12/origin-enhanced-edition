@@ -1166,9 +1166,9 @@ function handleExplorationBackgroundClick(event) {
   const world = gameState.world;
   if (!world || world.inCombat || world.selectedSlotIndex === null) return;
 
-  // Clicking an object selects it; only empty scene space clears the selection.
+  // Any click outside an actual exploration object clears the current selection.
+  // The information panel is not a selectable object, so clicking it also dismisses it.
   if (event.target.closest("#explore-options .explore-slot")) return;
-  if (event.target.closest("#exploration-target-panel")) return;
 
   world.selectedSlotIndex = null;
   document.querySelectorAll("#explore-options .explore-slot").forEach((slot) => {
