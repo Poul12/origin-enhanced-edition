@@ -424,9 +424,9 @@ function attack(isDefShield = false) {
   playEnemyAnimation("hit", world.selectedSlotIndex);
 
   
-  // pokaż flee po pierwszym ataku
-  if(enemy.currentHp > 0) {
-    if (!fleeIsSet) setupFleeButton();
+  // Rebind on every first enemy attack: renderCombat can replace the old DOM node.
+  if (enemy.currentHp > 0) {
+    setupFleeButton();
     showFleeButton();
   } 
   
@@ -796,8 +796,7 @@ async function winCombat() {
     
   renderOptions();
   
-  const stats = document.querySelector(".enemy-stat-group");
-  stats.style.opacity = `0`;
+  document.querySelector(".enemy-stat-group")?.style.setProperty("opacity", "0");
   
   setMenuDisabled(false);
   
@@ -1175,8 +1174,7 @@ async function loseCombat() {
   
   hideFleeButton(); 
   
-  const stats = document.querySelector(".enemy-stat-group");
-  stats.style.opacity = `0`;
+  document.querySelector(".enemy-stat-group")?.style.setProperty("opacity", "0");
   
   setMenuDisabled(false);
   
@@ -1345,8 +1343,7 @@ async function onFleeSuccess(player, enemy, slotIndex, msg = false, options = {}
   //await wait(250);
   renderOptions();
   
-  const stats = document.querySelector(".enemy-stat-group");
-  stats.style.opacity = `0`;
+  document.querySelector(".enemy-stat-group")?.style.setProperty("opacity", "0");
   
   //registerEnemyForRegen(enemy);
   markEnemyForRegen(enemy);
