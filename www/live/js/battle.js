@@ -548,10 +548,12 @@ function renderOptions() {
       return;
     }
     
-    if(world.inCombat && !world.exploreOptions[world.selectedSlotIndex]?.isAttacked) {
+    if (world.inCombat && slotToKeep && !world.exploreOptions[world.selectedSlotIndex]?.isAttacked) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          slotToKeep.style.transform = "translate(0px, 0px) scale(1)";
+          if (slotToKeep.isConnected) {
+            slotToKeep.style.transform = "translate(0px, 0px) scale(1)";
+          }
         });
       });  
       //return;
