@@ -1301,6 +1301,7 @@ function restoreCombat() {
   focusOnAttackDialogBox({ scroll: false });
   hideNavigateButtons();
 
+  setupFleeButton();
   if (gameState.combat.flags.isCritical) {
     if (gameState.combat.flags.finisherResolved) {
       if (gameState.combat.stats.currentHp > 0) {
@@ -1327,7 +1328,6 @@ function restoreCombat() {
     hideFleeButton();
   } else {
     restoreEnemyAttackTimeline(enemy, slotIndex);
-    setupFleeButton();
     showFleeButton();
   }
 
@@ -1394,25 +1394,43 @@ let fleeIsSet = false;
 let fleeBtn;
 
 function setupFleeButton() {
+  const world = gameState.world;
+  const slotIndex = world.selectedSlotIndex;
   const player = getPlayerStats();
-  const enemy = gameState.world.exploreOptions[gameState.world.selectedSlotIndex]?.enemyData;
+  const enemy = world.exploreOptions?.[slotIndex]?.enemyData;
+  if (!world.inCombat || !Number.isInteger(slotIndex) || !enemy) {
+    fleeBtn = null;
+    fleeIsSet = false;
+    return;
+  }
+
   const penaltyPercent = calculateGoldLossOnFlee(player);
   const gold = parseInt(gameState.resources.gold, 10);
   const loss = Math.floor(gold * penaltyPercent);
-  
-  //console.log(`enter setupFleeButton`);
-  // pobieramy już istniejący przycisk z HTML
-  fleeBtn = document.getElementById(`slot-attack-button-${gameState.world.selectedSlotIndex}`);
-  if (!fleeBtn) return;// console.warn("Brak przycisku flee w HTML!");
 
-  // ustaw ikonę
-  if (!fleeBtn.querySelector(".flee-icon")) {
-    const fleeIconUrl = assetManager.getResolvedAsset("img/icons/flee.png");
-    const fleeIcon = document.createElement("img");
+  // renderCombat may replace the central action button; always bind to the
+  // current node instead of reusing a stale reference from the previous fight.
+  fleeBtn = document.getElementById(`slot-attack-button-${slotIndex}`);
+  if (!fleeBtn) {
+    renderCombat();
+    fleeBtn = document.getElementById(`slot-attack-button-${slotIndex}`);
+  }
+  if (!fleeBtn) {
+    fleeIsSet = false;
+    return;
+  }
+
+  fleeBtn.type = "button";
+  let fleeIcon = fleeBtn.querySelector(".flee-icon");
+  if (!fleeIcon) {
+    fleeIcon = document.createElement("img");
     fleeIcon.className = "flee-icon";
-    if (fleeIconUrl) fleeIcon.src = fleeIconUrl;
     fleeBtn.appendChild(fleeIcon);
   }
+  const fleeIconUrl = assetManager.getResolvedAsset("img/icons/flee.png");
+  if (fleeIconUrl && fleeIcon.src !== fleeIconUrl) fleeIcon.src = fleeIconUrl;
+  fleeIcon.alt = "";
+  fleeIcon.setAttribute("aria-hidden", "true");
 
   if (!fleeBtn.querySelector(".round-control-frame")) {
     const frame = document.createElement("img");
@@ -1482,6 +1500,8 @@ function resetSlotActionButton(i) {
   const btn = document.getElementById(`slot-attack-button-${i}`);
   if (!btn) return;
 
+  if (fleeBtn === btn) fleeBtn = null;
+  fleeIsSet = false;
   btn.innerHTML = "";          // 💥 usuwa stare ikony
   btn.onclick = null;          // 💥 resetuje klik
   btn.className = "slot-button";
