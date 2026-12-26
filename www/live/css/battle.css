@@ -4128,8 +4128,8 @@ box-shadow:
   top: -4%;
   z-index: 8;
   transform: translateX(-50%);
-  min-width: 34px;
-  padding: 1px 4px;
+  min-width: 0;
+  padding: 1px 3px;
   border: 1px solid #c59b51;
   border-radius: 5px;
   background: linear-gradient(180deg, rgba(40,29,18,.96), rgba(5,5,7,.96));
@@ -4139,7 +4139,19 @@ box-shadow:
   text-shadow: 1px 1px 2px #000;
   white-space: nowrap;
   pointer-events: none;
+  transform-origin: top center;
 }
+
+/* Level badges stay the same visual size while enemy sprites use perspective scaling. */
+#combat-slots.world-scene-layout .explore-slot:nth-child(1) .world-scene-level { transform: scale(1.3158) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(2) .world-scene-level { transform: scale(1.4706) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(3) .world-scene-level { transform: scale(.9804) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(4) .world-scene-level { transform: scale(1.2821) translateX(-50%); }
+
+#combat-slots.world-scene-layout .explore-slot:nth-child(1).world-selected .world-scene-level { transform: scale(1.25) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(2).world-selected .world-scene-level { transform: scale(1.3889) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(3).world-selected .world-scene-level { transform: scale(.9091) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(4).world-selected .world-scene-level { transform: scale(1.2195) translateX(-50%); }
 
 #combat-slots.world-scene-layout .explore-slot.world-selected::after {
   content: "";
@@ -4545,7 +4557,7 @@ box-shadow:
 #combat-slots.world-scene-layout #player-combat-slot .player-shadow {
   display: block !important;
   left: 50% !important;
-  bottom: 10px !important;
+  bottom: 18px !important;
   width: 82% !important;
   height: 24px !important;
   transform: translateX(-50%) !important;
