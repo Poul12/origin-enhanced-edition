@@ -4143,15 +4143,15 @@ box-shadow:
 }
 
 /* Level badges stay the same visual size while enemy sprites use perspective scaling. */
-#combat-slots.world-scene-layout .explore-slot:nth-child(1) .world-scene-level { transform: scale(1.3158) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(2) .world-scene-level { transform: scale(1.4706) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(3) .world-scene-level { transform: scale(.9804) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(4) .world-scene-level { transform: scale(1.2821) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(1) .world-scene-level { transform: translateX(-50%) scale(1.3158); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(2) .world-scene-level { transform: translateX(-50%) scale(1.4706); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(3) .world-scene-level { transform: translateX(-50%) scale(.9804); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(4) .world-scene-level { transform: translateX(-50%) scale(1.2821); }
 
-#combat-slots.world-scene-layout .explore-slot:nth-child(1).world-selected .world-scene-level { transform: scale(1.25) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(2).world-selected .world-scene-level { transform: scale(1.3889) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(3).world-selected .world-scene-level { transform: scale(.9091) translateX(-50%); }
-#combat-slots.world-scene-layout .explore-slot:nth-child(4).world-selected .world-scene-level { transform: scale(1.2195) translateX(-50%); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(1).world-selected .world-scene-level { transform: translateX(-50%) scale(1.25); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(2).world-selected .world-scene-level { transform: translateX(-50%) scale(1.3889); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(3).world-selected .world-scene-level { transform: translateX(-50%) scale(.9091); }
+#combat-slots.world-scene-layout .explore-slot:nth-child(4).world-selected .world-scene-level { transform: translateX(-50%) scale(1.2195); }
 
 #combat-slots.world-scene-layout .explore-slot.world-selected::after {
   content: "";
