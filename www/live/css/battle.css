@@ -4557,17 +4557,18 @@ box-shadow:
 #combat-slots.world-scene-layout #player-combat-slot .player-shadow {
   display: block !important;
   left: 50% !important;
-  bottom: 18px !important;
-  width: 82% !important;
-  height: 24px !important;
+  bottom: 32px !important;
+  width: 52% !important;
+  height: 12px !important;
   transform: translateX(-50%) !important;
   z-index: 9 !important;
+  border-radius: 50% !important;
   background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.98) 0%,
-    rgba(0,0,0,.78) 38%,
-    rgba(0,0,0,.38) 66%,
-    rgba(0,0,0,0) 88%) !important;
-  filter: blur(4px) !important;
-  opacity: 1 !important;
+    rgba(0,0,0,.78) 0%,
+    rgba(0,0,0,.48) 38%,
+    rgba(0,0,0,.16) 68%,
+    rgba(0,0,0,0) 90%) !important;
+  filter: blur(3px) !important;
+  opacity: .9 !important;
   pointer-events: none !important;
 }
