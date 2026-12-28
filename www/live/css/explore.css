@@ -5700,3 +5700,268 @@ box-shadow:
   box-shadow: 0 0 5px rgba(52, 177, 255, .55) !important;
 }
 
+
+
+/* =========================================================
+   Active duel scene — separate perspective from exploration.
+   Player is foreground/lower; enemy is smaller and farther back.
+   All combat indicators are anchored to their own character slot.
+   ========================================================= */
+
+#battle-view #combat-slots.duel-scene-layout {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(300px, 49vh, 390px);
+  margin: 0 auto;
+  overflow: visible;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+  position: absolute !important;
+  left: -2% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -8px !important;
+  width: 38% !important;
+  height: 68% !important;
+  min-height: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  z-index: 8 !important;
+  pointer-events: none !important;
+  animation: duelPlayerFadeIn .65s ease-out both !important;
+}
+
+@keyframes duelPlayerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-frame,
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-slot-bg {
+  display: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-avatar {
+  position: absolute !important;
+  left: 50% !important;
+  top: auto !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: translateX(-50%) !important;
+  transform-origin: center bottom !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-layer {
+  top: 0 !important;
+  pointer-events: none !important;
+  filter:
+    drop-shadow(0 5px 5px rgba(0,0,0,.62))
+    brightness(1.08) contrast(1.04) !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
+  display: block !important;
+  left: 50% !important;
+  bottom: 2% !important;
+  width: 66% !important;
+  height: 17px !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #explore-options {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .explore-slot {
+  position: absolute !important;
+  left: auto !important;
+  right: 2% !important;
+  top: auto !important;
+  bottom: 15% !important;
+  width: 32% !important;
+  height: 56% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  transform: none !important;
+  transform-origin: center bottom !important;
+  opacity: 1 !important;
+  z-index: 7 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .explore-slot.faded,
+#battle-view #combat-slots.duel-scene-layout .explore-slot.disabled {
+  display: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-slot {
+  position: absolute !important;
+  left: 50% !important;
+  top: auto !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 135% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: translateX(-50%) scaleX(-1) !important;
+  filter:
+    drop-shadow(0 7px 5px rgba(0,0,0,.66))
+    drop-shadow(0 2px 2px rgba(0,0,0,.8)) !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-shadow,
+#battle-view #combat-slots.duel-scene-layout .miniboss-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 82% !important;
+  height: 18px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0,0,0,.96) 0%,
+    rgba(0,0,0,.68) 48%,
+    transparent 86%) !important;
+  filter: blur(4px) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Enemy indicators: farther back and therefore higher on the scene. */
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  top: -40px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 100% !important;
+  height: 17px !important;
+  transform: translateX(-50%) !important;
+  z-index: 18 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-cooldown-bar {
+  top: -19px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 96% !important;
+  height: 7px !important;
+  transform: translateX(-50%) !important;
+  z-index: 18 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-windup-bar {
+  top: -60px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 19 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-status-container {
+  top: -82px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+
+/* Player indicators follow the larger foreground avatar and sit lower. */
+#battle-view #combat-slots.duel-scene-layout #player-health-bar {
+  top: -40px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 94% !important;
+  height: 17px !important;
+  transform: translateX(-50%) !important;
+  z-index: 18 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-cooldown-bar {
+  top: -19px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 90% !important;
+  height: 7px !important;
+  transform: translateX(-50%) !important;
+  z-index: 18 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .player-status-container,
+#battle-view #combat-slots.duel-scene-layout #player-status-container {
+  top: -82px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .player-damage-float-container,
+#battle-view #combat-slots.duel-scene-layout #player-damage-float-container,
+#battle-view #combat-slots.duel-scene-layout [id^="enemy-damage-float-container-"] {
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-slot,
+#battle-view #combat-slots.duel-scene-layout .enemy-shadow,
+#battle-view #combat-slots.duel-scene-layout .miniboss-shadow,
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot,
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot * {
+  pointer-events: none !important;
+}
+
+/* The VS overlay is retired; keep its legacy node inert for compatibility. */
+#battle-view #combat-slots .vs-symbol {
+  display: none !important;
+}
+
+@media (max-width: 390px) {
+  #battle-view #combat-slots.duel-scene-layout {
+    height: clamp(285px, 47vh, 360px);
+  }
+
+  #battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+    left: -3% !important;
+    width: 40% !important;
+    height: 68% !important;
+  }
+
+  #battle-view #combat-slots.duel-scene-layout .explore-slot {
+    right: 1% !important;
+    width: 34% !important;
+    height: 56% !important;
+    bottom: 15% !important;
+  }
+}
