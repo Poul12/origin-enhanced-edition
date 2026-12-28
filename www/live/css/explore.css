@@ -6224,3 +6224,108 @@ box-shadow:
   top: 1px !important;
 }
 
+
+
+/* =========================================================
+   Duel polish: enemy bars/statuses, level label and contact shadows.
+   Keep the same spacing rhythm for both combatants.
+   ========================================================= */
+
+/* Enemy: lower the full indicator stack by 20px, preserving spacing. */
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  top: -14px !important; /* previous -34px + 20px */
+  width: 19.2vw !important;
+  min-width: 19.2vw !important;
+  max-width: 19.2vw !important;
+  height: 17px !important;
+  font: 700 9px/15px Georgia, serif !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-cooldown-bar {
+  top: 7px !important; /* previous -13px + 20px */
+  width: 19.2vw !important;
+  min-width: 19.2vw !important;
+  max-width: 19.2vw !important;
+  height: 7px !important;
+}
+
+/* Wind-up bar stays 20px above HP, and is shortened proportionally. */
+#battle-view #combat-slots.duel-scene-layout .enemy-windup-bar {
+  top: -34px !important; /* previous -54px + 20px */
+  width: 67px !important;
+}
+
+/* Status icons stay above the wind-up bar with a compact, consistent gap. */
+#battle-view #combat-slots.duel-scene-layout .enemy-status-container {
+  top: -56px !important; /* previous -76px + 20px */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 22 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+/* Player indicators already have their own 20px-lowered bars.
+   Lower the status row by the same amount to preserve their relationship. */
+#battle-view #combat-slots.duel-scene-layout .player-status-container,
+#battle-view #combat-slots.duel-scene-layout #player-status-container {
+  top: -62px !important; /* previous -82px + 20px */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 22 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+/* The level badge is useful in exploration, but redundant in the duel. */
+#battle-view #combat-slots.duel-scene-layout .world-scene-level {
+  display: none !important;
+}
+
+/* Strong, broad contact shadows. Keep them inside the character slots,
+   above the scene background and beneath the sprite artwork. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) .enemy-shadow,
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) .miniboss-shadow {
+  left: 50% !important;
+  bottom: 1px !important;
+  width: 112% !important;
+  height: 25px !important;
+  transform: translateX(-50%) !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0,0,0,.98) 0%,
+    rgba(0,0,0,.82) 42%,
+    rgba(0,0,0,.35) 68%,
+    transparent 92%) !important;
+  filter: blur(3px) !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
+  left: 50% !important;
+  bottom: 1px !important;
+  width: 112% !important;
+  height: 28px !important;
+  transform: translateX(-50%) !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0,0,0,.98) 0%,
+    rgba(0,0,0,.82) 42%,
+    rgba(0,0,0,.35) 68%,
+    transparent 92%) !important;
+  filter: blur(3px) !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-avatar {
+  z-index: 3 !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout .enemy-slot {
+  z-index: 3 !important;
+}
+
