@@ -6329,3 +6329,59 @@ box-shadow:
   z-index: 3 !important;
 }
 
+
+
+/* Duel final tuning: matching HP typography and animation-following shadows. */
+#battle-view #combat-slots.duel-scene-layout #player-health-bar,
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  height: 15px !important;
+  font-size: 10px !important;
+  line-height: 13px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Player indicators: 10px lower for HP/cooldown, status row another 20px. */
+#battle-view #combat-slots.duel-scene-layout #player-health-bar {
+  top: -10px !important;
+}
+#battle-view #combat-slots.duel-scene-layout #player-cooldown-bar {
+  top: 11px !important;
+}
+#battle-view #combat-slots.duel-scene-layout .player-status-container,
+#battle-view #combat-slots.duel-scene-layout #player-status-container {
+  top: -42px !important;
+}
+
+/* The player shadow is nested inside #player-avatar by the view setup,
+   so it inherits every attack/hit/dodge transform from the animated sprite. */
+#battle-view #combat-slots.duel-scene-layout #player-avatar .player-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 1px !important;
+  width: 112% !important;
+  height: 28px !important;
+  transform: translateX(-50%) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* Enemy shadow mirrors the enemy sprite's lateral attack/hit movement. */
+#battle-view #combat-slots.duel-scene-layout .enemy-shadow.hit {
+  animation: duelEnemyShadowHit 320ms ease-out !important;
+}
+#battle-view #combat-slots.duel-scene-layout .enemy-shadow.attack {
+  animation: duelEnemyShadowAttack 230ms ease-out !important;
+}
+@keyframes duelEnemyShadowHit {
+  0%, 100% { transform: translateX(-50%) translateX(0); }
+  20% { transform: translateX(-50%) translateX(10px); }
+  35% { transform: translateX(-50%) translateX(-5px); }
+  50% { transform: translateX(-50%) translateX(5px); }
+  70% { transform: translateX(-50%) translateX(-3px); }
+}
+@keyframes duelEnemyShadowAttack {
+  0%, 100% { transform: translateX(-50%) translateX(0) scale(1); }
+  40% { transform: translateX(-50%) translateX(-10px) scale(1.05); }
+}
+
