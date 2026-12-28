@@ -6163,3 +6163,64 @@ box-shadow:
   transform: translateX(-50%) !important;
 }
 
+
+
+/* Duel micro-adjustments after mobile screenshot review. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+  left: calc(-3% + 50px) !important; /* +10px right */
+  bottom: 10px !important;           /* +5px up */
+}
+
+/* Move the active enemy's complete slot, including its bars and shadow,
+   15px right and 15px up from the previous duel placement. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) {
+  transform: translate(calc(-50% + 30px), calc(-50% - 1px)) scale(1.10) !important;
+}
+
+/* Lift the enemy ground shadow to meet the sprite's feet. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) .enemy-shadow,
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) .miniboss-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 15px !important;
+  width: 82% !important;
+  height: 18px !important;
+  transform: translateX(-50%) !important;
+  z-index: 2 !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+/* Restore a clearly visible ground shadow under the player. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
+  position: absolute !important;
+  display: block !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 76% !important;
+  height: 21px !important;
+  transform: translateX(-50%) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0,0,0,.92) 0%,
+    rgba(0,0,0,.64) 48%,
+    rgba(0,0,0,0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: .95 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-avatar {
+  z-index: 3 !important;
+}
+
+/* Lower the player's HP and cooldown rails by 20px without moving the enemy UI. */
+#battle-view #combat-slots.duel-scene-layout #player-health-bar {
+  top: -20px !important;
+}
+#battle-view #combat-slots.duel-scene-layout #player-cooldown-bar {
+  top: 1px !important;
+}
+
