@@ -408,13 +408,21 @@ function playPlayerAnimation(className){
 
 function playEnemyAnimation(className, slotIndex){
     const enemySlot = document.getElementById(`enemy-slot-${slotIndex}`);
+    const enemyShadow = enemySlot?.parentElement?.querySelector(".enemy-shadow");
 
     enemySlot.classList.remove(className);
+    enemyShadow?.classList.remove(className);
     void enemySlot.offsetWidth;
     enemySlot.classList.add(className);
-  
+
+    // Mirror lateral sprite motion on the ground shadow.
+    if (className === "attack" || className === "hit") {
+        enemyShadow?.classList.add(className);
+    }
+
     enemySlot.addEventListener("animationend", () => {
         enemySlot.classList.remove(className);
+        enemyShadow?.classList.remove(className);
     }, { once:true });
 }
 
