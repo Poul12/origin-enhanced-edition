@@ -513,6 +513,7 @@ function renderOptions() {
   const resources = gameState.resources;
 
   sceneRoot?.classList.toggle("world-scene-layout", !world.inCombat);
+  sceneRoot?.classList.toggle("duel-scene-layout", !!world.inCombat);
   root?.classList.toggle("world-scene-options", !world.inCombat);
   if (!world.inCombat && typeof renderPlayerAvatar === "function") renderPlayerAvatar();
 
