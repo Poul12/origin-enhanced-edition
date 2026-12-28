@@ -5755,8 +5755,8 @@ box-shadow:
   bottom: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  transform: translateX(-50%) !important;
-  transform-origin: center bottom !important;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
   pointer-events: none !important;
 }
 
@@ -5829,7 +5829,7 @@ box-shadow:
   margin: 0 !important;
   object-fit: contain !important;
   object-position: center bottom !important;
-  transform: translateX(-50%) scaleX(-1) !important;
+  transform: translateX(-50%) scaleX(-1);
   filter:
     drop-shadow(0 7px 5px rgba(0,0,0,.66))
     drop-shadow(0 2px 2px rgba(0,0,0,.8)) !important;
