@@ -6104,3 +6104,62 @@ box-shadow:
     height: 68% !important;
   }
 }
+
+
+/* =========================================================
+   Duel follow-up: player anchor, selected target anchor and
+   identical health/cooldown indicator dimensions.
+   ========================================================= */
+
+/* Player: +15px right and +30px up from the previous duel placement. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+  left: calc(-3% + 40px) !important;
+  bottom: 5px !important;
+}
+
+/* The selected enemy always inherits exploration position #3,
+   regardless of which exploreOptions index was selected.
+   Do not use nth-child here: hidden/faded slots change DOM order. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) {
+  left: 60% !important;
+  right: auto !important;
+  top: 59% !important;
+  bottom: auto !important;
+  width: clamp(58px, 19vw, 104px) !important;
+  height: clamp(104px, 34vw, 180px) !important;
+  transform: translate(calc(-50% + 15px), calc(-50% + 14px)) scale(1.10) !important;
+  transform-origin: center bottom !important;
+  z-index: 12 !important;
+}
+
+/* Both permanent HP bars use the same rendered width, height and type. */
+#battle-view #combat-slots.duel-scene-layout #player-health-bar,
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  left: 50% !important;
+  width: 24vw !important;
+  min-width: 24vw !important;
+  max-width: 24vw !important;
+  height: 17px !important;
+  box-sizing: border-box !important;
+  transform: translateX(-50%) !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-health-bar,
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  font: 700 9px/15px Georgia, serif !important;
+  letter-spacing: .15px !important;
+  color: #fff3dc !important;
+  text-shadow: 1px 1px 2px #000, 0 0 4px #000 !important;
+}
+
+/* Keep the blue cooldown rails equally wide as well. */
+#battle-view #combat-slots.duel-scene-layout #player-cooldown-bar,
+#battle-view #combat-slots.duel-scene-layout .enemy-cooldown-bar {
+  left: 50% !important;
+  width: 24vw !important;
+  min-width: 24vw !important;
+  max-width: 24vw !important;
+  height: 7px !important;
+  transform: translateX(-50%) !important;
+}
+
