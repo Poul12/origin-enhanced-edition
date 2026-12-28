@@ -388,6 +388,14 @@ function renderPlayerCombatSlot(enemy){
     //renderPlayerCooldown();
   
     renderPlayerAvatar();
+
+    // Parent the ground shadow to the animated avatar so it follows
+    // attack, hit and dodge transforms instead of remaining at slot origin.
+    const playerShadow = document.getElementById("player-shadow");
+    const playerAvatar = document.getElementById("player-avatar");
+    if (playerShadow && playerAvatar && playerShadow.parentElement !== playerAvatar) {
+      playerAvatar.insertBefore(playerShadow, playerAvatar.firstChild);
+    }
 }
 
 function setResolvedCombatImage(img, path) {
