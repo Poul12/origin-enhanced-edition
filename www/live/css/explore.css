@@ -5965,3 +5965,142 @@ box-shadow:
     bottom: 15% !important;
   }
 }
+
+
+/* =========================================================
+   Duel placement correction — reuse the exploration ground plane.
+   Keep the exploration avatar anchor and place the active enemy
+   on exploration target slot #3 (nearest foreground target).
+   ========================================================= */
+
+#battle-view #combat-slots.duel-scene-layout {
+  height: clamp(300px, 51vh, 430px) !important;
+  margin-top: -114px !important;
+  overflow: visible !important;
+}
+
+/* Exact player anchor used by the world-scene exploration layout. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+  left: calc(-3% + 25px) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -25px !important;
+  width: 32% !important;
+  height: 68% !important;
+}
+
+/* Restore the exploration slot coordinate system instead of stacking
+   every possible enemy at the far-right edge. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot {
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: clamp(58px, 19vw, 104px) !important;
+  height: clamp(104px, 34vw, 180px) !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center bottom !important;
+}
+
+/* Exploration positions, with the third slot being the close target. */
+#battle-view #combat-slots.duel-scene-layout .explore-slot:nth-child(1) {
+  left: 34% !important;
+  top: 49% !important;
+  transform: translate(calc(-50% + 15px), calc(-50% + 10px)) scale(.76) !important;
+  z-index: 3 !important;
+}
+#battle-view #combat-slots.duel-scene-layout .explore-slot:nth-child(2) {
+  left: 47% !important;
+  top: 35% !important;
+  transform: translate(calc(-50% + 15px), calc(-50% + 17px)) scale(.68) !important;
+  z-index: 2 !important;
+}
+#battle-view #combat-slots.duel-scene-layout .explore-slot:nth-child(3) {
+  left: 60% !important;
+  top: 59% !important;
+  transform: translate(calc(-50% + 15px), calc(-50% + 14px)) scale(1.02) !important;
+  z-index: 5 !important;
+}
+#battle-view #combat-slots.duel-scene-layout .explore-slot:nth-child(4) {
+  left: 76% !important;
+  top: 46% !important;
+  transform: translate(calc(-50% + 25px), calc(-50% + 10px)) scale(.78) !important;
+  z-index: 4 !important;
+}
+
+/* Preserve the world-scene sprite grounding and silhouette sizing. */
+#battle-view #combat-slots.duel-scene-layout .enemy-slot {
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -4% !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 132% !important;
+  max-height: 108% !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: translateX(-50%) scaleX(-1);
+}
+
+/* Shorter bars are proportional to each character's own slot width. */
+#battle-view #combat-slots.duel-scene-layout .enemy-health-bar {
+  top: -34px !important;
+  left: 50% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 17px !important;
+  transform: translateX(-50%) !important;
+}
+#battle-view #combat-slots.duel-scene-layout .enemy-cooldown-bar {
+  top: -13px !important;
+  left: 50% !important;
+  width: 94% !important;
+  transform: translateX(-50%) !important;
+}
+#battle-view #combat-slots.duel-scene-layout .enemy-windup-bar {
+  top: -54px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+#battle-view #combat-slots.duel-scene-layout .enemy-status-container {
+  top: -76px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-health-bar {
+  top: -40px !important;
+  left: 50% !important;
+  width: 76% !important;
+  max-width: 76% !important;
+  transform: translateX(-50%) !important;
+}
+#battle-view #combat-slots.duel-scene-layout #player-cooldown-bar {
+  top: -19px !important;
+  left: 50% !important;
+  width: 74% !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Raise the complete combat control cluster slightly so it remains
+   comfortably inside the forest background on short mobile screens. */
+#battle-view #attack-dialog-box .combat-action-row,
+#battle-view #attack-dialog-box .combat-skills-grid,
+#battle-view #attack-dialog-box .combat-bottom-row {
+  transform: translateY(-16px) !important;
+}
+
+@media (max-width: 390px) {
+  #battle-view #combat-slots.duel-scene-layout {
+    height: clamp(300px, 51vh, 430px) !important;
+    margin-top: -114px !important;
+  }
+
+  #battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+    left: calc(-3% + 25px) !important;
+    bottom: -25px !important;
+    width: 32% !important;
+    height: 68% !important;
+  }
+}
