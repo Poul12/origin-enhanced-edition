@@ -5516,3 +5516,187 @@ box-shadow:
   max-width: 82% !important;
   max-height: 82% !important;
 }
+
+/* =========================================================
+   ORIGIN DUEL VISUAL PASS
+   Visual-only skin for the existing duel DOM.
+   Keep combat state, timers, event handlers and IDs untouched.
+   ========================================================= */
+
+#battle-view #combat-slots:not(.world-scene-layout) #player-combat-slot,
+#battle-view #combat-slots:not(.world-scene-layout) .explore-slot {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* In duel mode, show the character/enemy sprites directly on the scene.
+   The old per-slot scenery panels and decorative character frame are hidden. */
+#battle-view #combat-slots:not(.world-scene-layout) #player-frame,
+#battle-view #combat-slots:not(.world-scene-layout) #player-slot-bg,
+#battle-view #combat-slots:not(.world-scene-layout) .slot-bg,
+#battle-view #combat-slots:not(.world-scene-layout) .slot-frame {
+  display: none !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-slot {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+  filter:
+    drop-shadow(0 5px 5px rgba(0, 0, 0, .62))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, .8)) !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) #player-combat-slot .player-layer {
+  filter:
+    drop-shadow(0 4px 4px rgba(0, 0, 0, .58))
+    brightness(1.08) contrast(1.04) !important;
+}
+
+/* Player and enemy contact shadows stay visible beneath the sprite artwork. */
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-shadow,
+#battle-view #combat-slots:not(.world-scene-layout) #player-combat-slot .player-shadow {
+  display: block !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 0, 0, .92) 0%,
+    rgba(0, 0, 0, .62) 48%,
+    rgba(0, 0, 0, 0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: .9 !important;
+  pointer-events: none !important;
+}
+
+/* Shared ornate health-bar treatment. */
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-health-bar {
+  top: -52px !important;
+  bottom: auto !important;
+  height: 17px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d2a65c !important;
+  border-radius: 7px !important;
+  background: linear-gradient(180deg, #24201b, #070809 72%) !important;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, .9),
+    inset 0 1px 2px rgba(255, 231, 173, .22),
+    inset 0 -2px 3px rgba(0, 0, 0, .9) !important;
+  overflow: hidden !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-health-fill {
+  background: linear-gradient(180deg, #ff6660 0%, #d51e1e 48%, #790909 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 220, 220, .35) !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-health-text {
+  font: 700 9px/15px Georgia, serif !important;
+  letter-spacing: .15px;
+  color: #fff3dc !important;
+  text-shadow: 1px 1px 2px #000, 0 0 4px #000 !important;
+}
+
+/* Cooldown is a slimmer blue rail directly below HP. */
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-cooldown-bar {
+  top: -31px !important;
+  bottom: auto !important;
+  height: 7px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #8e9ba8 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #1d2730, #080c12) !important;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, .85),
+    inset 0 1px 2px rgba(255, 255, 255, .16) !important;
+  overflow: hidden !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-cooldown-fill {
+  background: linear-gradient(90deg, #45d9ff 0%, #1685d4 58%, #15518f 100%) !important;
+  box-shadow: 0 0 5px rgba(52, 177, 255, .55) !important;
+}
+
+/* Windup remains hidden until the existing .show state is applied.
+   When active, it appears above HP and uses a warm warning colour. */
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-windup-bar {
+  top: -72px !important;
+  bottom: auto !important;
+  width: 84px !important;
+  height: 6px !important;
+  border: 1px solid rgba(226, 178, 94, .9) !important;
+  background: rgba(8, 10, 12, .92) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .8), inset 0 1px 2px rgba(255, 255, 255, .12) !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-windup-bar .windup-fill {
+  background: linear-gradient(90deg, #ffe08a, #ff9a27 58%, #d83a20) !important;
+  box-shadow: 0 0 7px rgba(255, 142, 35, .75) !important;
+}
+
+/* Status icons form a compact row beneath the two permanent bars. */
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-status-container,
+#battle-view #combat-slots:not(.world-scene-layout) .player-status-container,
+#battle-view #combat-slots:not(.world-scene-layout) #player-status-container {
+  top: -10px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 3px;
+  width: max-content;
+  max-width: 100%;
+  min-height: 18px;
+  padding: 1px 3px;
+  box-sizing: border-box;
+  border: 1px solid rgba(174, 139, 79, .58);
+  border-radius: 6px;
+  background: rgba(5, 7, 9, .78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .72), inset 0 1px 2px rgba(255, 231, 173, .1);
+  z-index: 16;
+  pointer-events: none;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) .enemy-status-container:empty,
+#battle-view #combat-slots:not(.world-scene-layout) .player-status-container:empty,
+#battle-view #combat-slots:not(.world-scene-layout) #player-status-container:empty {
+  display: none !important;
+}
+
+/* Player bars use the same positions and finish as the enemy bars. */
+#battle-view #combat-slots:not(.world-scene-layout) #player-health-bar {
+  top: -52px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 93% !important;
+  height: 17px !important;
+  transform: translateX(-50%);
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) #player-cooldown-bar {
+  top: -31px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 90% !important;
+  height: 7px !important;
+  transform: translateX(-50%);
+  border: 1px solid #8e9ba8 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #1d2730, #080c12) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .85), inset 0 1px 2px rgba(255, 255, 255, .16) !important;
+  overflow: hidden !important;
+}
+
+#battle-view #combat-slots:not(.world-scene-layout) #player-cooldown-fill {
+  background: linear-gradient(90deg, #45d9ff 0%, #1685d4 58%, #15518f 100%) !important;
+  box-shadow: 0 0 5px rgba(52, 177, 255, .55) !important;
+}
+
