@@ -326,9 +326,7 @@ async function startCombat(i) {
   
   await wait(950);
   
-  if(enemy.type !== `mini_boss`) {
-    vsSymbolAnimationShow();
-  }
+  // VS overlay removed from the duel presentation.
   
   gameState.combat.isStart = true;
   
