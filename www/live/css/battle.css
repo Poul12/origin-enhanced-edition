@@ -2103,12 +2103,12 @@ body.critical-shake {
 }
 
 @keyframes enemyHit{
-    0%   { transform:translateZ(0) translateX(0) scaleX(-1); }
-    20%  { transform:translateZ(0) translateX(4px) scaleX(-1); }
-    35%  { transform:translateZ(0) translateX(-2px) scaleX(-1); }
-    50%  { transform:translateZ(0) translateX(1.5px) scaleX(-1); }
-    70%  { transform:translateZ(0) translateX(-1px) scaleX(-1); }
-    100% { transform:translateZ(0) translateX(0) scaleX(-1); }
+    0%   { transform:translateX(-50%) translateX(0) translateZ(0) scaleX(-1); }
+    20%  { transform:translateX(-50%) translateX(4px) translateZ(0) scaleX(-1); }
+    35%  { transform:translateX(-50%) translateX(-2px) translateZ(0) scaleX(-1); }
+    50%  { transform:translateX(-50%) translateX(1.5px) translateZ(0) scaleX(-1); }
+    70%  { transform:translateX(-50%) translateX(-1px) translateZ(0) scaleX(-1); }
+    100% { transform:translateX(-50%) translateX(0) translateZ(0) scaleX(-1); }
 }
 
 .enemy-slot.attack{}
@@ -2118,9 +2118,9 @@ body.critical-shake {
 }
 
 @keyframes enemyAttack{
-    0%   { transform:translateZ(0) translateX(0) scale(1) scaleX(-1); }
-    40%  { transform:translateZ(0) translateX(-5px) scale(1.02) scaleX(-1); }
-    100% { transform:translateZ(0) translateX(0) scale(1) scaleX(-1); }
+    0%   { transform:translateX(-50%) translateX(0) translateZ(0) scale(1) scaleX(-1); }
+    40%  { transform:translateX(-50%) translateX(-5px) translateZ(0) scale(1.02) scaleX(-1); }
+    100% { transform:translateX(-50%) translateX(0) translateZ(0) scale(1) scaleX(-1); }
 }
 
 
