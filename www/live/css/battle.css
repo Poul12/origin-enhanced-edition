@@ -2104,10 +2104,10 @@ body.critical-shake {
 
 @keyframes enemyHit{
     0%   { transform:translateX(-50%) translateX(0) translateZ(0) scaleX(-1); }
-    20%  { transform:translateX(-50%) translateX(4px) translateZ(0) scaleX(-1); }
-    35%  { transform:translateX(-50%) translateX(-2px) translateZ(0) scaleX(-1); }
-    50%  { transform:translateX(-50%) translateX(1.5px) translateZ(0) scaleX(-1); }
-    70%  { transform:translateX(-50%) translateX(-1px) translateZ(0) scaleX(-1); }
+    20%  { transform:translateX(-50%) translateX(-2.5px) translateZ(0) scaleX(-1); }
+    35%  { transform:translateX(-50%) translateX(1.25px) translateZ(0) scaleX(-1); }
+    50%  { transform:translateX(-50%) translateX(-1px) translateZ(0) scaleX(-1); }
+    70%  { transform:translateX(-50%) translateX(.5px) translateZ(0) scaleX(-1); }
     100% { transform:translateX(-50%) translateX(0) translateZ(0) scaleX(-1); }
 }
 
@@ -2119,7 +2119,7 @@ body.critical-shake {
 
 @keyframes enemyAttack{
     0%   { transform:translateX(-50%) translateX(0) translateZ(0) scale(1) scaleX(-1); }
-    40%  { transform:translateX(-50%) translateX(-5px) translateZ(0) scale(1.02) scaleX(-1); }
+    40%  { transform:translateX(-50%) translateX(3px) translateZ(0) scale(1.02) scaleX(-1); }
     100% { transform:translateX(-50%) translateX(0) translateZ(0) scale(1) scaleX(-1); }
 }
 
