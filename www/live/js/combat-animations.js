@@ -432,12 +432,12 @@ function playEnemyAnimation(className, slotIndex){
         const shadowMotion = {
             attack: [
                 { translate: "0px 0px" },
-                { translate: "3px 0px", offset: 0.4 },
+                { translate: "-3px 0px", offset: 0.4 },
                 { translate: "0px 0px" }
             ],
             hit: [
                 { translate: "0px 0px" },
-                { translate: "-2.5px 0px", offset: 0.2 },
+                { translate: "2.5px 0px", offset: 0.2 },
                 { translate: "1.25px 0px", offset: 0.35 },
                 { translate: "-1px 0px", offset: 0.5 },
                 { translate: "0.5px 0px", offset: 0.7 },
