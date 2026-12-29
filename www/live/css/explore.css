@@ -6391,3 +6391,20 @@ box-shadow:
 #battle-view #combat-slots.duel-scene-layout .enemy-windup-bar {
   top: -28px !important;
 }
+
+
+/* Duel player shadow: position the sibling shadow directly under the feet. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 12px !important;
+  width: 76% !important;
+  height: 21px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.92) 0%, rgba(0,0,0,.64) 48%, rgba(0,0,0,0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: .95 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
