@@ -6408,3 +6408,23 @@ box-shadow:
   z-index: 2 !important;
   pointer-events: none !important;
 }
+
+
+/* Duel HUD spacing refinement: lower the complete HUD slightly, with a deeper skill-grid drop. */
+#battle-view #attack-dialog-box .combat-action-row,
+#battle-view #attack-dialog-box .combat-bottom-row {
+  transform: translateY(-9px) !important;
+}
+
+#battle-view #attack-dialog-box .combat-skills-grid {
+  transform: translateY(7px) !important;
+  grid-template-columns: repeat(3, 46px) !important;
+  column-gap: 7px !important;
+  row-gap: 3px !important;
+  justify-content: center !important;
+}
+
+#battle-view #attack-dialog-box .combat-skills-grid .skill-position-number {
+  right: 0 !important;
+  bottom: 0 !important;
+}
