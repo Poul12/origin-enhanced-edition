@@ -4493,23 +4493,8 @@ box-shadow:
   isolation: isolate !important;
 }
 #combat-slots.world-scene-layout #player-combat-slot .player-avatar::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 13% !important;
-  width: 64% !important;
-  height: 18px !important;
-  transform: translateX(-50%) !important;
-  border-radius: 50% !important;
-  background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.98) 0%,
-    rgba(0,0,0,.72) 38%,
-    rgba(0,0,0,.30) 68%,
-    rgba(0,0,0,0) 94%) !important;
-  filter: blur(3px) !important;
-  opacity: 1 !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
+  content: none !important;
+  display: none !important;
 }
 #combat-slots.world-scene-layout #player-combat-slot .player-avatar .player-layer {
   z-index: 1 !important;
