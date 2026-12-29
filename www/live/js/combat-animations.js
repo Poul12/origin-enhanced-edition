@@ -396,45 +396,18 @@ function spawnSingleEffect(type, targetEl, config = {}) {
 
 function playPlayerAnimation(className){
     const avatar = document.getElementById("player-avatar");
-    const shadow = document.getElementById("player-shadow");
+    if (!avatar) return;
+
+    // The ground shadow is a child of the animated avatar, so every
+    // attack/hit/dodge transform is inherited by the shadow automatically.
+    const shadow = avatar.querySelector("#player-shadow");
+    if (shadow) {
+        shadow.style.translate = "0px 0px";
+    }
 
     avatar.classList.remove(className);
     void avatar.offsetWidth;
     avatar.classList.add(className);
-
-    // Animate the ground shadow independently with the same displacement.
-    // It remains a sibling of the avatar so it is not double-transformed.
-    if (shadow) {
-        shadow.getAnimations().forEach(animation => animation.cancel());
-        const shadowMotion = {
-            attack: [
-                { transform: "translateX(-50%) translateX(0) scale(1)" },
-                { transform: "translateX(-50%) translateX(10px) scale(1.05)", offset: 0.4 },
-                { transform: "translateX(-50%) translateX(0) scale(1)" }
-            ],
-            hit: [
-                { transform: "translateX(-50%) translateX(0)" },
-                { transform: "translateX(-50%) translateX(-8px)", offset: 0.2 },
-                { transform: "translateX(-50%) translateX(4px)", offset: 0.35 },
-                { transform: "translateX(-50%) translateX(-3px)", offset: 0.5 },
-                { transform: "translateX(-50%) translateX(2px)", offset: 0.7 },
-                { transform: "translateX(-50%) translateX(0)" }
-            ],
-            dodge: [
-                { transform: "translateX(-50%) translate(0,0)" },
-                { transform: "translateX(-50%) translate(-14px,-8px)", offset: 0.3 },
-                { transform: "translateX(-50%) translate(0,0)" }
-            ]
-        };
-        const durations = { attack: 230, hit: 280, dodge: 220 };
-        if (shadowMotion[className]) {
-            shadow.animate(shadowMotion[className], {
-                duration: durations[className],
-                easing: "ease-out",
-                fill: "none"
-            });
-        }
-    }
 
     avatar.addEventListener("animationend", () => {
         avatar.classList.remove(className);
@@ -443,29 +416,30 @@ function playPlayerAnimation(className){
 
 function playEnemyAnimation(className, slotIndex){
     const enemySlot = document.getElementById(`enemy-slot-${slotIndex}`);
-    const enemyShadow = enemySlot?.parentElement?.querySelector(".enemy-shadow");
+    if (!enemySlot) return;
+    const enemyShadow = enemySlot.parentElement?.querySelector(".enemy-shadow");
 
     enemySlot.classList.remove(className);
     void enemySlot.offsetWidth;
     enemySlot.classList.add(className);
 
-    // Drive the shadow with Web Animations rather than a CSS class:
-    // this avoids competing transform rules and keeps it in step with the sprite.
+    // Animate the individual translate property. The shadow's CSS transform
+    // is used for centering and may be !important; translate does not override it.
     if (enemyShadow) {
         enemyShadow.getAnimations().forEach(animation => animation.cancel());
         const shadowMotion = {
             attack: [
-                { transform: "translateX(-50%) translateX(0) scale(1)" },
-                { transform: "translateX(-50%) translateX(-10px) scale(1.05)", offset: 0.4 },
-                { transform: "translateX(-50%) translateX(0) scale(1)" }
+                { translate: "0px 0px" },
+                { translate: "-10px 0px", offset: 0.4 },
+                { translate: "0px 0px" }
             ],
             hit: [
-                { transform: "translateX(-50%) translateX(0)" },
-                { transform: "translateX(-50%) translateX(10px)", offset: 0.2 },
-                { transform: "translateX(-50%) translateX(-5px)", offset: 0.35 },
-                { transform: "translateX(-50%) translateX(5px)", offset: 0.5 },
-                { transform: "translateX(-50%) translateX(-3px)", offset: 0.7 },
-                { transform: "translateX(-50%) translateX(0)" }
+                { translate: "0px 0px" },
+                { translate: "10px 0px", offset: 0.2 },
+                { translate: "-5px 0px", offset: 0.35 },
+                { translate: "5px 0px", offset: 0.5 },
+                { translate: "-3px 0px", offset: 0.7 },
+                { translate: "0px 0px" }
             ]
         };
         const durations = { attack: 230, hit: 320 };
