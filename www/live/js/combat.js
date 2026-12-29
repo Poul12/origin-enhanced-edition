@@ -436,6 +436,16 @@ function renderPlayerAvatar() {
   const playerHead = document.getElementById("player-head");
   const playerHands = document.getElementById("player-hands");
 
+  // Create the missing contact shadow inside the animated avatar wrapper.
+  // This guarantees it follows the exact same transform as the character.
+  const playerAvatar = document.getElementById("player-avatar");
+  if (playerAvatar && !playerAvatar.querySelector("#player-shadow")) {
+    const playerShadow = document.createElement("div");
+    playerShadow.id = "player-shadow";
+    playerShadow.className = "player-shadow";
+    playerAvatar.insertBefore(playerShadow, playerAvatar.firstChild);
+  }
+
   setResolvedCombatImage(playerBody, basePath + bodyFile);
   setResolvedCombatImage(playerHead, "img/avatar/head.png");
   setResolvedCombatImage(playerHands, basePath + handsFile);
