@@ -394,69 +394,72 @@ function spawnSingleEffect(type, targetEl, config = {}) {
   }, duration);
 }
 
+// Short, screen-space combat nudges. Animate the CSS left position rather
+// than transform: this preserves each sprite's centering and mirror scale.
+function animateCombatNudge(element, deltaX, duration = 250) {
+    if (!element) return;
+    element.getAnimations().forEach(animation => animation.cancel());
+
+    const currentLeft = Number.parseFloat(getComputedStyle(element).left);
+    if (!Number.isFinite(currentLeft)) return;
+
+    const startLeft = `${currentLeft}px`;
+    const peakLeft = `${currentLeft + deltaX}px`;
+
+    element.animate(
+        [
+            { left: startLeft, offset: 0 },
+            { left: peakLeft, offset: 0.34 },
+            { left: startLeft, offset: 1 }
+        ],
+        {
+            duration,
+            easing: "cubic-bezier(0.2, 0.72, 0.28, 1)",
+            fill: "none"
+        }
+    );
+}
+
 function playPlayerAnimation(className){
     const avatar = document.getElementById("player-avatar");
     if (!avatar) return;
 
-    // The visible player shadow is a child of the avatar. It must not be
-    // recreated as a sibling or animated independently: the avatar transform
-    // carries the real shadow with it.
-    const shadow = avatar.querySelector("#player-shadow, .player-shadow");
-    if (shadow) {
-        shadow.getAnimations().forEach(animation => animation.cancel());
-        shadow.style.translate = "0px 0px";
-    }
-
-    avatar.classList.remove(className);
-    void avatar.offsetWidth;
-    avatar.classList.add(className);
-
-    avatar.addEventListener("animationend", () => {
+    avatar.classList.remove("attack", "hit");
+    if (className === "attack") {
+        animateCombatNudge(avatar, 6, 250);
+    } else if (className === "hit") {
+        animateCombatNudge(avatar, -6, 250);
+    } else {
         avatar.classList.remove(className);
-    }, { once:true });
+        void avatar.offsetWidth;
+        avatar.classList.add(className);
+    }
 }
 
 function playEnemyAnimation(className, slotIndex){
     const enemySlot = document.getElementById(`enemy-slot-${slotIndex}`);
     if (!enemySlot) return;
 
-    const enemyShadow = enemySlot.parentElement?.querySelector(".enemy-shadow, .miniboss-shadow");
-    enemySlot.classList.remove(className);
-    void enemySlot.offsetWidth;
-    enemySlot.classList.add(className);
+    const enemyShadow = enemySlot.parentElement?.querySelector(
+        ".enemy-shadow, .miniboss-shadow"
+    );
 
-    // Mirror-aware, small shadow displacement. The sprite and its shadow
-    // move in the same physical direction and return to their exact anchors.
+    enemySlot.classList.remove("attack", "hit");
     if (enemyShadow) {
         enemyShadow.getAnimations().forEach(animation => animation.cancel());
-        const shadowMotion = {
-            attack: [
-                { translate: "0px 0px" },
-                { translate: "-3px 0px", offset: 0.4 },
-                { translate: "0px 0px" }
-            ],
-            hit: [
-                { translate: "0px 0px" },
-                { translate: "2.5px 0px", offset: 0.2 },
-                { translate: "1.25px 0px", offset: 0.35 },
-                { translate: "-1px 0px", offset: 0.5 },
-                { translate: "0.5px 0px", offset: 0.7 },
-                { translate: "0px 0px" }
-            ]
-        };
-        const durations = { attack: 230, hit: 320 };
-        if (shadowMotion[className]) {
-            enemyShadow.animate(shadowMotion[className], {
-                duration: durations[className],
-                easing: "ease-out",
-                fill: "none"
-            });
-        }
     }
 
-    enemySlot.addEventListener("animationend", () => {
-        enemySlot.classList.remove(className);
-    }, { once:true });
+    // The enemy faces the player: attack moves left, impact recoil moves right.
+    const deltaX = className === "attack" ? -6 : className === "hit" ? 6 : null;
+    if (deltaX !== null) {
+        animateCombatNudge(enemySlot, deltaX, 250);
+        // The enemy shadow is a sibling of the sprite, so it receives the
+        // exact same screen-space displacement and timing explicitly.
+        animateCombatNudge(enemyShadow, deltaX, 250);
+    } else {
+        void enemySlot.offsetWidth;
+        enemySlot.classList.add(className);
+    }
 }
 
 let whirlwindSwingDirection = false;
