@@ -6459,3 +6459,33 @@ box-shadow:
 #battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
   bottom: 20px !important;
 }
+
+
+/* Duel HUD refinement: title/grid/shadow offsets and scale the complete action-control assembly. */
+#battle-view #attack-dialog-box .combat-action-row,
+#battle-view #attack-dialog-box .combat-bottom-row {
+  transform: translateY(1px) !important;
+}
+
+#battle-view #attack-dialog-box .combat-skills-grid {
+  transform: translateY(25px) !important;
+}
+
+#battle-view #attack-dialog-box .combat-location-title-slot .location-name-container {
+  transform: translateY(15px) !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
+  bottom: 30px !important;
+}
+
+/* Scale the wrapper, not just the button face: this scales the outer frame,
+   rarity face, icon artwork and guard ring together around the same center. */
+#battle-view #attack-dialog-box .combat-action-row .attack-wrapper {
+  transform: scale(1.2) !important;
+  transform-origin: center center !important;
+}
+
+#battle-view #attack-dialog-box .combat-action-row .attack-wrapper .attack-button {
+  transform: none !important;
+}
