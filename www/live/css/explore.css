@@ -6428,3 +6428,34 @@ box-shadow:
   right: 0 !important;
   bottom: 0 !important;
 }
+
+
+/* Duel HUD follow-up: +5px overall, deeper skill grid, lower location ribbon, larger action controls. */
+#battle-view #attack-dialog-box .combat-action-row,
+#battle-view #attack-dialog-box .combat-bottom-row {
+  transform: translateY(-4px) !important;
+}
+
+#battle-view #attack-dialog-box .combat-skills-grid {
+  transform: translateY(32px) !important;
+  column-gap: 5px !important;
+}
+
+#battle-view #attack-dialog-box .combat-skills-grid .skill-position-number {
+  width: 15px !important;
+  height: 15px !important;
+  font-size: 10px !important;
+}
+
+#battle-view #attack-dialog-box .combat-location-title-slot .location-name-container {
+  transform: translateY(10px) !important;
+}
+
+#battle-view #attack-dialog-box .combat-action-row .attack-button {
+  transform: scale(1.2) !important;
+  transform-origin: center center !important;
+}
+
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
+  bottom: 20px !important;
+}
