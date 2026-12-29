@@ -418,6 +418,54 @@ function playPlayerAnimation(className){
         const shadowMotion = {
             attack: [
                 { translate: "0px 0px" },
+                { translate: "5px 0px", offset: 0.4 },
+                { translate: "0px 0px" }
+            ],
+            hit: [
+                { translate: "0px 0px" },
+                { translate: "-4px 0px", offset: 0.2 },
+                { translate: "2px 0px", offset: 0.35 },
+                { translate: "-1.5px 0px", offset: 0.5 },
+                { translate: "1px 0px", offset: 0.7 },
+                { translate: "0px 0px" }
+            ],
+            dodge: [
+                { translate: "0px 0px" },
+                { translate: "-14px -8px", offset: 0.3 },
+                { translate: "0px 0px" }
+            ]
+        };
+        const durations = { attack: 230, hit: 280, dodge: 220 };
+        if (shadowMotion[className]) {
+            shadow.animate(shadowMotion[className], {
+                duration: durations[className],
+                easing: "ease-out",
+                fill: "none"
+            });
+        }
+    }
+
+    avatar.addEventListener("animationend", () => {
+        avatar.classList.remove(className);
+    }, { once:true });
+}
+
+function playEnemyAnimation(className, slotIndex){
+    const enemySlot = document.getElementById(`enemy-slot-${slotIndex}`);
+    if (!enemySlot) return;
+    const enemyShadow = enemySlot.parentElement?.querySelector(".enemy-shadow");
+
+    enemySlot.classList.remove(className);
+    void enemySlot.offsetWidth;
+    enemySlot.classList.add(className);
+
+    // Animate the individual translate property. The shadow's CSS transform
+    // is used for centering and may be !important; translate does not override it.
+    if (enemyShadow) {
+        enemyShadow.getAnimations().forEach(animation => animation.cancel());
+        const shadowMotion = {
+            attack: [
+                { translate: "0px 0px" },
                 { translate: "-5px 0px", offset: 0.4 },
                 { translate: "0px 0px" }
             ],
