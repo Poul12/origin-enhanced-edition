@@ -394,23 +394,17 @@ function spawnSingleEffect(type, targetEl, config = {}) {
   }, duration);
 }
 
-// Short, screen-space combat nudges. Animate the CSS left position rather
-// than transform: this preserves each sprite's centering and mirror scale.
+// Short screen-space nudge using the independent CSS translate property.
+// Unlike transform/left, this preserves centering, scaling and mirror direction.
 function animateCombatNudge(element, deltaX, duration = 250) {
     if (!element) return;
     element.getAnimations().forEach(animation => animation.cancel());
 
-    const currentLeft = Number.parseFloat(getComputedStyle(element).left);
-    if (!Number.isFinite(currentLeft)) return;
-
-    const startLeft = `${currentLeft}px`;
-    const peakLeft = `${currentLeft + deltaX}px`;
-
     element.animate(
         [
-            { left: startLeft, offset: 0 },
-            { left: peakLeft, offset: 0.34 },
-            { left: startLeft, offset: 1 }
+            { translate: "0px 0px", offset: 0 },
+            { translate: `${deltaX}px 0px`, offset: 0.34 },
+            { translate: "0px 0px", offset: 1 }
         ],
         {
             duration,
