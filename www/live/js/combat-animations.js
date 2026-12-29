@@ -398,52 +398,18 @@ function playPlayerAnimation(className){
     const avatar = document.getElementById("player-avatar");
     if (!avatar) return;
 
-    // The duel shadow must be a sibling of the animated avatar. Create it
-    // when the legacy combat markup does not provide one.
-    const slot = avatar.closest("#player-combat-slot") || avatar.parentElement;
-    let shadow = slot?.querySelector(":scope > .player-shadow");
-    if (!shadow && slot) {
-        shadow = document.createElement("div");
-        shadow.className = "player-shadow";
-        shadow.setAttribute("aria-hidden", "true");
-        slot.insertBefore(shadow, avatar);
+    // The visible player shadow is a child of the avatar. It must not be
+    // recreated as a sibling or animated independently: the avatar transform
+    // carries the real shadow with it.
+    const shadow = avatar.querySelector("#player-shadow, .player-shadow");
+    if (shadow) {
+        shadow.getAnimations().forEach(animation => animation.cancel());
+        shadow.style.translate = "0px 0px";
     }
 
     avatar.classList.remove(className);
     void avatar.offsetWidth;
     avatar.classList.add(className);
-
-    if (shadow) {
-        shadow.getAnimations().forEach(animation => animation.cancel());
-        const shadowMotion = {
-            attack: [
-                { translate: "0px 0px" },
-                { translate: "5px 0px", offset: 0.4 },
-                { translate: "0px 0px" }
-            ],
-            hit: [
-                { translate: "0px 0px" },
-                { translate: "-4px 0px", offset: 0.2 },
-                { translate: "2px 0px", offset: 0.35 },
-                { translate: "-1.5px 0px", offset: 0.5 },
-                { translate: "1px 0px", offset: 0.7 },
-                { translate: "0px 0px" }
-            ],
-            dodge: [
-                { translate: "0px 0px" },
-                { translate: "-14px -8px", offset: 0.3 },
-                { translate: "0px 0px" }
-            ]
-        };
-        const durations = { attack: 230, hit: 280, dodge: 220 };
-        if (shadowMotion[className]) {
-            shadow.animate(shadowMotion[className], {
-                duration: durations[className],
-                easing: "ease-out",
-                fill: "none"
-            });
-        }
-    }
 
     avatar.addEventListener("animationend", () => {
         avatar.classList.remove(className);
@@ -453,28 +419,28 @@ function playPlayerAnimation(className){
 function playEnemyAnimation(className, slotIndex){
     const enemySlot = document.getElementById(`enemy-slot-${slotIndex}`);
     if (!enemySlot) return;
-    const enemyShadow = enemySlot.parentElement?.querySelector(".enemy-shadow");
 
+    const enemyShadow = enemySlot.parentElement?.querySelector(".enemy-shadow, .miniboss-shadow");
     enemySlot.classList.remove(className);
     void enemySlot.offsetWidth;
     enemySlot.classList.add(className);
 
-    // Animate the individual translate property. The shadow's CSS transform
-    // is used for centering and may be !important; translate does not override it.
+    // Mirror-aware, small shadow displacement. The sprite and its shadow
+    // move in the same physical direction and return to their exact anchors.
     if (enemyShadow) {
         enemyShadow.getAnimations().forEach(animation => animation.cancel());
         const shadowMotion = {
             attack: [
                 { translate: "0px 0px" },
-                { translate: "-5px 0px", offset: 0.4 },
+                { translate: "3px 0px", offset: 0.4 },
                 { translate: "0px 0px" }
             ],
             hit: [
                 { translate: "0px 0px" },
-                { translate: "4px 0px", offset: 0.2 },
-                { translate: "-2px 0px", offset: 0.35 },
-                { translate: "1.5px 0px", offset: 0.5 },
-                { translate: "-1px 0px", offset: 0.7 },
+                { translate: "-2.5px 0px", offset: 0.2 },
+                { translate: "1.25px 0px", offset: 0.35 },
+                { translate: "-1px 0px", offset: 0.5 },
+                { translate: "0.5px 0px", offset: 0.7 },
                 { translate: "0px 0px" }
             ]
         };
