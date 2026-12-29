@@ -389,13 +389,8 @@ function renderPlayerCombatSlot(enemy){
   
     renderPlayerAvatar();
 
-    // Parent the ground shadow to the animated avatar so it follows
-    // attack, hit and dodge transforms instead of remaining at slot origin.
-    const playerShadow = document.getElementById("player-shadow");
-    const playerAvatar = document.getElementById("player-avatar");
-    if (playerShadow && playerAvatar && playerShadow.parentElement !== playerAvatar) {
-      playerAvatar.insertBefore(playerShadow, playerAvatar.firstChild);
-    }
+    // Keep the player shadow as a sibling; combat-animations.js mirrors
+    // the avatar's movement on the shadow without applying transforms twice.
 }
 
 function setResolvedCombatImage(img, path) {
