@@ -308,16 +308,24 @@ async function startCombat(i) {
   isExploring = false;
   stopEnemyUiRegenTick();
   
-  document.querySelectorAll(".explore-slot")
-    .forEach((slot, index) => {
-      if (index !== i) slot.classList.add("faded");
-    });
-
   hideOtherNonCombatElements(enemy);
 
-  // Let the non-selected exploration slots fade out completely before
-  // renderOptions changes the scene geometry and moves the two combatants.
-  await wait(680);
+  // Stage one: fade the non-selected enemies out in their exploration positions.
+  const leavingSlots = Array.from(document.querySelectorAll(".explore-slot"))
+    .filter((slot) => Number(slot.dataset.index) !== i);
+  const leavingAnimations = leavingSlots.map((slot) => {
+    if (typeof slot.animate !== "function") {
+      slot.classList.add("faded");
+      return Promise.resolve();
+    }
+    const animation = slot.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 760, easing: "ease-in-out", fill: "forwards" }
+    );
+    return animation.finished.catch(() => {});
+  });
+
+  await Promise.all(leavingAnimations);
 
   renderOptions();
   renderPlayerCombatSlot(enemy);
