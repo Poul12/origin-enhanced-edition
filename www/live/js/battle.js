@@ -1249,6 +1249,7 @@ function renderOptions() {
 
       // The HUD changes mode with a soft fade. On entry it waits until the
       // exploration-only enemies have disappeared; on exit it returns at once.
+      if (!enteringDuel) playerAfter?.classList.remove("fade-out");
       fadeCombatHudIn(enteringDuel ? 680 : 80, 850);
       animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
 
@@ -1265,17 +1266,9 @@ function renderOptions() {
         if (index === transitionEnemyIndex) return;
 
         if (enteringDuel) {
-          // First stage: all non-selected world slots fade out in place.
-          slot.style.setProperty("display", "block", "important");
-          slot.style.opacity = "1";
-          const fade = slot.animate(
-            [{ opacity: 1 }, { opacity: 0 }],
-            { duration: 650, easing: "ease-in-out", fill: "forwards" }
-          );
-          fade.onfinish = () => {
-            slot.style.setProperty("display", "none", "important");
-            fade.cancel();
-          };
+          // Non-selected slots have already faded in their exploration positions
+          // before the duel layout is rendered. Keep them out of the duel scene.
+          slot.style.display = "none";
         } else {
           // Return stage: restore the world gently while the two characters
           // travel back to their exploration positions.
@@ -1283,7 +1276,7 @@ function renderOptions() {
           slot.style.opacity = "0";
           const fade = slot.animate(
             [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 820, delay: 260, easing: "ease-out", fill: "both" }
+            { duration: 900, delay: 300, easing: "ease-out", fill: "both" }
           );
           fade.onfinish = () => {
             slot.style.opacity = "";
