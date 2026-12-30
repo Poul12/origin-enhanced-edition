@@ -4499,3 +4499,20 @@ box-shadow:
 #combat-slots.world-scene-layout #player-combat-slot .player-avatar .player-layer {
   z-index: 1 !important;
 }
+
+
+/* Keep world and duel scene boxes in the same document-flow position.
+   The old negative margin moved the world scene visually AND changed page
+   geometry; toggling layouts therefore shifted the viewport. Preserve the
+   exact exploration appearance with a visual transform instead. */
+#combat-slots.world-scene-layout {
+  margin-top: 8px !important;
+  transform: translateY(-122px) !important;
+}
+
+/* Scroll locking must not change document layout height on mobile. */
+body.no-scroll {
+  overflow: visible !important;
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+}
