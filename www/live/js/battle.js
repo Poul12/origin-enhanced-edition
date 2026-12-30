@@ -1255,6 +1255,10 @@ function renderOptions() {
   });
 
   if (sceneTransition) {
+    // Lock exploration input before the first animation frame. The lock is
+    // released by the return-transition completion below, regardless of taps
+    // received while the scene is moving.
+    if (!world.inCombat) world.sceneTransitioning = true;
     requestAnimationFrame(() => {
       const enteringDuel = world.inCombat;
       // Other enemies have already completed their fade before this point.
@@ -1269,7 +1273,6 @@ function renderOptions() {
         // The combat HUD was faded out by the combat resolver. Do not revive it
         // during the return to exploration.
         playerAfter?.classList.remove("fade-out");
-        world.sceneTransitioning = true;
       }
       animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
 
@@ -1317,7 +1320,9 @@ function renderOptions() {
   if (sceneTransition && !world.inCombat) {
     const returningIndex = world.selectedSlotIndex;
     setTimeout(() => {
-      if (gameState.world.inCombat || gameState.world.selectedSlotIndex !== returningIndex) return;
+      // Do not leave the input lock behind if selectedSlotIndex changed during
+      // the transition (for example, through a queued/touch click).
+      if (gameState.world.inCombat) return;
       const returnedSlot = document.querySelector(`#explore-options .explore-slot[data-index="${returningIndex}"]`);
       returnedSlot?.classList.remove(
         "world-selected", "enemy-glow", "enemy-glow-normal", "enemy-glow-chest",
