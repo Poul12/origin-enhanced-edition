@@ -554,6 +554,12 @@ function renderOptions() {
     ? Number(previousActiveEnemy.dataset.index)
     : Number.isInteger(world.selectedSlotIndex) ? world.selectedSlotIndex : null;
   const enemyBefore = previousActiveEnemy?.getBoundingClientRect() || null;
+  const explorationSlotsBefore = sceneTransition
+    ? new Map(Array.from(root?.querySelectorAll(".explore-slot") || []).map((slot) => [
+        Number(slot.dataset.index),
+        slot.getBoundingClientRect()
+      ]))
+    : null;
 
   sceneRoot?.classList.toggle("world-scene-layout", !world.inCombat);
   sceneRoot?.classList.toggle("duel-scene-layout", !!world.inCombat);
@@ -1208,16 +1214,34 @@ function renderOptions() {
         animateSceneElementFromRect(enemyAfter, enemyBefore);
       }
 
-      // On the way back, bring the other exploration objects back softly.
-      if (!world.inCombat) {
-        root.querySelectorAll(".explore-slot").forEach((slot) => {
-          if (Number(slot.dataset.index) === previousEnemyIndex) return;
+      root.querySelectorAll(".explore-slot").forEach((slot) => {
+        const index = Number(slot.dataset.index);
+        if (index === transitionEnemyIndex) {
+          if (!world.inCombat) {
+            slot.animate(
+              [{ opacity: 1 }, { opacity: 1 }],
+              { duration: 520, easing: "ease-out" }
+            );
+          }
+          return;
+        }
+
+        const fromRect = explorationSlotsBefore?.get(index);
+        if (world.inCombat) {
+          // Other world objects leave the scene while the chosen enemy moves
+          // into its duel position; FLIP keeps their fade tied to their old place.
+          animateSceneElementFromRect(slot, fromRect, 520);
+          slot.animate(
+            [{ opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(2px)" }],
+            { duration: 520, easing: "ease-in", fill: "both" }
+          );
+        } else {
           slot.animate(
             [{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0px)" }],
             { duration: 520, delay: 70, easing: "ease-out", fill: "both" }
           );
-        });
-      }
+        }
+      });
     });
   }
 
