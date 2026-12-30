@@ -770,22 +770,19 @@ function initBattleView() {
     
   renderCombat();
 
-  // A loaded Story save already has its world options generated. The battle
-  // template is new DOM, so restore those slots explicitly instead of relying
-  // on generateNewLevelOnLoad (which is false for an existing save).
+  // A loaded Story save already contains its generated exploration options.
+  // Rebuild the new view DOM explicitly and discard any transient selection
+  // left behind by a save written during the return animation.
   if (
     gameState.world.inCombat !== true &&
     Array.isArray(gameState.world.exploreOptions) &&
     gameState.world.exploreOptions.length > 0
   ) {
+    gameState.world.sceneTransitioning = false;
+    gameState.world.selectedSlotIndex = null;
     renderOptions();
-    const selectedIndex = gameState.world.selectedSlotIndex;
-    if (
-      Number.isInteger(selectedIndex) &&
-      gameState.world.exploreOptions[selectedIndex]?.enemyData
-    ) {
-      slotClicked(selectedIndex);
-    }
+    document.getElementById("exploration-target-panel")?.classList.add("hidden");
+    renderCombat();
   }
 
   actionElements = [...document.querySelectorAll("[data-action]")];
