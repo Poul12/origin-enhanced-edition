@@ -6546,3 +6546,15 @@ box-shadow:
   z-index: 3 !important;
   pointer-events: none !important;
 }
+
+
+/* Prevent browser scroll anchoring from shifting the battle scene when
+   exploration/duel layouts replace slot nodes during FLIP transitions. */
+#battle-view,
+#battle-view #combat-slots,
+#battle-view #explore-options,
+#battle-view #player-combat-slot,
+#battle-view .explore-slot,
+#battle-view #attack-dialog-box {
+  overflow-anchor: none !important;
+}
