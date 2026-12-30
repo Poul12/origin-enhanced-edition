@@ -1560,7 +1560,12 @@ if (enemySlot) {
      const startIcon = document.createElement("img");
      reengageBtn.classList.add("hidden");
       
+     // Rebuild the action button after returning from duel mode. The old
+     // button may retain hidden/inline state or stale icon children from combat.
      attackBtn.classList.remove("hidden");
+     attackBtn.style.removeProperty("display");
+     attackBtn.style.removeProperty("visibility");
+     attackBtn.replaceChildren();
     
      debuffStatsPreview(opt.type, i);
     
@@ -1568,7 +1573,6 @@ if (enemySlot) {
   
      startIcon.className = "start-attack-icon";
      startIcon.id = `action-btn-icon`;
-     //startIcon.src = `${ASSET_BASE}img/icons/start-combat.png`;
      startIcon.src = startIconUrl;
      attackBtn.onclick = (e) => { e.stopPropagation(); startCombat(i); };
      attackBtn.appendChild(startIcon);
