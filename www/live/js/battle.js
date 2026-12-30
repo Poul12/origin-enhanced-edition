@@ -641,11 +641,17 @@ function renderOptions() {
       const rect = slotToKeep.getBoundingClientRect();
       const centerX = window.innerWidth / 2;
       const dx = centerX - (rect.left + rect.width / 2);
+      const previousTransition = slotToKeep.style.transition;
+      slotToKeep.style.transition = "none";
       if (opt.enemyData.type !== `mini_boss`) {
         slotToKeep.style.transform = `translate(${dx + 105}px, 5%) scale(1.1)`;
       } else {
         slotToKeep.style.transform = `translate(${dx + 60}px, 5%) scale(1.1)`;
       }
+      // Commit the final layout synchronously so FLIP starts from the actual
+      // destination rectangle rather than a CSS-transition midpoint.
+      void slotToKeep.offsetWidth;
+      slotToKeep.style.transition = previousTransition;
       
       return;
     }
