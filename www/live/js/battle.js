@@ -503,6 +503,33 @@ function renderActionButtons(opt, div, i) {
 }           
       
 
+function animateSceneElementFromRect(element, fromRect, duration = 720) {
+  if (!element || !fromRect || typeof element.animate !== "function") return;
+  const toRect = element.getBoundingClientRect();
+  if (!toRect.width || !toRect.height) return;
+
+  const scaleX = fromRect.width / toRect.width;
+  const scaleY = fromRect.height / toRect.height;
+  const translateX = fromRect.left - toRect.left + (scaleX - 1) * toRect.width / 2;
+  const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height / 2;
+
+  const animation = element.animate([
+    {
+      translate: `${translateX}px ${translateY}px`,
+      scale: `${scaleX} ${scaleY}`
+    },
+    {
+      translate: "0px 0px",
+      scale: "1 1"
+    }
+  ], {
+    duration,
+    easing: "cubic-bezier(.22,.72,.2,1)",
+    fill: "both"
+  });
+  animation.onfinish = () => animation.cancel();
+}
+
 function renderOptions() {
   //console.log("renderuje sloty");
   const world = gameState.world;
@@ -511,6 +538,22 @@ function renderOptions() {
   const root = document.getElementById("explore-options");
   const sceneRoot = document.getElementById("combat-slots");
   const resources = gameState.resources;
+
+  // Capture the current character containers before switching scene geometry.
+  // The same FLIP transition is used in both directions (exploration <-> duel).
+  const wasDuelLayout = !!sceneRoot?.classList.contains("duel-scene-layout");
+  const isDuelLayout = !!world.inCombat;
+  const sceneTransition = wasDuelLayout !== isDuelLayout;
+  const playerBefore = sceneTransition
+    ? document.getElementById("player-combat-slot")?.getBoundingClientRect()
+    : null;
+  const previousActiveEnemy = sceneTransition
+    ? root?.querySelector(".explore-slot:not(.faded):not(.disabled)")
+    : null;
+  const previousEnemyIndex = previousActiveEnemy
+    ? Number(previousActiveEnemy.dataset.index)
+    : Number.isInteger(world.selectedSlotIndex) ? world.selectedSlotIndex : null;
+  const enemyBefore = previousActiveEnemy?.getBoundingClientRect() || null;
 
   sceneRoot?.classList.toggle("world-scene-layout", !world.inCombat);
   sceneRoot?.classList.toggle("duel-scene-layout", !!world.inCombat);
@@ -1151,7 +1194,33 @@ function renderOptions() {
     
     root.appendChild(div);
   });
-  
+
+  if (sceneTransition) {
+    requestAnimationFrame(() => {
+      const playerAfter = document.getElementById("player-combat-slot");
+      animateSceneElementFromRect(playerAfter, playerBefore);
+
+      const transitionEnemyIndex = world.inCombat
+        ? world.selectedSlotIndex
+        : previousEnemyIndex;
+      if (Number.isInteger(transitionEnemyIndex)) {
+        const enemyAfter = root.querySelector(`.explore-slot[data-index="${transitionEnemyIndex}"]`);
+        animateSceneElementFromRect(enemyAfter, enemyBefore);
+      }
+
+      // On the way back, bring the other exploration objects back softly.
+      if (!world.inCombat) {
+        root.querySelectorAll(".explore-slot").forEach((slot) => {
+          if (Number(slot.dataset.index) === previousEnemyIndex) return;
+          slot.animate(
+            [{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0px)" }],
+            { duration: 520, delay: 70, easing: "ease-out", fill: "both" }
+          );
+        });
+      }
+    });
+  }
+
   if (!world.inCombat && world.selectedSlotIndex !== null) {
     updateExplorationTargetPanel(world.selectedSlotIndex);
   } else {
