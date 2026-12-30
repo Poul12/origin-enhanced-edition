@@ -1228,13 +1228,19 @@ function renderOptions() {
 
         const fromRect = explorationSlotsBefore?.get(index);
         if (world.inCombat) {
-          // Other world objects leave the scene while the chosen enemy moves
-          // into its duel position; FLIP keeps their fade tied to their old place.
+          // Duel CSS hides inactive slots with display:none; temporarily restore
+          // them so the fade can actually be painted, then remove them at finish.
+          slot.style.setProperty("display", "block", "important");
+          slot.style.setProperty("opacity", "1", "important");
           animateSceneElementFromRect(slot, fromRect, 520);
-          slot.animate(
+          const fade = slot.animate(
             [{ opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(2px)" }],
-            { duration: 520, easing: "ease-in", fill: "both" }
+            { duration: 520, easing: "ease-in", fill: "forwards" }
           );
+          fade.onfinish = () => {
+            slot.style.setProperty("display", "none", "important");
+            fade.cancel();
+          };
         } else {
           slot.animate(
             [{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0px)" }],
