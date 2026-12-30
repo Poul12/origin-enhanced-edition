@@ -5712,8 +5712,10 @@ box-shadow:
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(300px, 49vh, 390px);
-  margin: 0 auto;
+  /* Match exploration geometry exactly to prevent the scene jumping upward
+     when the world layout switches into duel mode. */
+  height: clamp(300px, 51vh, 430px);
+  margin: 8px auto 0;
   overflow: visible;
   isolation: isolate;
   pointer-events: none;
