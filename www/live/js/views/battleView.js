@@ -769,7 +769,25 @@ function initBattleView() {
  // syncPlayerSkillsToSkills();
     
   renderCombat();
-    
+
+  // A loaded Story save already has its world options generated. The battle
+  // template is new DOM, so restore those slots explicitly instead of relying
+  // on generateNewLevelOnLoad (which is false for an existing save).
+  if (
+    gameState.world.inCombat !== true &&
+    Array.isArray(gameState.world.exploreOptions) &&
+    gameState.world.exploreOptions.length > 0
+  ) {
+    renderOptions();
+    const selectedIndex = gameState.world.selectedSlotIndex;
+    if (
+      Number.isInteger(selectedIndex) &&
+      gameState.world.exploreOptions[selectedIndex]?.enemyData
+    ) {
+      slotClicked(selectedIndex);
+    }
+  }
+
   actionElements = [...document.querySelectorAll("[data-action]")];
     
   //startUiTick();
