@@ -204,6 +204,11 @@ async function startCombat(i) {
   const viewportGuard = () => restoreTransitionViewport();
   window.addEventListener("scroll", viewportGuard, { passive: true });
 
+  // Hold the document scroll position from before the first layout change.
+  // Locking only after the duel transition lets mobile scroll anchoring move
+  // the whole scene during the initial FLIP frame.
+  lockCombatScroll();
+
   // Fade the current exploration HUD away before switching the shared
   // combat footer and layout. The staged slot transition starts after this.
   if (typeof fadeCombatHudOut === "function") await fadeCombatHudOut(420);
