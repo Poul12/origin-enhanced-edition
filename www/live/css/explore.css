@@ -6524,3 +6524,25 @@ box-shadow:
   z-index: 3 !important;
   pointer-events: none !important;
 }
+
+
+/* Exploration/duel player contact shadow: identical shared geometry and styling. */
+#battle-view #combat-slots.world-scene-layout #player-combat-slot .player-shadow,
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 22px !important;
+  width: 63% !important;
+  height: 15px !important;
+  transform: translateX(-50%) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 0, 0, .92) 0%,
+    rgba(0, 0, 0, .62) 48%,
+    rgba(0, 0, 0, 0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: .9 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
