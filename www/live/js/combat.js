@@ -191,9 +191,11 @@ async function startCombat(i) {
     combat.activeRingMode = ``;
   }
 
+  // Fade the current exploration HUD away before switching the shared
+  // combat footer and layout. The staged slot transition starts after this.
+  if (typeof fadeCombatHudOut === "function") await fadeCombatHudOut(420);
+
   world.inCombat = true;
-  // Switch the shared combat footer and location plaque immediately; do not wait
-  // for a later potion-triggered render to move them into the battle layout.
   renderCombat(true);
   world.selectedSlotIndex = i;
   world.exploreOptions[i].isAttacked = true;
@@ -308,23 +310,19 @@ async function startCombat(i) {
   
   document.querySelectorAll(".explore-slot")
     .forEach((slot, index) => {
-
-      if(index !== i) {
-        requestAnimationFrame(() => {
-          slot.classList.add("faded");
-        });
-      }
+      if (index !== i) slot.classList.add("faded");
     });
 
   hideOtherNonCombatElements(enemy);
-  
-  await wait(250);
-  
+
+  // Let the non-selected exploration slots fade out completely before
+  // renderOptions changes the scene geometry and moves the two combatants.
+  await wait(680);
+
   renderOptions();
-  
   renderPlayerCombatSlot(enemy);
-  
-  await wait(950);
+
+  await wait(1120);
   
   // VS overlay removed from the duel presentation.
   
