@@ -518,6 +518,7 @@ async function fadeCombatHudOut(duration = 300) {
     // A newer scene transition may have replaced this animation.
   }
   hud.style.opacity = "0";
+  hud.style.visibility = "hidden";
   animation.cancel();
 }
 
@@ -525,6 +526,7 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
   const hud = document.getElementById("attack-dialog-box");
   if (!hud || typeof hud.animate !== "function") return;
 
+  hud.style.visibility = "visible";
   hud.style.opacity = "0";
   const animation = hud.animate(
     [{ opacity: 0 }, { opacity: 1 }],
@@ -537,6 +539,7 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
   );
   animation.onfinish = () => {
     hud.style.opacity = "";
+    hud.style.visibility = "";
     animation.cancel();
   };
 }
@@ -632,23 +635,17 @@ function renderOptions() {
       
       //console.log(`enter slot centering in renderOptions`, slotToKeep);
       
-      requestAnimationFrame(() => {
-        const rect = slotToKeep.getBoundingClientRect();
-        const centerX = window.innerWidth / 2;
-        
-        //const centerY = window.innerHeight / 2;
-        //const centerY = window.scrollY + window.innerHeight / 2;
-        const dx = centerX - (rect.left + rect.width / 2);
-        //const dy = centerY - (rect.top + rect.height / 2);
-  
-        if(opt.enemyData.type !== `mini_boss`) {
-          slotToKeep.style.transform = `translate(${dx + 105}px, 5%) scale(1.1)`;
-        } else {
-          slotToKeep.style.transform = `translate(${dx + 60}px, 5%) scale(1.1)`;
-        }
-
-           
-      });
+      // Apply the duel destination before FLIP measures the final rectangle.
+      // Deferring this transform by one frame created an intermediate position:
+      // the enemy first moved near the player, then travelled to its real target.
+      const rect = slotToKeep.getBoundingClientRect();
+      const centerX = window.innerWidth / 2;
+      const dx = centerX - (rect.left + rect.width / 2);
+      if (opt.enemyData.type !== `mini_boss`) {
+        slotToKeep.style.transform = `translate(${dx + 105}px, 5%) scale(1.1)`;
+      } else {
+        slotToKeep.style.transform = `translate(${dx + 60}px, 5%) scale(1.1)`;
+      }
       
       return;
     }
