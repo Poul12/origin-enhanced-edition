@@ -533,7 +533,7 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
     {
       duration,
       delay,
-      easing: "cubic-bezier(.22,.72,.2,1)",
+      easing: "cubic-bezier(.42,0,.58,1)",
       fill: "both"
     }
   );
@@ -571,7 +571,7 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
   ], {
     duration,
     delay,
-    easing: "cubic-bezier(.22,.72,.2,1)",
+    easing: "cubic-bezier(.42,0,.58,1)",
     fill: "both"
   });
   animation.onfinish = () => {
@@ -594,6 +594,17 @@ function renderOptions() {
   const wasDuelLayout = !!sceneRoot?.classList.contains("duel-scene-layout");
   const isDuelLayout = !!world.inCombat;
   const sceneTransition = wasDuelLayout !== isDuelLayout;
+  // Keep the document viewport pinned while the scene containers are reflowed.
+  // This guard is also used on the return transition (not only startCombat).
+  const sceneScrollX = window.scrollX;
+  const sceneScrollY = window.scrollY;
+  const restoreSceneViewport = () => {
+    if (window.scrollX !== sceneScrollX || window.scrollY !== sceneScrollY) {
+      window.scrollTo({ left: sceneScrollX, top: sceneScrollY, behavior: "instant" });
+    }
+  };
+  const sceneScrollGuard = () => restoreSceneViewport();
+  if (sceneTransition) window.addEventListener("scroll", sceneScrollGuard, { passive: true });
   const playerBefore = sceneTransition
     ? document.getElementById("player-combat-slot")?.getBoundingClientRect()
     : null;
@@ -1258,10 +1269,12 @@ function renderOptions() {
       if (enteringDuel) {
         fadeCombatHudIn(0, 1100);
       } else {
-        // The combat HUD was faded out by the combat resolver. Do not revive it
-        // during the return to exploration.
+        // Start HUD fade and character movement on the same animation frame.
+        // Previously the HUD disappeared before the characters began moving.
+        fadeCombatHudOut(1100);
         playerAfter?.classList.remove("fade-out");
       }
+      restoreSceneViewport();
       animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
 
       const transitionEnemyIndex = enteringDuel
@@ -1295,6 +1308,12 @@ function renderOptions() {
           };
         }
       });
+      // Keep scroll position stable through the full FLIP and fade sequence.
+      restoreSceneViewport();
+      setTimeout(() => {
+        restoreSceneViewport();
+        window.removeEventListener("scroll", sceneScrollGuard);
+      }, 1750);
     });
   }
 
