@@ -1269,8 +1269,9 @@ function renderOptions() {
       if (enteringDuel) {
         fadeCombatHudIn(0, 1100);
       } else {
-        // Start HUD fade and character movement on the same animation frame.
-        // Previously the HUD disappeared before the characters began moving.
+        // HUD fade and character movement begin together on this frame.
+        // Keep all other exploration slots hidden until the selected enemy
+        // has completed its return movement.
         fadeCombatHudOut(1100);
         playerAfter?.classList.remove("fade-out");
       }
@@ -1285,35 +1286,43 @@ function renderOptions() {
         animateSceneElementFromRect(enemyAfter, enemyBefore, moveDuration, moveDelay);
       }
 
+      const returningOtherSlots = [];
       root.querySelectorAll(".explore-slot").forEach((slot) => {
         const index = Number(slot.dataset.index);
         if (index === transitionEnemyIndex) return;
 
         if (enteringDuel) {
-          // Non-selected slots have already faded in their exploration positions
-          // before the duel layout is rendered. Keep them out of the duel scene.
+          // Non-selected slots stay out of the duel scene.
           slot.style.display = "none";
         } else {
-          // Return stage: restore the world gently while the two characters
-          // travel back to their exploration positions.
+          // Keep the remaining world fully hidden until the selected enemy
+          // has reached its original exploration position.
           slot.style.display = "";
           slot.style.opacity = "0";
-          const fade = slot.animate(
-            [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 1250, delay: 120, easing: "ease-out", fill: "both" }
-          );
-          fade.onfinish = () => {
-            slot.style.opacity = "";
-            fade.cancel();
-          };
+          returningOtherSlots.push(slot);
         }
       });
+
+      if (!enteringDuel) {
+        setTimeout(() => {
+          returningOtherSlots.forEach((slot) => {
+            const fade = slot.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: 520, easing: "ease-out", fill: "both" }
+            );
+            fade.onfinish = () => {
+              slot.style.opacity = "";
+              fade.cancel();
+            };
+          });
+        }, moveDuration);
+      }
       // Keep scroll position stable through the full FLIP and fade sequence.
       restoreSceneViewport();
       setTimeout(() => {
         restoreSceneViewport();
         window.removeEventListener("scroll", sceneScrollGuard);
-      }, 1750);
+      }, 2450);
     });
   }
 
@@ -1321,7 +1330,9 @@ function renderOptions() {
     updateExplorationTargetPanel(world.selectedSlotIndex);
   } else {
     document.getElementById("exploration-target-panel")?.classList.add("hidden");
-    if (!world.inCombat && typeof renderCombat === "function") renderCombat();
+    // During the return transition the shared HUD root is still fading out.
+    // Rebuilding it here would briefly expose StartCombat before cleanup.
+    if (!world.inCombat && !sceneTransition && typeof renderCombat === "function") renderCombat();
   }
 
   if (sceneTransition && !world.inCombat) {
@@ -1340,7 +1351,7 @@ function renderOptions() {
       gameState.world.sceneTransitioning = false;
       document.getElementById("exploration-target-panel")?.classList.add("hidden");
       if (typeof renderCombat === "function") renderCombat();
-    }, 1730);
+    }, 2300);
   }
 
   isExploring = true;
