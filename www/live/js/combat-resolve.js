@@ -966,23 +966,10 @@ async function winCombat() {
   world.exploreOptions[world.selectedSlotIndex].used = true;
   world.inCombat = false;
   restoreCombatFooterToExploration();
-
-  await wait(950);
-  
   restoreEnemyStatsLayout();
-  
-  document.querySelectorAll(".explore-slot")
-    .forEach((slot, index) => {
 
-      if(index !== world.selectedSlotIndex) {
-        requestAnimationFrame(() => {
-          slot.classList.remove("faded");
-        });
-     }
-    });
-  
-  await wait(550);
-  
+  // Start the return transition immediately; keep selectedSlotIndex until
+  // renderOptions captures the duel enemy's current position.
   renderOptions();
   addLootToStep(enemy, world.currentStepIndex, message);
   renderLoots(world.selectedSlotIndex);
@@ -1172,35 +1159,20 @@ async function loseCombat() {
   
   updateStatusPlayerUI(enemy);
   
-  hideFleeButton(); 
-  
+  hideFleeButton();
+
   document.querySelector(".enemy-stat-group")?.style.setProperty("opacity", "0");
-  
+
   setMenuDisabled(false);
-  
-  await wait(950);
-  
   restoreEnemyStatsLayout();
-
-  document.querySelectorAll(".explore-slot")
-    .forEach((slot, index) => {
-
-      if(index !== world.selectedSlotIndex) {
-        requestAnimationFrame(() => {
-          slot.classList.remove("faded");
-        });
-     }
-    });
-  
   exitCombat();
-  
+
   world.inCombat = false;
   restoreCombatFooterToExploration();
-  world.selectedSlotIndex = null;
 
-  await wait(550);
-  
+  // Begin the return animation now, before clearing the selected enemy index.
   renderOptions();
+  world.selectedSlotIndex = null;
   
   unlockActions();
   showNavigateButtons();
@@ -1499,7 +1471,9 @@ async function onFleeSuccess(player, enemy, slotIndex, msg = false, options = {}
   // Zamknij sekwencję walki
   world.inCombat = false;
   restoreCombatFooterToExploration();
-  world.selectedSlotIndex = null;
+
+  // Keep the index through renderOptions so it can animate the selected enemy
+  // back to its original exploration slot; clear it immediately afterwards.
 
   // Zatrzymaj koszt blokowania od razu, ale pozostaw pełne sprzątanie
   // turnOffShieldMode() w dotychczasowym miejscu po animacji ucieczki.
@@ -1519,25 +1493,10 @@ async function onFleeSuccess(player, enemy, slotIndex, msg = false, options = {}
     );
   }
 
-  //lockActions({ duration: 600, reason: "flee", allow: [] });
-  
-  await wait(950);
-  
+  // Start the return transition immediately after the combat state is closed.
   restoreEnemyStatsLayout();
-  
-  document.querySelectorAll(".explore-slot")
-    .forEach((slot, index) => {
-
-      if(index !== slotIndex) {
-        requestAnimationFrame(() => {
-          slot.classList.remove("faded");
-        });
-     }
-    });
-  
-  await wait(550);
-  
   renderOptions();
+  world.selectedSlotIndex = null;
   setMenuDisabled(false);
   unlockActions();
   showNavigateButtons();
