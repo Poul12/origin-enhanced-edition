@@ -889,6 +889,12 @@ function initializeGameState(mode = "story") {
   mergeDeep(gameState, parsed.gameState);
   gameState.world.mode = mode;
 
+  // Scene-transition locks are runtime-only. A save can be written while a
+  // return animation is in progress; never persist that input lock across load.
+  if (gameState.world.inCombat !== true) {
+    gameState.world.sceneTransitioning = false;
+  }
+
   const now = Date.now();
   const rawGameTime = parsed.meta?.gameTime;
   const rawSavedAtReal = parsed.meta?.savedAtReal;
