@@ -635,23 +635,11 @@ function renderOptions() {
       
       //console.log(`enter slot centering in renderOptions`, slotToKeep);
       
-      // Apply the duel destination before FLIP measures the final rectangle.
-      // Deferring this transform by one frame created an intermediate position:
-      // the enemy first moved near the player, then travelled to its real target.
-      const rect = slotToKeep.getBoundingClientRect();
-      const centerX = window.innerWidth / 2;
-      const dx = centerX - (rect.left + rect.width / 2);
-      const previousTransition = slotToKeep.style.transition;
-      slotToKeep.style.transition = "none";
-      if (opt.enemyData.type !== `mini_boss`) {
-        slotToKeep.style.transform = `translate(${dx + 105}px, 5%) scale(1.1)`;
-      } else {
-        slotToKeep.style.transform = `translate(${dx + 60}px, 5%) scale(1.1)`;
-      }
-      // Commit the final layout synchronously so FLIP starts from the actual
-      // destination rectangle rather than a CSS-transition midpoint.
+      // Let the duel layout CSS define the final position. A second inline
+      // transform here competed with FLIP and produced a two-stage movement.
+      slotToKeep.style.removeProperty("transform");
+      slotToKeep.style.removeProperty("transition");
       void slotToKeep.offsetWidth;
-      slotToKeep.style.transition = previousTransition;
       
       return;
     }
