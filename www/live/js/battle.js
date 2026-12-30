@@ -1543,8 +1543,28 @@ if (enemySlot) {
   updateExplorationTargetPanel(i);
   renderCombat();
     
-  const attackBtn = document.getElementById(`slot-attack-button-${i}`);
+  let attackBtn = document.getElementById(`slot-attack-button-${i}`);
   const fleeBtn = document.getElementById(`slot-flee-button-${i}`);
+
+  // Recreate the exploration action node if a previous combat render or
+  // transition cleanup detached it. Selection must always restore StartCombat.
+  const actionRow = document.getElementById("exploration-action-row");
+  const actionSlot = document.getElementById("exploration-primary-action");
+  if (!attackBtn && actionSlot) {
+    attackBtn = document.createElement("button");
+    attackBtn.type = "button";
+    attackBtn.className = "slot-button";
+    attackBtn.id = `slot-attack-button-${i}`;
+    actionSlot.appendChild(attackBtn);
+  }
+  if (attackBtn) {
+    attackBtn.type = "button";
+    attackBtn.classList.remove("hidden");
+    attackBtn.style.removeProperty("display");
+    attackBtn.style.removeProperty("visibility");
+    actionRow?.classList.add("has-action");
+    actionSlot?.classList.add("has-action");
+  }
 
   // Wznowienie przerwanej walki
   /*const slotInfo = document.getElementById("slot-name");
@@ -1556,16 +1576,17 @@ if (enemySlot) {
      
      playSound("open-slot", 0.4);
     
-     const reengageBtn = document.getElementById(`reengage-btn-${i}`); 
+     const reengageBtn = document.getElementById(`reengage-btn-${i}`);
      const startIcon = document.createElement("img");
-     reengageBtn.classList.add("hidden");
-      
-     // Rebuild the action button after returning from duel mode. The old
-     // button may retain hidden/inline state or stale icon children from combat.
+     reengageBtn?.classList.add("hidden");
+
+     // Rebuild StartCombat after returning from duel mode. Never assume that
+     // the previous shared action node survived the scene transition.
+     if (!attackBtn) return;
+     attackBtn.replaceChildren();
      attackBtn.classList.remove("hidden");
      attackBtn.style.removeProperty("display");
      attackBtn.style.removeProperty("visibility");
-     attackBtn.replaceChildren();
     
      debuffStatsPreview(opt.type, i);
     
