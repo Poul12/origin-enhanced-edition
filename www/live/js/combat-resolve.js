@@ -953,7 +953,10 @@ async function winCombat() {
     hideGoBackButton();
   }
   
-  unlockCombatScroll();
+  // Keep the viewport scroll lock until the return FLIP has completed.
+  // Removing body.no-scroll here changes the document scroll geometry and
+  // causes the visible vertical jump at the start of the exit transition.
+  setTimeout(() => unlockCombatScroll(), 2350);
   
   if ((gameState.world.mode ===`sandbox` || gameState.world.mode ===`adventure`) && world.currentStepIndex !== 0) {
     //navigate(`battle`);
