@@ -503,7 +503,45 @@ function renderActionButtons(opt, div, i) {
 }           
       
 
-function animateSceneElementFromRect(element, fromRect, duration = 720) {
+async function fadeCombatHudOut(duration = 300) {
+  const hud = document.getElementById("attack-dialog-box");
+  if (!hud || typeof hud.animate !== "function") return;
+
+  const currentOpacity = Number.parseFloat(getComputedStyle(hud).opacity);
+  const animation = hud.animate(
+    [{ opacity: Number.isFinite(currentOpacity) ? currentOpacity : 1 }, { opacity: 0 }],
+    { duration, easing: "ease-in-out", fill: "forwards" }
+  );
+  try {
+    await animation.finished;
+  } catch (_) {
+    // A newer scene transition may have replaced this animation.
+  }
+  hud.style.opacity = "0";
+  animation.cancel();
+}
+
+function fadeCombatHudIn(delay = 0, duration = 850) {
+  const hud = document.getElementById("attack-dialog-box");
+  if (!hud || typeof hud.animate !== "function") return;
+
+  hud.style.opacity = "0";
+  const animation = hud.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    {
+      duration,
+      delay,
+      easing: "cubic-bezier(.22,.72,.2,1)",
+      fill: "both"
+    }
+  );
+  animation.onfinish = () => {
+    hud.style.opacity = "";
+    animation.cancel();
+  };
+}
+
+function animateSceneElementFromRect(element, fromRect, duration = 1050, delay = 0) {
   if (!element || !fromRect || typeof element.animate !== "function") return;
   const toRect = element.getBoundingClientRect();
   if (!toRect.width || !toRect.height) return;
@@ -524,7 +562,8 @@ function animateSceneElementFromRect(element, fromRect, duration = 720) {
     }
   ], {
     duration,
-    easing: "cubic-bezier(.22,.72,.2,1)",
+    delay,
+    easing: "cubic-bezier(.16,1,.3,1)",
     fill: "both"
   });
   animation.onfinish = () => animation.cancel();
@@ -1203,49 +1242,53 @@ function renderOptions() {
 
   if (sceneTransition) {
     requestAnimationFrame(() => {
+      const enteringDuel = world.inCombat;
+      const moveDelay = enteringDuel ? 680 : 0;
+      const moveDuration = 1120;
       const playerAfter = document.getElementById("player-combat-slot");
-      animateSceneElementFromRect(playerAfter, playerBefore);
 
-      const transitionEnemyIndex = world.inCombat
+      // The HUD changes mode with a soft fade. On entry it waits until the
+      // exploration-only enemies have disappeared; on exit it returns at once.
+      fadeCombatHudIn(enteringDuel ? 680 : 80, 850);
+      animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
+
+      const transitionEnemyIndex = enteringDuel
         ? world.selectedSlotIndex
         : previousEnemyIndex;
       if (Number.isInteger(transitionEnemyIndex)) {
         const enemyAfter = root.querySelector(`.explore-slot[data-index="${transitionEnemyIndex}"]`);
-        animateSceneElementFromRect(enemyAfter, enemyBefore);
+        animateSceneElementFromRect(enemyAfter, enemyBefore, moveDuration, moveDelay);
       }
 
       root.querySelectorAll(".explore-slot").forEach((slot) => {
         const index = Number(slot.dataset.index);
-        if (index === transitionEnemyIndex) {
-          if (!world.inCombat) {
-            slot.animate(
-              [{ opacity: 1 }, { opacity: 1 }],
-              { duration: 520, easing: "ease-out" }
-            );
-          }
-          return;
-        }
+        if (index === transitionEnemyIndex) return;
 
-        const fromRect = explorationSlotsBefore?.get(index);
-        if (world.inCombat) {
-          // Duel CSS hides inactive slots with display:none; temporarily restore
-          // them so the fade can actually be painted, then remove them at finish.
+        if (enteringDuel) {
+          // First stage: all non-selected world slots fade out in place.
           slot.style.setProperty("display", "block", "important");
-          slot.style.setProperty("opacity", "1", "important");
-          animateSceneElementFromRect(slot, fromRect, 520);
+          slot.style.opacity = "1";
           const fade = slot.animate(
-            [{ opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(2px)" }],
-            { duration: 520, easing: "ease-in", fill: "forwards" }
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 650, easing: "ease-in-out", fill: "forwards" }
           );
           fade.onfinish = () => {
             slot.style.setProperty("display", "none", "important");
             fade.cancel();
           };
         } else {
-          slot.animate(
-            [{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0px)" }],
-            { duration: 520, delay: 70, easing: "ease-out", fill: "both" }
+          // Return stage: restore the world gently while the two characters
+          // travel back to their exploration positions.
+          slot.style.display = "";
+          slot.style.opacity = "0";
+          const fade = slot.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 820, delay: 260, easing: "ease-out", fill: "both" }
           );
+          fade.onfinish = () => {
+            slot.style.opacity = "";
+            fade.cancel();
+          };
         }
       });
     });
