@@ -1218,14 +1218,13 @@ function canPerformAction(actionType) {
 }
 
 function lockCombatScroll() {
+  // Lock touch scrolling without applying overflow:hidden to body. On mobile
+  // Chrome that changes the document's scroll geometry and shifts the scene.
   document.body.classList.add("no-scroll");
-  //document.body.style.touchAction = "none";
-  //console.error(`enter locked scroll,`);
 }
 
 function unlockCombatScroll() {
   document.body.classList.remove("no-scroll");
-  //document.body.style.touchAction = "auto";
 }
 
 function updateActionLockUI() {
