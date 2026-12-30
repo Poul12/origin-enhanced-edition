@@ -330,7 +330,8 @@ async function startCombat(i) {
   renderOptions();
   renderPlayerCombatSlot(enemy);
 
-  await wait(1120);
+  // Match the longer, single-pass character transition before combat begins.
+  await wait(1650);
   
   // VS overlay removed from the duel presentation.
   
