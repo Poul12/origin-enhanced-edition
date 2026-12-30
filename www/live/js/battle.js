@@ -551,6 +551,11 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
   const translateX = fromRect.left - toRect.left + (scaleX - 1) * toRect.width / 2;
   const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height / 2;
 
+  // Disable the slot's CSS transform transition while FLIP owns the move.
+  // Otherwise the CSS transition and WAAPI animation compete and create a
+  // visible intermediate jump before the character reaches its final position.
+  const previousTransition = element.style.transition;
+  element.style.transition = "none";
   const animation = element.animate([
     {
       translate: `${translateX}px ${translateY}px`,
@@ -563,10 +568,13 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
   ], {
     duration,
     delay,
-    easing: "cubic-bezier(.16,1,.3,1)",
+    easing: "cubic-bezier(.22,.72,.2,1)",
     fill: "both"
   });
-  animation.onfinish = () => animation.cancel();
+  animation.onfinish = () => {
+    animation.cancel();
+    element.style.transition = previousTransition;
+  };
 }
 
 function renderOptions() {
@@ -587,7 +595,10 @@ function renderOptions() {
     ? document.getElementById("player-combat-slot")?.getBoundingClientRect()
     : null;
   const previousActiveEnemy = sceneTransition
-    ? root?.querySelector(".explore-slot:not(.faded):not(.disabled)")
+    ? (
+        root?.querySelector(`.explore-slot[data-index="${world.selectedSlotIndex}"]`) ||
+        root?.querySelector(".explore-slot:not(.faded):not(.disabled)")
+      )
     : null;
   const previousEnemyIndex = previousActiveEnemy
     ? Number(previousActiveEnemy.dataset.index)
@@ -1243,14 +1254,20 @@ function renderOptions() {
   if (sceneTransition) {
     requestAnimationFrame(() => {
       const enteringDuel = world.inCombat;
-      const moveDelay = enteringDuel ? 680 : 0;
-      const moveDuration = 1120;
+      // Other enemies have already completed their fade before this point.
+      // Start both main characters immediately and let them travel in one pass.
+      const moveDelay = 0;
+      const moveDuration = 1650;
       const playerAfter = document.getElementById("player-combat-slot");
 
-      // The HUD changes mode with a soft fade. On entry it waits until the
-      // exploration-only enemies have disappeared; on exit it returns at once.
-      if (!enteringDuel) playerAfter?.classList.remove("fade-out");
-      fadeCombatHudIn(enteringDuel ? 680 : 80, 850);
+      if (enteringDuel) {
+        fadeCombatHudIn(0, 1100);
+      } else {
+        // The combat HUD was faded out by the combat resolver. Do not revive it
+        // during the return to exploration.
+        playerAfter?.classList.remove("fade-out");
+        world.sceneTransitioning = true;
+      }
       animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
 
       const transitionEnemyIndex = enteringDuel
@@ -1276,7 +1293,7 @@ function renderOptions() {
           slot.style.opacity = "0";
           const fade = slot.animate(
             [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 900, delay: 300, easing: "ease-out", fill: "both" }
+            { duration: 1250, delay: 120, easing: "ease-out", fill: "both" }
           );
           fade.onfinish = () => {
             slot.style.opacity = "";
@@ -1287,11 +1304,28 @@ function renderOptions() {
     });
   }
 
-  if (!world.inCombat && world.selectedSlotIndex !== null) {
+  if (!world.inCombat && world.selectedSlotIndex !== null && !sceneTransition) {
     updateExplorationTargetPanel(world.selectedSlotIndex);
   } else {
     document.getElementById("exploration-target-panel")?.classList.add("hidden");
     if (!world.inCombat && typeof renderCombat === "function") renderCombat();
+  }
+
+  if (sceneTransition && !world.inCombat) {
+    const returningIndex = world.selectedSlotIndex;
+    setTimeout(() => {
+      if (gameState.world.inCombat || gameState.world.selectedSlotIndex !== returningIndex) return;
+      const returnedSlot = document.querySelector(`#explore-options .explore-slot[data-index="${returningIndex}"]`);
+      returnedSlot?.classList.remove(
+        "world-selected", "enemy-glow", "enemy-glow-normal", "enemy-glow-chest",
+        "enemy-glow-shrine", "enemy-glow-miniboss", "enemy-glow-boss",
+        "enemy-glow-elite", "enemy-glow-npc"
+      );
+      gameState.world.selectedSlotIndex = null;
+      gameState.world.sceneTransitioning = false;
+      document.getElementById("exploration-target-panel")?.classList.add("hidden");
+      if (typeof renderCombat === "function") renderCombat();
+    }, 1730);
   }
 
   isExploring = true;
@@ -1414,8 +1448,8 @@ function slotClicked(i) {
   const world = gameState.world;
 
   if(gameState.resources.firecampState.active) return;
-  
-  if(world.inCombat) return;
+
+  if(world.inCombat || world.sceneTransitioning) return;
     
   const opt = world.exploreOptions[i];
   if (!opt || isEnemyReengageLocked(opt.enemyData)) return;
