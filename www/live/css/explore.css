@@ -6503,3 +6503,24 @@ box-shadow:
 #battle-view #combat-slots.duel-scene-layout #player-avatar .player-shadow {
   bottom: 18px !important;
 }
+
+/* One shared contact-shadow definition for the player in exploration and duel.
+   The same element keeps the same footprint and visual treatment in both modes. */
+#battle-view #player-combat-slot .player-shadow {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 22px !important;
+  width: 63% !important;
+  height: 15px !important;
+  transform: translateX(-50%) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 0, 0, .92) 0%,
+    rgba(0, 0, 0, .62) 48%,
+    rgba(0, 0, 0, 0) 88%) !important;
+  filter: blur(4px) !important;
+  opacity: .9 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
