@@ -964,6 +964,7 @@ async function winCombat() {
   }
   
   world.exploreOptions[world.selectedSlotIndex].used = true;
+  if (typeof fadeCombatHudOut === "function") await fadeCombatHudOut(320);
   world.inCombat = false;
   restoreCombatFooterToExploration();
   restoreEnemyStatsLayout();
@@ -1167,6 +1168,7 @@ async function loseCombat() {
   restoreEnemyStatsLayout();
   exitCombat();
 
+  if (typeof fadeCombatHudOut === "function") await fadeCombatHudOut(320);
   world.inCombat = false;
   restoreCombatFooterToExploration();
 
@@ -1469,6 +1471,7 @@ async function onFleeSuccess(player, enemy, slotIndex, msg = false, options = {}
   exitCombat();
   
   // Zamknij sekwencję walki
+  if (typeof fadeCombatHudOut === "function") await fadeCombatHudOut(320);
   world.inCombat = false;
   restoreCombatFooterToExploration();
 
