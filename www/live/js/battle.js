@@ -1597,6 +1597,19 @@ if (enemySlot) {
      startIcon.src = startIconUrl;
      attackBtn.onclick = (e) => { e.stopPropagation(); startCombat(i); };
      attackBtn.appendChild(startIcon);
+
+     // renderCombat may have routed the shared button to the combat footer
+     // during the transition. Explicitly mount it back into the exploration rail.
+     if (actionSlot && attackBtn.parentElement !== actionSlot) {
+       actionSlot.replaceChildren(attackBtn);
+     }
+     actionRow?.classList.add("has-action");
+     actionSlot?.classList.add("has-action");
+     attackBtn.classList.remove("hidden");
+     attackBtn.style.setProperty("display", "flex", "important");
+     attackBtn.style.setProperty("visibility", "visible", "important");
+     attackBtn.style.setProperty("opacity", "1", "important");
+     attackBtn.style.setProperty("pointer-events", "auto", "important");
             
     lootBtn.className = "slot-button";
     lootBtn.id = `slot-loot-button-${i}`;
