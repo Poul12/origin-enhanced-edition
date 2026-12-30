@@ -6489,3 +6489,9 @@ box-shadow:
 #battle-view #attack-dialog-box .combat-action-row .attack-wrapper .attack-button {
   transform: none !important;
 }
+
+
+/* Duel player shadow alignment: lift shadow by an additional 17px. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
+  bottom: 47px !important;
+}
