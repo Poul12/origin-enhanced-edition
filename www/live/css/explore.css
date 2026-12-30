@@ -6495,3 +6495,9 @@ box-shadow:
 #battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
   bottom: 47px !important;
 }
+
+
+/* Correct player-shadow anchor: the shadow is nested in #player-avatar, not a direct child of #player-combat-slot. */
+#battle-view #combat-slots.duel-scene-layout #player-avatar .player-shadow {
+  bottom: 18px !important;
+}
