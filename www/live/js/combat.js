@@ -840,6 +840,15 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   dlg.classList.toggle("exploration-ui-active", explorationMode);
   dlg.parentElement?.classList.toggle("exploration-ui-active", explorationMode);
 
+  // fadeCombatHudOut hides the shared dialog during the duel transition.
+  // Exploration still needs this same root to display StartCombat, even though
+  // the combat-only HUD children are hidden by exploration-ui-active CSS.
+  if (explorationMode) {
+    dlg.getAnimations?.().forEach((animation) => animation.cancel());
+    dlg.style.setProperty("visibility", "visible");
+    dlg.style.setProperty("opacity", "1");
+  }
+
   if (renderPotion) return;
   
   applyImageFallback(dlg);
