@@ -6578,15 +6578,12 @@ box-shadow:
 }
 
 
-/* Mobile screenshot correction: keep StartCombat below the target panel.
-   The action container is bottom-anchored inside the selected enemy slot,
-   so changing bottom (not translateY) moves the whole button assembly down. */
+/* Mobile screenshot correction: StartCombat / Shrine / Chest use the
+   shared exploration action row in the HUD overlay, not .slot-button-container.
+   Lower the real row by 50px so it sits below the selected-target panel. */
 @media (max-width: 390px) {
-  #battle-view #combat-slots.world-scene-layout .explore-slot.world-selected .slot-button-container,
-  #battle-view #combat-slots.world-scene-layout .explore-slot .slot-button-container {
-    bottom: calc(8% - 50px) !important;
-    top: auto !important;
-    transform: translateX(-50%) !important;
+  #battle-view #attack-dialog-box.exploration-ui-active #exploration-action-row.has-action {
+    bottom: 22px !important;
   }
 }
 
