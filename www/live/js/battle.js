@@ -1249,7 +1249,18 @@ function renderOptions() {
     
     // Składamy slot
     div.appendChild(frame);
-    
+
+    // On the return transition the newly-rendered exploration slots must be
+    // hidden before the browser paints this DOM update. Hiding them later in
+    // requestAnimationFrame causes a one-frame flash of all remaining enemies.
+    if (
+      sceneTransition &&
+      !world.inCombat &&
+      i !== previousEnemyIndex
+    ) {
+      div.style.opacity = "0";
+    }
+
     root.appendChild(div);
   });
 
