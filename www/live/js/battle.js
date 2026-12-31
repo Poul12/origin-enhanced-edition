@@ -1361,6 +1361,14 @@ function renderOptions() {
       gameState.world.selectedSlotIndex = null;
       gameState.world.sceneTransitioning = false;
       document.getElementById("exploration-target-panel")?.classList.add("hidden");
+
+      // Rebuild exploration slots once the return transition and the delayed
+      // fade-in have fully finished. The selected slot is reused during FLIP;
+      // rebuilding here removes any stale inline/WAAPI geometry left on that
+      // reused node and restores every enemy to the canonical world-scene CSS
+      // position before the next duel starts.
+      renderOptions();
+
       if (typeof renderCombat === "function") renderCombat();
     }, 2300);
   }
