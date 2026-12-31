@@ -572,16 +572,34 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
   });
 
   if (!snapshot) return;
-  snapshot.removeAttribute("id");
-  snapshot.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+
+  // The snapshot is moved outside the scene, so copy the computed styles of
+  // its full subtree. This preserves rules scoped through duel/world parents
+  // (including sprite scale, bars and the ground shadow) after detaching it.
+  const sourceNodes = [sourceElement, ...sourceElement.querySelectorAll("*")];
+  const snapshotNodes = [snapshot, ...snapshot.querySelectorAll("*")];
+  sourceNodes.forEach((sourceNode, index) => {
+    const copyNode = snapshotNodes[index];
+    if (!copyNode) return;
+    const computed = getComputedStyle(sourceNode);
+    for (let propertyIndex = 0; propertyIndex < computed.length; propertyIndex++) {
+      const property = computed[propertyIndex];
+      copyNode.style.setProperty(property, computed.getPropertyValue(property), computed.getPropertyPriority(property));
+    }
+    copyNode.removeAttribute("id");
+    copyNode.style.transition = "none";
+    copyNode.style.animation = "none";
+    copyNode.style.pointerEvents = "none";
+  });
   Object.assign(snapshot.style, {
     position: "absolute",
-    inset: "0",
-    width: "100%",
-    height: "100%",
+    left: "0",
+    top: "0",
+    width: `${fromRect.width}px`,
+    height: `${fromRect.height}px`,
     margin: "0",
     transform: "none",
-    transition: "none",
+    transformOrigin: "top left",
     pointerEvents: "none"
   });
   overlay.appendChild(snapshot);
