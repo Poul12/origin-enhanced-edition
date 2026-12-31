@@ -677,9 +677,23 @@ function restoreCombatFooterToExploration() {
   const locationTitle = document.querySelector(".location-name-container");
   const progressContainer = battleView.querySelector("#progress-container");
 
+  const flowPlaceholder = document.getElementById("combat-location-flow-placeholder");
   if (locationTitle && titleSlot?.contains(locationTitle)) {
-    if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
-    else battleView.appendChild(locationTitle);
+    if (flowPlaceholder?.parentNode) {
+      // The placeholder preserved the title's original flow height during
+      // combat. Replace it instead of inserting a second title above it;
+      // leaving both nodes in flow adds the title height twice and shifts
+      // the entire exploration scene downward after every completed duel.
+      flowPlaceholder.replaceWith(locationTitle);
+    } else if (progressContainer) {
+      battleView.insertBefore(locationTitle, progressContainer);
+    } else {
+      battleView.appendChild(locationTitle);
+    }
+  } else if (flowPlaceholder?.parentNode) {
+    // Never leave a stale spacer behind if the title was already restored
+    // through another route.
+    flowPlaceholder.remove();
   }
   // Keep the footer inside #attack-dialog-box with the action buttons and skills.
   // It must participate in the same scrolling/layout context, not overlay the battle HUD.
