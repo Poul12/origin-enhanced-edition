@@ -544,7 +544,7 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
   };
 }
 
-function animateSceneElementWithOverlay(sourceElement, targetElement, fromRect, duration = 1650) {
+function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, fromRect, duration = 1650) {
   if (!sourceElement || !targetElement || !fromRect || typeof sourceElement.animate !== "function") return;
 
   const targetRect = targetElement.getBoundingClientRect();
@@ -571,7 +571,7 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, fromRect, 
     opacity: "1"
   });
 
-  const snapshot = sourceElement.cloneNode(true);
+  if (!snapshot) return;
   snapshot.removeAttribute("id");
   snapshot.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
   Object.assign(snapshot.style, {
@@ -716,6 +716,9 @@ function renderOptions() {
     : Number.isInteger(world.selectedSlotIndex) ? world.selectedSlotIndex : null;
   const enemyTransitionBefore = previousActiveEnemy?.style.transition ?? "";
   const enemyBefore = previousActiveEnemy?.getBoundingClientRect() || null;
+  // Capture visual DOM before changing any scene classes or rebuilding slots.
+  const playerSnapshot = playerBeforeElement?.cloneNode(true) || null;
+  const enemySnapshot = previousActiveEnemy?.cloneNode(true) || null;
 
   // Freeze both moving containers BEFORE changing layout classes. This stops
   // the .explore-slot stylesheet transition from moving a selected enemy
@@ -1393,6 +1396,7 @@ function renderOptions() {
       animateSceneElementWithOverlay(
         playerAfter,
         playerAfter,
+        playerSnapshot,
         playerBefore,
         moveDuration
       );
@@ -1405,6 +1409,7 @@ function renderOptions() {
         animateSceneElementWithOverlay(
           enemyAfter,
           enemyAfter,
+          enemySnapshot,
           enemyBefore,
           moveDuration
         );
