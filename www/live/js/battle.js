@@ -568,7 +568,12 @@ function animateSceneElementFromRect(
   const scaleX = fromRect.width / toRect.width;
   const scaleY = fromRect.height / toRect.height;
   const translateX = fromRect.left - toRect.left + (scaleX - 1) * toRect.width / 2;
-  const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height / 2;
+  // .explore-slot uses transform-origin: center bottom in both scene
+  // layouts. The vertical scale correction must therefore use the full
+  // element height (bottom-anchored), not half-height (center-anchored).
+  // The old half-height term created an index-dependent vertical jump because
+  // each exploration slot has a different scale.
+  const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height;
   const previousTranslate = element.style.translate;
   const previousScale = element.style.scale;
 
