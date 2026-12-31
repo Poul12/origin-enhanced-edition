@@ -594,8 +594,17 @@ function renderOptions() {
   const wasDuelLayout = !!sceneRoot?.classList.contains("duel-scene-layout");
   const isDuelLayout = !!world.inCombat;
   const sceneTransition = wasDuelLayout !== isDuelLayout;
-  // TEST: no viewport correction or scroll listeners during scene transitions.
-  // Keep the FLIP character animations, but let the document remain untouched.
+  // Keep the document viewport pinned while the scene containers are reflowed.
+  // This guard is also used on the return transition (not only startCombat).
+  const sceneScrollX = window.scrollX;
+  const sceneScrollY = window.scrollY;
+  const restoreSceneViewport = () => {
+    if (window.scrollX !== sceneScrollX || window.scrollY !== sceneScrollY) {
+      window.scrollTo({ left: sceneScrollX, top: sceneScrollY, behavior: "instant" });
+    }
+  };
+  const sceneScrollGuard = () => restoreSceneViewport();
+  if (sceneTransition) window.addEventListener("scroll", sceneScrollGuard, { passive: true });
   const playerBefore = sceneTransition
     ? document.getElementById("player-combat-slot")?.getBoundingClientRect()
     : null;
@@ -1277,6 +1286,7 @@ function renderOptions() {
         fadeCombatHudOut(1100);
         playerAfter?.classList.remove("fade-out");
       }
+      restoreSceneViewport();
       animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
 
       const transitionEnemyIndex = enteringDuel
@@ -1318,7 +1328,12 @@ function renderOptions() {
           });
         }, moveDuration);
       }
-      // TEST: no scroll restoration after the FLIP transition.
+      // Keep scroll position stable through the full FLIP and fade sequence.
+      restoreSceneViewport();
+      setTimeout(() => {
+        restoreSceneViewport();
+        window.removeEventListener("scroll", sceneScrollGuard);
+      }, 2450);
     });
   }
 
