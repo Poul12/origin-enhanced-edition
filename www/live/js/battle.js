@@ -659,29 +659,31 @@ function renderOptions() {
   root?.classList.toggle("world-scene-options", !world.inCombat);
   if (!world.inCombat && typeof renderPlayerAvatar === "function") renderPlayerAvatar();
 
-  let slotToKeep = null;
-  if (world.inCombat && world.selectedSlotIndex !== null) {
-    slotToKeep = document.querySelector(`.explore-slot[data-index="${world.selectedSlotIndex}"]`);
-  }
+  // Preserve the selected enemy's actual DOM node in BOTH directions.
+  // Recreating it on duel exit applies exploration child sizing immediately,
+  // before FLIP can take control, which produces a slot-dependent sprite jump.
+  let slotToKeep = sceneTransition ? previousActiveEnemy : null;
     
   root.innerHTML = "";
     
   world.exploreOptions.forEach((opt, i) => {
-     // jeśli jesteśmy w walce i to jest aktywny slot -> pomiń renderowanie
-    if (world.inCombat && i === world.selectedSlotIndex && slotToKeep) {
-     // console.log("wstawiam slot to keep");
-      // wstawiamy ponownie istniejący slot bez nadpisywania
+     // Reuse the same selected enemy node on entry and exit. This keeps
+    // the sprite, shadow and stat bars attached to one stable container;
+    // only its scene-layout classes change while FLIP animates it.
+    if (sceneTransition && i === previousEnemyIndex && slotToKeep) {
+      slotToKeep.className =
+        "explore-slot" +
+        (!world.inCombat ? " world-scene-object" : "") +
+        (opt.used ? " used" : "");
+      if (!world.inCombat && world.selectedSlotIndex === i) {
+        slotToKeep.classList.add("world-selected");
+      }
+      slotToKeep.dataset.index = i;
+      slotToKeep.dataset.objectType = opt.type;
+      slotToKeep.onclick = () => slotClicked(i);
       root.appendChild(slotToKeep);
-      
-      //console.log(`enter slot centering in renderOptions`, slotToKeep);
-      
-      // Let the duel layout CSS define the final position. A second inline
-      // transform here competed with FLIP and produced a two-stage movement.
-      // Keep the transition lock applied above until FLIP has installed its
-      // inverse transform. Removing the inline transition here re-enables the
-      // world-scene CSS transform transition and makes each slot travel part
-      // of the way to its duel position before FLIP starts (different amounts
-      // for each slot because their exploration scales/positions differ).
+
+      // FLIP owns the outer container transform in both directions.
       slotToKeep.style.removeProperty("transform");
       slotToKeep.style.transition = "none";
       void slotToKeep.offsetWidth;
