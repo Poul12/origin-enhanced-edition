@@ -6578,9 +6578,23 @@ box-shadow:
 }
 
 
-/* Keep StartCombat below the exploration target-info panel on compact phones. */
+/* Mobile screenshot correction: keep StartCombat below the target panel.
+   The action container is bottom-anchored inside the selected enemy slot,
+   so changing bottom (not translateY) moves the whole button assembly down. */
 @media (max-width: 390px) {
-  #battle-view #combat-slots.world-scene-layout .slot-button-container {
-    transform: translate(-50%, 50px) !important;
+  #battle-view #combat-slots.world-scene-layout .explore-slot.world-selected .slot-button-container,
+  #battle-view #combat-slots.world-scene-layout .explore-slot .slot-button-container {
+    bottom: calc(8% - 50px) !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
   }
+}
+
+/* Raise both duel actors, including their bars and contact shadows, by 20px
+   without moving the shared scene root or changing the exploration layout. */
+#battle-view #combat-slots.duel-scene-layout #player-combat-slot {
+  bottom: 25px !important;
+}
+#battle-view #combat-slots.duel-scene-layout .explore-slot:not(.disabled):not(.faded) {
+  top: calc(59% - 20px) !important;
 }
