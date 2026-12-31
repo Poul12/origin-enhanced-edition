@@ -831,11 +831,41 @@ ${weaponUrl ? `<img class="shield-icon" id="attack-icon" src="${weaponUrl}" alt=
   const progressContainer = battleView?.querySelector("#progress-container");
   const locationTitle = document.querySelector(".location-name-container");
   if (gameState.world.inCombat) {
-    if (locationTitle && titleSlot && !titleSlot.contains(locationTitle)) titleSlot.appendChild(locationTitle);
+    if (locationTitle && titleSlot && !titleSlot.contains(locationTitle)) {
+      // Moving the location plaque into the combat footer used to remove its
+      // height from the document flow above #combat-slots. On mobile this
+      // shifted the entire scene vertically just as the FLIP transition began.
+      // Keep an invisible placeholder at the exact original flow position.
+      let flowPlaceholder = document.getElementById("combat-location-flow-placeholder");
+      if (!flowPlaceholder && locationTitle.parentNode) {
+        const titleRect = locationTitle.getBoundingClientRect();
+        const titleStyle = getComputedStyle(locationTitle);
+        flowPlaceholder = document.createElement("div");
+        flowPlaceholder.id = "combat-location-flow-placeholder";
+        flowPlaceholder.setAttribute("aria-hidden", "true");
+        flowPlaceholder.style.display = "block";
+        flowPlaceholder.style.boxSizing = "border-box";
+        flowPlaceholder.style.width = `${titleRect.width}px`;
+        flowPlaceholder.style.height = `${titleRect.height}px`;
+        flowPlaceholder.style.margin = titleStyle.margin;
+        flowPlaceholder.style.visibility = "hidden";
+        flowPlaceholder.style.pointerEvents = "none";
+        locationTitle.parentNode.insertBefore(flowPlaceholder, locationTitle);
+      }
+      titleSlot.appendChild(locationTitle);
+    }
   } else {
     if (locationTitle && titleSlot?.contains(locationTitle)) {
-      if (progressContainer) battleView.insertBefore(locationTitle, progressContainer);
-      else battleView?.appendChild(locationTitle);
+      const flowPlaceholder = document.getElementById("combat-location-flow-placeholder");
+      if (flowPlaceholder?.parentNode) {
+        // Replace the placeholder in place so the original document geometry
+        // is restored without inserting the plaque into a different flow row.
+        flowPlaceholder.replaceWith(locationTitle);
+      } else if (progressContainer) {
+        battleView.insertBefore(locationTitle, progressContainer);
+      } else {
+        battleView?.appendChild(locationTitle);
+      }
     }
     // Footer remains inside #attack-dialog-box in both exploration and combat.
   }
