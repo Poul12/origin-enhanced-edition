@@ -6558,3 +6558,21 @@ box-shadow:
 #battle-view #attack-dialog-box {
   overflow-anchor: none !important;
 }
+
+
+/* Final transition geometry override: keep world and duel containers in
+   identical document flow so switching their classes cannot move the page.
+   The shared visual offset preserves the established scene position. */
+#battle-view #combat-slots.world-scene-layout,
+#battle-view #combat-slots.duel-scene-layout {
+  margin-top: 8px !important;
+  transform: translateY(-122px) !important;
+}
+
+@media (max-width: 390px) {
+  #battle-view #combat-slots.world-scene-layout,
+  #battle-view #combat-slots.duel-scene-layout {
+    margin-top: 8px !important;
+    transform: translateY(-122px) !important;
+  }
+}
