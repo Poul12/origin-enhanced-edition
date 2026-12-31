@@ -544,25 +544,35 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
   };
 }
 
-function animateSceneElementFromRect(element, fromRect, duration = 1050, delay = 0) {
+function animateSceneElementFromRect(
+  element,
+  fromRect,
+  duration = 1050,
+  delay = 0,
+  transitionToRestore = element?.style.transition ?? ""
+) {
   if (!element || !fromRect || typeof element.animate !== "function") return;
+
+  // The target layout must be measured only after CSS transitions have been
+  // disabled. Otherwise getBoundingClientRect() returns an intermediate point
+  // from the stylesheet's own transform transition, producing the visible
+  // pre-movement jump followed by a second FLIP movement.
+  element.style.transition = "none";
+  void element.offsetWidth;
   const toRect = element.getBoundingClientRect();
-  if (!toRect.width || !toRect.height) return;
+  if (!toRect.width || !toRect.height) {
+    element.style.transition = transitionToRestore;
+    return;
+  }
 
   const scaleX = fromRect.width / toRect.width;
   const scaleY = fromRect.height / toRect.height;
   const translateX = fromRect.left - toRect.left + (scaleX - 1) * toRect.width / 2;
   const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height / 2;
-
-  // FLIP must take control before the browser paints the newly-switched
-  // layout. Applying only WAAPI keyframes here can leave one painted frame
-  // at the destination position, which looks like a downward jump before
-  // the return animation starts. Pin the inverse geometry synchronously,
-  // then let WAAPI animate that exact state back to the CSS destination.
-  const previousTransition = element.style.transition;
   const previousTranslate = element.style.translate;
   const previousScale = element.style.scale;
-  element.style.transition = "none";
+
+  // Pin the exact pre-layout geometry and let WAAPI perform the only movement.
   element.style.translate = `${translateX}px ${translateY}px`;
   element.style.scale = `${scaleX} ${scaleY}`;
 
@@ -585,7 +595,7 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
     animation.cancel();
     element.style.translate = previousTranslate;
     element.style.scale = previousScale;
-    element.style.transition = previousTransition;
+    element.style.transition = transitionToRestore;
   };
 }
 
@@ -614,9 +624,11 @@ function renderOptions() {
   };
   const sceneScrollGuard = () => restoreSceneViewport();
   if (sceneTransition) window.addEventListener("scroll", sceneScrollGuard, { passive: true });
-  const playerBefore = sceneTransition
-    ? document.getElementById("player-combat-slot")?.getBoundingClientRect()
+  const playerBeforeElement = sceneTransition
+    ? document.getElementById("player-combat-slot")
     : null;
+  const playerTransitionBefore = playerBeforeElement?.style.transition ?? "";
+  const playerBefore = playerBeforeElement?.getBoundingClientRect() || null;
   const previousActiveEnemy = sceneTransition
     ? (
         root?.querySelector(`.explore-slot[data-index="${world.selectedSlotIndex}"]`) ||
@@ -626,13 +638,16 @@ function renderOptions() {
   const previousEnemyIndex = previousActiveEnemy
     ? Number(previousActiveEnemy.dataset.index)
     : Number.isInteger(world.selectedSlotIndex) ? world.selectedSlotIndex : null;
+  const enemyTransitionBefore = previousActiveEnemy?.style.transition ?? "";
   const enemyBefore = previousActiveEnemy?.getBoundingClientRect() || null;
-  const explorationSlotsBefore = sceneTransition
-    ? new Map(Array.from(root?.querySelectorAll(".explore-slot") || []).map((slot) => [
-        Number(slot.dataset.index),
-        slot.getBoundingClientRect()
-      ]))
-    : null;
+
+  // Freeze both moving containers BEFORE changing layout classes. This stops
+  // the .explore-slot stylesheet transition from moving a selected enemy
+  // toward its duel/world destination before FLIP has measured the endpoint.
+  if (sceneTransition) {
+    if (playerBeforeElement) playerBeforeElement.style.transition = "none";
+    if (previousActiveEnemy) previousActiveEnemy.style.transition = "none";
+  }
 
   sceneRoot?.classList.toggle("world-scene-layout", !world.inCombat);
   sceneRoot?.classList.toggle("duel-scene-layout", !!world.inCombat);
@@ -681,6 +696,13 @@ function renderOptions() {
       (world.inCombat && i !== world.selectedSlotIndex ? " disabled faded " : "");
     div.dataset.index = i;
     div.dataset.objectType = opt.type;
+    if (sceneTransition && !world.inCombat && i === previousEnemyIndex) {
+      // New exploration slots are inserted during the return transition.
+      // Disable their CSS transform transition before insertion so their
+      // first painted position is the final CSS destination, not an
+      // interpolated point that FLIP would mistake for the endpoint.
+      div.style.transition = "none";
+    }
     if (!world.inCombat && world.selectedSlotIndex === i) div.classList.add("world-selected");
 
     div.onclick = () => slotClicked(i);
@@ -1296,14 +1318,26 @@ function renderOptions() {
         playerAfter?.classList.remove("fade-out");
       }
       restoreSceneViewport();
-      animateSceneElementFromRect(playerAfter, playerBefore, moveDuration, moveDelay);
+      animateSceneElementFromRect(
+        playerAfter,
+        playerBefore,
+        moveDuration,
+        moveDelay,
+        playerTransitionBefore
+      );
 
       const transitionEnemyIndex = enteringDuel
         ? world.selectedSlotIndex
         : previousEnemyIndex;
       if (Number.isInteger(transitionEnemyIndex)) {
         const enemyAfter = root.querySelector(`.explore-slot[data-index="${transitionEnemyIndex}"]`);
-        animateSceneElementFromRect(enemyAfter, enemyBefore, moveDuration, moveDelay);
+        animateSceneElementFromRect(
+          enemyAfter,
+          enemyBefore,
+          moveDuration,
+          moveDelay,
+          enemyTransitionBefore
+        );
       }
 
       const returningOtherSlots = [];
