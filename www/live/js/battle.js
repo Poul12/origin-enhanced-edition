@@ -544,6 +544,77 @@ function fadeCombatHudIn(delay = 0, duration = 850) {
   };
 }
 
+function animateSceneElementWithOverlay(sourceElement, targetElement, fromRect, duration = 1650) {
+  if (!sourceElement || !targetElement || !fromRect || typeof sourceElement.animate !== "function") return;
+
+  const targetRect = targetElement.getBoundingClientRect();
+  if (!fromRect.width || !fromRect.height || !targetRect.width || !targetRect.height) return;
+
+  // Animate a visual snapshot in viewport coordinates. The real scene may
+  // reflow freely underneath; it cannot move the snapshot before its motion.
+  const overlay = document.createElement("div");
+  overlay.className = "scene-transition-overlay";
+  Object.assign(overlay.style, {
+    position: "fixed",
+    left: `${fromRect.left}px`,
+    top: `${fromRect.top}px`,
+    width: `${fromRect.width}px`,
+    height: `${fromRect.height}px`,
+    margin: "0",
+    padding: "0",
+    border: "0",
+    transform: "none",
+    transformOrigin: "top left",
+    pointerEvents: "none",
+    overflow: "visible",
+    zIndex: "9999",
+    opacity: "1"
+  });
+
+  const snapshot = sourceElement.cloneNode(true);
+  snapshot.removeAttribute("id");
+  snapshot.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+  Object.assign(snapshot.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    margin: "0",
+    transform: "none",
+    transition: "none",
+    pointerEvents: "none"
+  });
+  overlay.appendChild(snapshot);
+  document.body.appendChild(overlay);
+
+  // Hide the live node only after the snapshot is in place.
+  const oldVisibility = sourceElement.style.visibility;
+  sourceElement.style.visibility = "hidden";
+
+  const sx = targetRect.width / fromRect.width;
+  const sy = targetRect.height / fromRect.height;
+  const dx = targetRect.left - fromRect.left;
+  const dy = targetRect.top - fromRect.top;
+  const animation = overlay.animate([
+    { transform: "translate(0px, 0px) scale(1, 1)" },
+    { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }
+  ], {
+    duration,
+    easing: "cubic-bezier(.42,0,.58,1)",
+    fill: "forwards"
+  });
+
+  animation.onfinish = () => {
+    sourceElement.style.visibility = oldVisibility;
+    overlay.remove();
+    animation.cancel();
+  };
+  animation.oncancel = () => {
+    sourceElement.style.visibility = oldVisibility;
+    overlay.remove();
+  };
+}
+
 function animateSceneElementFromRect(
   element,
   fromRect,
@@ -1316,12 +1387,14 @@ function renderOptions() {
         playerAfter?.classList.remove("fade-out");
       }
       restoreSceneViewport();
-      animateSceneElementFromRect(
+      // Snapshot-based transition: the overlay is positioned in viewport
+      // coordinates and is independent of the scene's changing CSS layout.
+      // Keep the real player/enemy nodes hidden until the overlay reaches them.
+      animateSceneElementWithOverlay(
+        playerAfter,
         playerAfter,
         playerBefore,
-        moveDuration,
-        moveDelay,
-        playerTransitionBefore
+        moveDuration
       );
 
       const transitionEnemyIndex = enteringDuel
@@ -1329,12 +1402,11 @@ function renderOptions() {
         : previousEnemyIndex;
       if (Number.isInteger(transitionEnemyIndex)) {
         const enemyAfter = root.querySelector(`.explore-slot[data-index="${transitionEnemyIndex}"]`);
-        animateSceneElementFromRect(
+        animateSceneElementWithOverlay(
+          enemyAfter,
           enemyAfter,
           enemyBefore,
-          moveDuration,
-          moveDelay,
-          enemyTransitionBefore
+          moveDuration
         );
       }
 
