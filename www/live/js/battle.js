@@ -554,11 +554,18 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
   const translateX = fromRect.left - toRect.left + (scaleX - 1) * toRect.width / 2;
   const translateY = fromRect.top - toRect.top + (scaleY - 1) * toRect.height / 2;
 
-  // Disable the slot's CSS transform transition while FLIP owns the move.
-  // Otherwise the CSS transition and WAAPI animation compete and create a
-  // visible intermediate jump before the character reaches its final position.
+  // FLIP must take control before the browser paints the newly-switched
+  // layout. Applying only WAAPI keyframes here can leave one painted frame
+  // at the destination position, which looks like a downward jump before
+  // the return animation starts. Pin the inverse geometry synchronously,
+  // then let WAAPI animate that exact state back to the CSS destination.
   const previousTransition = element.style.transition;
+  const previousTranslate = element.style.translate;
+  const previousScale = element.style.scale;
   element.style.transition = "none";
+  element.style.translate = `${translateX}px ${translateY}px`;
+  element.style.scale = `${scaleX} ${scaleY}`;
+
   const animation = element.animate([
     {
       translate: `${translateX}px ${translateY}px`,
@@ -576,6 +583,8 @@ function animateSceneElementFromRect(element, fromRect, duration = 1050, delay =
   });
   animation.onfinish = () => {
     animation.cancel();
+    element.style.translate = previousTranslate;
+    element.style.scale = previousScale;
     element.style.transition = previousTransition;
   };
 }
