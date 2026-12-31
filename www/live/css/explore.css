@@ -6548,3 +6548,23 @@ box-shadow:
 }
 
 
+
+
+/* TEMPORARY NO-SHIFT TEST: remove every scene-level vertical offset.
+   Keep character FLIP animations and fades; only container positioning is neutral. */
+#battle-view #combat-slots.world-scene-layout,
+#battle-view #combat-slots.duel-scene-layout,
+#battle-view #combat-slots.world-scene-layout,
+#battle-view #combat-slots.duel-scene-layout {
+  margin-top: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  top: auto !important;
+}
+
+/* Prevent the scroll-lock class from changing document layout height. */
+body.no-scroll {
+  overflow: visible !important;
+  position: static !important;
+  height: auto !important;
+}
