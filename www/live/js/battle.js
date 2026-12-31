@@ -677,22 +677,15 @@ function renderOptions() {
       
       // Let the duel layout CSS define the final position. A second inline
       // transform here competed with FLIP and produced a two-stage movement.
+      // Keep the transition lock applied above until FLIP has installed its
+      // inverse transform. Removing the inline transition here re-enables the
+      // world-scene CSS transform transition and makes each slot travel part
+      // of the way to its duel position before FLIP starts (different amounts
+      // for each slot because their exploration scales/positions differ).
       slotToKeep.style.removeProperty("transform");
-      slotToKeep.style.removeProperty("transition");
+      slotToKeep.style.transition = "none";
       void slotToKeep.offsetWidth;
-      
       return;
-    }
-    
-    if (world.inCombat && slotToKeep && !world.exploreOptions[world.selectedSlotIndex]?.isAttacked) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (slotToKeep.isConnected) {
-            slotToKeep.style.transform = "translate(0px, 0px) scale(1)";
-          }
-        });
-      });
-      //return;
     }
     
     const div = document.createElement("div");
