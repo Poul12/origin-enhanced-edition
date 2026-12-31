@@ -6573,6 +6573,14 @@ box-shadow:
    complete HUD stays above the fixed bottom navigation. */
 @media (max-width: 390px) {
   #battle-view .attack-dialog-container {
-    transform: translateY(-70px) !important;
+    transform: translateY(-35px) !important;
+  }
+}
+
+
+/* Keep StartCombat below the exploration target-info panel on compact phones. */
+@media (max-width: 390px) {
+  #battle-view #combat-slots.world-scene-layout .slot-button-container {
+    transform: translate(-50%, 50px) !important;
   }
 }
