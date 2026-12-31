@@ -191,8 +191,23 @@ async function startCombat(i) {
     combat.activeRingMode = ``;
   }
 
-  // TEST: temporarily disable all viewport pinning/scroll correction.
-  // Scene FLIP animations remain enabled; no forced scroll position is applied.
+  // Keep the viewport fixed throughout the scene transition. The previous
+  // focusOnAttackDialogBox() call scrolled the document after the FLIP started,
+  // making both characters appear to jump vertically.
+  const transitionScrollX = window.scrollX;
+  const transitionScrollY = window.scrollY;
+  const restoreTransitionViewport = () => {
+    if (window.scrollX !== transitionScrollX || window.scrollY !== transitionScrollY) {
+      window.scrollTo({ left: transitionScrollX, top: transitionScrollY, behavior: "instant" });
+    }
+  };
+  const viewportGuard = () => restoreTransitionViewport();
+  window.addEventListener("scroll", viewportGuard, { passive: true });
+
+  // Hold the document scroll position from before the first layout change.
+  // Locking only after the duel transition lets mobile scroll anchoring move
+  // the whole scene during the initial FLIP frame.
+  lockCombatScroll();
 
   // Fade the current exploration HUD away before switching the shared
   // combat footer and layout. The staged slot transition starts after this.
@@ -201,6 +216,7 @@ async function startCombat(i) {
   world.selectedSlotIndex = i;
   world.inCombat = true;
   renderCombat(true);
+  restoreTransitionViewport();
   world.exploreOptions[i].isAttacked = true;
   const enemy = world.exploreOptions[world.selectedSlotIndex].enemyData;
   if (typeof resetEnemyAI === "function") resetEnemyAI(enemy);
@@ -335,7 +351,8 @@ async function startCombat(i) {
 
   // Match the longer, single-pass character transition before combat begins.
   await wait(1650);
-  // TEST: no viewport correction or scroll listener cleanup is needed.
+  restoreTransitionViewport();
+  window.removeEventListener("scroll", viewportGuard);
   
   // VS overlay removed from the duel presentation.
   
