@@ -6560,19 +6560,19 @@ box-shadow:
 }
 
 
-/* Final transition geometry override: keep world and duel containers in
-   identical document flow so switching their classes cannot move the page.
-   The shared visual offset preserves the established scene position. */
+/* Keep both scene modes in the same document-flow position.
+   FLIP should animate only character containers, never the shared scene root. */
 #battle-view #combat-slots.world-scene-layout,
 #battle-view #combat-slots.duel-scene-layout {
-  margin-top: 8px !important;
-  transform: translateY(-122px) !important;
+  margin-top: -114px !important;
+  transform: none !important;
+  translate: none !important;
 }
 
+/* On narrow mobile viewports lift the combat controls as one unit so the
+   complete HUD stays above the fixed bottom navigation. */
 @media (max-width: 390px) {
-  #battle-view #combat-slots.world-scene-layout,
-  #battle-view #combat-slots.duel-scene-layout {
-    margin-top: 8px !important;
-    transform: translateY(-122px) !important;
+  #battle-view .attack-dialog-container {
+    transform: translateY(-70px) !important;
   }
 }
