@@ -564,7 +564,8 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
     padding: "0",
     border: "0",
     transform: "none",
-    transformOrigin: "top left",
+    // Keep the contact point at the character feet while slot height changes.
+    transformOrigin: "50% 100%",
     pointerEvents: "none",
     overflow: "visible",
     zIndex: "9999",
@@ -604,8 +605,9 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
 
   const sx = targetRect.width / fromRect.width;
   const sy = targetRect.height / fromRect.height;
-  const dx = targetRect.left - fromRect.left;
-  const dy = targetRect.top - fromRect.top;
+  // Bottom-centre origin: compensate translation to preserve the exact target rect.
+  const dx = targetRect.left - fromRect.left + (sx - 1) * fromRect.width / 2;
+  const dy = targetRect.top - fromRect.top + (sy - 1) * fromRect.height;
   const animation = overlay.animate([
     { transform: "translate(0px, 0px) scale(1, 1)" },
     { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }
