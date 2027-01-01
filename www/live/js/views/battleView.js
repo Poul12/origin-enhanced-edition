@@ -241,9 +241,9 @@ function getBattleTemplate() {
 
         <img class="player-slot-bg" id="player-slot-bg">
 
-        <div class="player-shadow" id="player-shadow"></div>
-
         <div class="player-avatar" id="player-avatar">
+
+            <div class="player-shadow" id="player-shadow"></div>
 
             <img id="player-body" class="player-layer">
 
