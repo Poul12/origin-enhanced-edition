@@ -573,23 +573,16 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
 
   if (!snapshot) return;
 
-  // The snapshot is moved outside the scene, so copy the computed styles of
-  // its full subtree. This preserves rules scoped through duel/world parents
-  // (including sprite scale, bars and the ground shadow) after detaching it.
-  const sourceNodes = [sourceElement, ...sourceElement.querySelectorAll("*")];
-  const snapshotNodes = [snapshot, ...snapshot.querySelectorAll("*")];
-  sourceNodes.forEach((sourceNode, index) => {
-    const copyNode = snapshotNodes[index];
-    if (!copyNode) return;
-    const computed = getComputedStyle(sourceNode);
-    for (let propertyIndex = 0; propertyIndex < computed.length; propertyIndex++) {
-      const property = computed[propertyIndex];
-      copyNode.style.setProperty(property, computed.getPropertyValue(property), computed.getPropertyPriority(property));
-    }
-    copyNode.removeAttribute("id");
-    copyNode.style.transition = "none";
-    copyNode.style.animation = "none";
-    copyNode.style.pointerEvents = "none";
+  // The snapshot already contains the frozen computed styles from the
+  // source scene at capture time. Do not copy styles from sourceElement here:
+  // it is the live destination node after the layout switch, and its world/duel
+  // styles would corrupt the old-scene snapshot (notably bars and slot layers).
+  snapshot.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+  snapshot.removeAttribute("id");
+  [snapshot, ...snapshot.querySelectorAll("*")].forEach((node) => {
+    node.style.transition = "none";
+    node.style.animation = "none";
+    node.style.pointerEvents = "none";
   });
   Object.assign(snapshot.style, {
     position: "absolute",
@@ -734,9 +727,33 @@ function renderOptions() {
     : Number.isInteger(world.selectedSlotIndex) ? world.selectedSlotIndex : null;
   const enemyTransitionBefore = previousActiveEnemy?.style.transition ?? "";
   const enemyBefore = previousActiveEnemy?.getBoundingClientRect() || null;
-  // Capture visual DOM before changing any scene classes or rebuilding slots.
-  const playerSnapshot = playerBeforeElement?.cloneNode(true) || null;
-  const enemySnapshot = previousActiveEnemy?.cloneNode(true) || null;
+  // Capture the complete visual state before changing any scene classes.
+  // Inline the PRE-TRANSITION computed styles on the clones while their original
+  // world/duel ancestor selectors still apply. The overlay helper must never
+  // restyle these clones from the post-switch destination nodes.
+  const freezeSceneSnapshot = (source) => {
+    if (!source) return null;
+    const snapshot = source.cloneNode(true);
+    const sourceNodes = [source, ...source.querySelectorAll("*")];
+    const snapshotNodes = [snapshot, ...snapshot.querySelectorAll("*")];
+    sourceNodes.forEach((sourceNode, index) => {
+      const copyNode = snapshotNodes[index];
+      if (!copyNode) return;
+      const computed = getComputedStyle(sourceNode);
+      for (let propertyIndex = 0; propertyIndex < computed.length; propertyIndex++) {
+        const property = computed[propertyIndex];
+        copyNode.style.setProperty(property, computed.getPropertyValue(property), computed.getPropertyPriority(property));
+      }
+      copyNode.removeAttribute("id");
+      copyNode.style.transition = "none";
+      copyNode.style.animation = "none";
+      copyNode.style.pointerEvents = "none";
+    });
+    snapshot.removeAttribute("id");
+    return snapshot;
+  };
+  const playerSnapshot = freezeSceneSnapshot(playerBeforeElement);
+  const enemySnapshot = freezeSceneSnapshot(previousActiveEnemy);
 
   // Freeze both moving containers BEFORE changing layout classes. This stops
   // the .explore-slot stylesheet transition from moving a selected enemy
