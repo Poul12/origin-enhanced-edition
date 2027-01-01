@@ -5770,15 +5770,6 @@ box-shadow:
     brightness(1.08) contrast(1.04) !important;
 }
 
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
-  display: block !important;
-  left: 50% !important;
-  bottom: 2% !important;
-  width: 66% !important;
-  height: 17px !important;
-  transform: translateX(-50%) !important;
-  pointer-events: none !important;
-}
 
 #battle-view #combat-slots.duel-scene-layout #explore-options {
   position: absolute !important;
@@ -6194,25 +6185,6 @@ box-shadow:
 }
 
 /* Restore a clearly visible ground shadow under the player. */
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
-  position: absolute !important;
-  display: block !important;
-  left: 50% !important;
-  bottom: 0 !important;
-  width: 76% !important;
-  height: 21px !important;
-  transform: translateX(-50%) !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.92) 0%,
-    rgba(0,0,0,.64) 48%,
-    rgba(0,0,0,0) 88%) !important;
-  filter: blur(4px) !important;
-  opacity: .95 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-}
 
 #battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-avatar {
   z-index: 3 !important;
@@ -6307,21 +6279,6 @@ box-shadow:
   z-index: 2 !important;
 }
 
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
-  left: 50% !important;
-  bottom: 1px !important;
-  width: 112% !important;
-  height: 28px !important;
-  transform: translateX(-50%) !important;
-  background: radial-gradient(ellipse at center,
-    rgba(0,0,0,.98) 0%,
-    rgba(0,0,0,.82) 42%,
-    rgba(0,0,0,.35) 68%,
-    transparent 92%) !important;
-  filter: blur(3px) !important;
-  opacity: 1 !important;
-  z-index: 2 !important;
-}
 
 #battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-avatar {
   z-index: 3 !important;
@@ -6357,16 +6314,6 @@ box-shadow:
 
 /* The player shadow is nested inside #player-avatar by the view setup,
    so it inherits every attack/hit/dodge transform from the animated sprite. */
-#battle-view #combat-slots.duel-scene-layout #player-avatar .player-shadow {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 1px !important;
-  width: 112% !important;
-  height: 28px !important;
-  transform: translateX(-50%) !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-}
 
 /* Enemy shadow mirrors the enemy sprite's lateral attack/hit movement. */
 #battle-view #combat-slots.duel-scene-layout .enemy-shadow.hit {
@@ -6396,20 +6343,6 @@ box-shadow:
 
 
 /* Duel player shadow: position the sibling shadow directly under the feet. */
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 12px !important;
-  width: 76% !important;
-  height: 21px !important;
-  transform: translateX(-50%) !important;
-  border-radius: 50% !important;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.92) 0%, rgba(0,0,0,.64) 48%, rgba(0,0,0,0) 88%) !important;
-  filter: blur(4px) !important;
-  opacity: .95 !important;
-  z-index: 2 !important;
-  pointer-events: none !important;
-}
 
 
 /* Duel HUD spacing refinement: lower the complete HUD slightly, with a deeper skill-grid drop. */
@@ -6458,9 +6391,6 @@ box-shadow:
   transform-origin: center center !important;
 }
 
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
-  bottom: 20px !important;
-}
 
 
 /* Duel HUD refinement: title/grid/shadow offsets and scale the complete action-control assembly. */
@@ -6477,9 +6407,6 @@ box-shadow:
   transform: translateY(15px) !important;
 }
 
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
-  bottom: 30px !important;
-}
 
 /* Scale the wrapper, not just the button face: this scales the outer frame,
    rarity face, icon artwork and guard ring together around the same center. */
@@ -6494,19 +6421,17 @@ box-shadow:
 
 
 /* Duel player shadow alignment: lift shadow by an additional 17px. */
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot > .player-shadow {
-  bottom: 47px !important;
-}
 
 
 /* Correct player-shadow anchor: the shadow is nested in #player-avatar, not a direct child of #player-combat-slot. */
-#battle-view #combat-slots.duel-scene-layout #player-avatar .player-shadow {
-  bottom: 18px !important;
-}
 
-/* One shared contact-shadow definition for the player in exploration and duel.
-   The same element keeps the same footprint and visual treatment in both modes. */
-#battle-view #player-combat-slot .player-shadow {
+/* The contact shadow belongs to the avatar coordinate space.
+   It moves and scales with the sprite in exploration, duel and attack animations. */
+#battle-view #player-combat-slot #player-avatar {
+  position: absolute;
+  isolation: isolate;
+}
+#battle-view #player-combat-slot #player-avatar > .player-shadow {
   position: absolute !important;
   left: 50% !important;
   bottom: 22px !important;
@@ -6521,32 +6446,12 @@ box-shadow:
     rgba(0, 0, 0, 0) 88%) !important;
   filter: blur(4px) !important;
   opacity: .9 !important;
-  z-index: 3 !important;
+  z-index: 0 !important;
   pointer-events: none !important;
 }
-
-
-/* Exploration/duel player contact shadow: identical shared geometry and styling. */
-#battle-view #combat-slots.world-scene-layout #player-combat-slot .player-shadow,
-#battle-view #combat-slots.duel-scene-layout #player-combat-slot .player-shadow {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 22px !important;
-  width: 63% !important;
-  height: 15px !important;
-  transform: translateX(-50%) !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: radial-gradient(ellipse at center,
-    rgba(0, 0, 0, .92) 0%,
-    rgba(0, 0, 0, .62) 48%,
-    rgba(0, 0, 0, 0) 88%) !important;
-  filter: blur(4px) !important;
-  opacity: .9 !important;
-  z-index: 3 !important;
-  pointer-events: none !important;
+#battle-view #player-combat-slot #player-avatar > .player-layer {
+  z-index: 1 !important;
 }
-
 
 /* Prevent browser scroll anchoring from shifting the battle scene when
    exploration/duel layouts replace slot nodes during FLIP transitions. */
