@@ -606,21 +606,6 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
   const sx = targetRect.width / fromRect.width;
   const sy = targetRect.height / fromRect.height;
 
-  // The player contact shadow is positioned with a fixed bottom offset inside
-  // the slot. Scaling the whole slot also scales that offset, making the
-  // shadow visibly drop during the exploration -> duel transition. Counter-
-  // scale only the offset in the frozen player snapshot so it stays the same
-  // viewport distance from the character's feet throughout the movement.
-  if (sourceElement.id === "player-combat-slot" && Number.isFinite(sy) && sy > 0) {
-    const playerShadow = snapshot.querySelector(".player-shadow");
-    if (playerShadow) {
-      const bottomPx = Number.parseFloat(playerShadow.style.bottom);
-      if (Number.isFinite(bottomPx)) {
-        playerShadow.style.bottom = `${bottomPx / sy}px`;
-      }
-    }
-  }
-
   // Bottom-centre origin: compensate translation to preserve the exact target rect.
   const dx = targetRect.left - fromRect.left + (sx - 1) * fromRect.width / 2;
   const dy = targetRect.top - fromRect.top + (sy - 1) * fromRect.height;
