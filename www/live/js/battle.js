@@ -606,6 +606,19 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
   const sx = targetRect.width / fromRect.width;
   const sy = targetRect.height / fromRect.height;
 
+  // The enemy snapshot keeps the exploration shadow's computed offset, but
+  // the destination duel slot uses a different bottom offset. Set the frozen
+  // shadow to the destination offset before the overlay is scaled, and undo
+  // that scale so its screen-space position matches the live duel shadow.
+  const snapshotEnemyShadow = snapshot.querySelector(".enemy-shadow, .miniboss-shadow");
+  const targetEnemyShadow = targetElement.querySelector(".enemy-shadow, .miniboss-shadow");
+  if (snapshotEnemyShadow && targetEnemyShadow && Number.isFinite(sy) && sy > 0) {
+    const targetBottom = Number.parseFloat(getComputedStyle(targetEnemyShadow).bottom);
+    if (Number.isFinite(targetBottom)) {
+      snapshotEnemyShadow.style.bottom = `${targetBottom / sy}px`;
+    }
+  }
+
   // Bottom-centre origin: compensate translation to preserve the exact target rect.
   const dx = targetRect.left - fromRect.left + (sx - 1) * fromRect.width / 2;
   const dy = targetRect.top - fromRect.top + (sy - 1) * fromRect.height;
