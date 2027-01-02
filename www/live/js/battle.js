@@ -615,7 +615,7 @@ function animateSceneElementWithOverlay(sourceElement, targetElement, snapshot, 
   if (snapshotEnemyShadow && targetEnemyShadow && Number.isFinite(sy) && sy > 0) {
     const targetBottom = Number.parseFloat(getComputedStyle(targetEnemyShadow).bottom);
     if (Number.isFinite(targetBottom)) {
-      snapshotEnemyShadow.style.bottom = `${targetBottom / sy}px`;
+      snapshotEnemyShadow.style.setProperty("bottom", `${targetBottom / sy}px`, "important");
     }
   }
 
